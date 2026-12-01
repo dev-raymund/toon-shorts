@@ -20,7 +20,8 @@ GEMINI_API_KEY=... npm run write -- "Pip builds a robot dog"
 # 2. REVIEW GATE: read and edit episodes/epXXX.json. Check it in Remotion Studio:
 npm run studio
 
-# 3. Voices (downloads a ~90 MB open-source model on first run)
+# 3. Voices: Gemini TTS when GEMINI_API_KEY is set (about 3 lines a minute on the
+#    free tier), otherwise open-source Kokoro (downloads a ~90 MB model on first run)
 npm run voice -- episodes/epXXX.json
 
 # 4. Render to out/epXXX.mp4
@@ -29,8 +30,11 @@ npm run render -- episodes/epXXX.json
 # 5. REVIEW GATE: watch the MP4 before uploading.
 ```
 
-No powerful computer? Push the episode file and run **Actions → Render episode**;
-the MP4 is attached to the run as a download.
+No powerful computer? Add your key as a repository secret named `GEMINI_API_KEY`
+(Settings → Secrets and variables → Actions), push the episode file and run
+**Actions → Render episode**; the MP4 is attached to the run as a download.
+
+Never commit API keys. Put them in a local `.env`-style shell export or a GitHub secret.
 
 ## Layout
 

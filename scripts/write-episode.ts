@@ -11,7 +11,7 @@ import {mostSimilar} from './similarity';
 
 const key = process.env.GEMINI_API_KEY;
 if (!key) throw new Error('Set GEMINI_API_KEY (free key from https://aistudio.google.com/apikey).');
-const model = process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+const model = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';
 const idea = process.argv.slice(2).join(' ').trim();
 
 const existing: Episode[] = readdirSync('episodes')

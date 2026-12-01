@@ -8,7 +8,7 @@ on:
         description: Episode file, for example episodes/ep001.json
         required: true
       voices:
-        description: Generate voices with Kokoro first
+        description: Generate voices first (Gemini if the GEMINI_API_KEY secret is set, else Kokoro)
         type: boolean
         default: true
 
@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - name: Voices
         if: ${{ inputs.voices }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run voice -- "${{ inputs.episode }}"
       - name: Render
         run: npm run render -- "${{ inputs.episode }}"
