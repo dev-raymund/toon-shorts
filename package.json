@@ -1,0 +1,31 @@
+{
+  "name": "toon-shorts",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "tsx scripts/render.ts",
+    "write": "tsx scripts/write-episode.ts",
+    "typecheck": "tsc",
+    "voice": "tsx scripts/voice.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/luckiest-guy": "5.1.0",
+    "@remotion/cli": "4.0.548",
+    "kokoro-js": "1.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ep001",
+  "title": "The Honest Birthday Cake",
+  "logline": "Pip bakes Gizmo a birthday cake, and Gizmo, who can only tell the truth, has to review it without hurting Pip's feelings.",
+  "hook": "Pip shoves a lopsided cake at Gizmo, who freezes in alarm.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Cake is lopsided and smoking slightly. Gizmo overheats while trying to be nice.",
+      "beats": [
+        {"speaker": "pip", "line": "Surprise, Gizmo! I baked you a birthday cake!", "emotion": "happy", "action": "jump", "listenerEmotion": "shocked"},
+        {"speaker": "gizmo", "line": "You used the oven. Unsupervised.", "emotion": "shocked", "listenerEmotion": "smug"},
+        {"speaker": "pip", "line": "Five stars, right? Be honest.", "emotion": "smug", "action": "lean", "listenerEmotion": "neutral"},
+        {"speaker": "gizmo", "line": "Must tell truth. Must not hurt feelings. Overheating.", "emotion": "angry", "action": "shake", "listenerEmotion": "sad"},
+        {"speaker": "pip", "line": "Is it... that bad?", "emotion": "sad", "listenerEmotion": "angry"},
+        {"speaker": "gizmo", "line": "It is the best cake you have ever made.", "emotion": "happy", "listenerEmotion": "happy"},
+        {"speaker": "pip", "line": "Yes! Wait. It's the only cake I've ever made.", "emotion": "shocked", "action": "bounce", "listenerEmotion": "smug"},
+        {"speaker": "gizmo", "line": "Technically true is still true. Happy birthday to me.", "emotion": "smug", "listenerEmotion": "angry"}
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tries to fix the oven.",
+  "description": "Pip bakes Gizmo a birthday cake. Gizmo can only tell the truth. This is a problem.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": ["cartoon", "animation", "funny", "shorts", "pip and gizmo", "robot", "hamster"]
+}
