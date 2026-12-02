@@ -16,10 +16,14 @@ import {episodeSchema, type Beat, type CharacterId} from '../src/schema';
 
 type Clip = {samples: Int16Array; sampleRate: number};
 
-const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string}> = {
-  pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor'},
-  gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot'},
+// Each character's voice is locked: same preset voice, same style words, same seed, low
+// temperature. Without the seed and temperature, every line is a fresh random "performance"
+// and the voice drifts between lines and episodes. Don't change these once episodes are out.
+const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string; seed: number}> = {
+  pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor', seed: 1101},
+  gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot', seed: 2202},
 };
+const GEMINI_TEMPERATURE = 0.3;
 const KOKORO_VOICES: Record<CharacterId, {voice: string; speed: number}> = {
   pip: {voice: 'am_puck', speed: 1.1},
   gizmo: {voice: 'bm_george', speed: 0.9},
@@ -30,7 +34,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const geminiSpeak = async (beat: Beat): Promise<Clip> => {
   const key = process.env.GEMINI_API_KEY!;
   const model = process.env.GEMINI_TTS_MODEL ?? 'gemini-2.5-flash-preview-tts';
-  const {voice, style} = GEMINI_VOICES[beat.speaker];
+  const {voice, style, seed} = GEMINI_VOICES[beat.speaker];
+  let locked = true; // seed + temperature; dropped only if the model rejects them
   const text = `Read this line as ${style}, feeling ${beat.emotion}. Say only the line: ${beat.line}`;
   for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -38,13 +43,26 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
       body: JSON.stringify({
         contents: [{parts: [{text}]}],
-        generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}}},
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}},
+          ...(locked ? {seed, temperature: GEMINI_TEMPERATURE} : {}),
+        },
       }),
     });
     if (res.status === 429 || res.status >= 500) {
       console.log(`  rate limited (${res.status}), waiting ${attempt * 30}s`);
       await sleep(attempt * 30_000);
       continue;
+    }
+    if (res.status === 400 && locked) {
+      const body = await res.text();
+      if (/seed|temperature/i.test(body)) {
+        console.warn(`  model rejected seed/temperature, retrying without them: ${body.slice(0, 200)}`);
+        locked = false;
+        continue;
+      }
+      throw new Error(`Gemini TTS 400: ${body}`);
     }
     if (!res.ok) throw new Error(`Gemini TTS ${res.status}: ${await res.text()}`);
     const data = (await res.json()) as {candidates?: {content?: {parts?: {inlineData?: {data: string; mimeType: string}}[]}}[]};
