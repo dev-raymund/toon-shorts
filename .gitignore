@@ -2,4 +2,3 @@ node_modules
 out
 .env
 *.mp4
-public/audio

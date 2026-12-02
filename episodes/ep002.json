@@ -1,0 +1,81 @@
+{
+  "id": "ep002",
+  "title": "The Oven Overhaul",
+  "logline": "Pip repairs the kitchen oven without reading the manual, leading to unexpectedly chilling results.",
+  "hook": "Pip proudly powers on his freshly repaired oven, unleashing an icy blast.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "The oven is covered in mismatched wires and begins venting freezing fog. Gizmo's toast pops when startled.",
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Behold, Gizmo! I have officially repaired the kitchen oven!",
+          "emotion": "happy",
+          "action": "jump",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "There are twelve important screws left on the floor.",
+          "emotion": "neutral",
+          "action": "none",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "pip",
+          "line": "Merely spare hardware! Now, observe the blazing maximum heat!",
+          "emotion": "smug",
+          "action": "lean",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert! Frost is rapidly coating the kitchen cabinets.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked"
+        },
+        {
+          "speaker": "pip",
+          "line": "Frost? But I turned the dial all the way up!",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You installed the cooling fan backwards and upside down.",
+          "emotion": "neutral",
+          "action": "none",
+          "listenerEmotion": "sad"
+        },
+        {
+          "speaker": "pip",
+          "line": "Great. Now we have zero working ovens.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Correct. But our popsicles have never been safer.",
+          "emotion": "smug",
+          "action": "lean",
+          "listenerEmotion": "angry"
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a flying suit on the rooftop.",
+  "description": "Pip fixes the kitchen oven without instructions. Gizmo monitors the freezing consequences.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
