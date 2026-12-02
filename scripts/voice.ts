@@ -36,6 +36,7 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
   const model = process.env.GEMINI_TTS_MODEL ?? 'gemini-2.5-flash-preview-tts';
   const {voice, style, seed} = GEMINI_VOICES[beat.speaker];
   let locked = true; // seed + temperature; dropped only if the model rejects them
+  let unlockTemperature = false; // set after repeated empty responses
   const text = `Read this line as ${style}, feeling ${beat.emotion}. Say only the line: ${beat.line}`;
   for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -46,7 +47,8 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
         generationConfig: {
           responseModalities: ['AUDIO'],
           speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}},
-          ...(locked ? {seed, temperature: GEMINI_TEMPERATURE} : {}),
+          ...(locked ? {seed} : {}),
+          ...(locked && !unlockTemperature ? {temperature: GEMINI_TEMPERATURE} : {}),
         },
       }),
     });
@@ -67,12 +69,20 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
     if (!res.ok) throw new Error(`Gemini TTS ${res.status}: ${await res.text()}`);
     const data = (await res.json()) as {candidates?: {content?: {parts?: {inlineData?: {data: string; mimeType: string}}[]}}[]};
     const inline = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-    if (!inline) throw new Error(`No audio in response: ${JSON.stringify(data).slice(0, 300)}`);
+    if (!inline) {
+      // Gemini TTS sometimes returns finishReason OTHER with no audio. It is intermittent and
+      // more common at low temperature, so retry, and after the second miss keep only the seed.
+      const reason = (data as {candidates?: {finishReason?: string}[]}).candidates?.[0]?.finishReason;
+      console.warn(`  no audio (finishReason ${reason ?? 'none'}), retrying`);
+      if (attempt >= 2) unlockTemperature = true;
+      await sleep(10_000);
+      continue;
+    }
     const rate = Number(/rate=(\d+)/.exec(inline.mimeType)?.[1] ?? 24000);
     const buf = Buffer.from(inline.data, 'base64');
     return {samples: new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength / 2), sampleRate: rate};
   }
-  throw new Error('Gemini TTS kept rate limiting; try again later or use VOICE_ENGINE=kokoro');
+  throw new Error('Gemini TTS kept failing (rate limit or empty audio); try again later or use VOICE_ENGINE=kokoro');
 };
 
 const kokoroSpeaker = async () => {
