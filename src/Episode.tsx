@@ -5,9 +5,15 @@ import {CHARACTERS} from './characters';
 import {Background} from './components/Background';
 import {Captions} from './components/Captions';
 import type {Action, CharacterId, Emotion, Episode as EpisodeData} from './schema';
+import {planSfx, THEME_MUSIC} from './sfx';
 import {layoutEpisode, type TimedBeat} from './timing';
 
+/** music: a file under public/, or 'none'. Defaults to the generated Pip & Gizmo theme. */
 export type EpisodeProps = {episode: EpisodeData; music?: string};
+
+const MUSIC_VOLUME = 0.28;
+/** Music dips under dialogue so voices stay clear. */
+const MUSIC_UNDER_VOICE = 0.16;
 
 const STAGE: Record<CharacterId, {x: number}> = {
   pip: {x: 285},
@@ -118,7 +124,7 @@ const EndCard: React.FC<{text: string; frame: number}> = ({text, frame}) => {
   );
 };
 
-export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
+export const Episode: React.FC<EpisodeProps> = ({episode, music = THEME_MUSIC}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {scenes, endCardFrom} = layoutEpisode(episode);
@@ -148,7 +154,25 @@ export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
           </Sequence>
         ) : null,
       )}
-      {music && <Audio src={staticFile(music)} volume={0.12} loop />}
+      {planSfx(scenes, endCardFrom, fps).map((cue, i) => (
+        <Sequence key={`sfx-${i}`} from={cue.from} layout="none">
+          <Audio src={staticFile(`sfx/${cue.name}.wav`)} volume={cue.volume} />
+        </Sequence>
+      ))}
+      {music !== 'none' && (
+        <Audio
+          src={staticFile(music)}
+          loop
+          volume={(f) => {
+            const b = allBeats.find((x) => f >= x.from && f < x.from + x.durationInFrames);
+            const fadeOut = interpolate(f, [endCardFrom + fps * 1.5, endCardFrom + fps * 2.5], [1, 0], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            return (b && f < endCardFrom ? MUSIC_UNDER_VOICE : MUSIC_VOLUME) * fadeOut;
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 };
