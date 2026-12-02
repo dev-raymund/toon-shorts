@@ -67,7 +67,7 @@ const token = (await tokenRes.json()) as {access_token?: string; error?: string;
 if (!token.access_token) throw new Error(`Could not get an access token: ${token.error} ${token.error_description ?? ''}`);
 
 const number = Number(episode.id.slice(2));
-const title = `${episode.title} | Pip & Gizmo #${number}`.slice(0, 100);
+const title = `${episode.title} | Pip & Gizmo Ep ${number}`.slice(0, 100); // "#1" would turn into a hashtag
 const hashtags = '#shorts #cartoon #animation';
 const metadata = {
   snippet: {
