@@ -28,6 +28,9 @@ npm run voice -- episodes/epXXX.json
 npm run render -- episodes/epXXX.json
 
 # 5. REVIEW GATE: watch the MP4 before uploading.
+
+# 6. Upload as private with a scheduled publish time (see docs/youtube-setup.md)
+npm run upload -- episodes/epXXX.json
 ```
 
 No powerful computer? Add your key as a repository secret named `GEMINI_API_KEY`
@@ -55,6 +58,10 @@ Never commit API keys. Put them in a local `.env`-style shell export or a GitHub
 - Audience is general (13+); uploads are marked not made for kids.
 - Original characters only, and only music you have the rights to (YouTube Audio Library is free).
 
+On GitHub: **Render episode** (voices + video to review), then **Upload episode**
+once you're happy with it. One-time channel connection: [docs/youtube-setup.md](docs/youtube-setup.md).
+Every upload is logged in `data/uploads.json`, and an episode is never uploaded twice.
+
 ## Not built yet
 
-Upload and scheduling through the YouTube Data API, a review dashboard, and the stats loop.
+A review dashboard and the stats loop.
