@@ -11,7 +11,7 @@
  *
  * Writes public/audio/<id>/<n>.wav and fills audio + audioSeconds in the episode file.
  */
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {episodeSchema, type Beat, type CharacterId} from '../src/schema';
 
 type Clip = {samples: Int16Array; sampleRate: number};
@@ -138,16 +138,28 @@ console.log(`Voice engine: ${engine}`);
 const dir = `public/audio/${episode.id}`;
 mkdirSync(dir, {recursive: true});
 let n = 0;
+let voiced = 0;
+// Bump when voice settings change, so older clips are re-voiced.
+const VOICE_TAG = `${engine}-locked-v1`;
 for (const scene of episode.scenes) {
   for (const beat of scene.beats) {
     n += 1;
-    if (engine === 'gemini' && n > 1) await sleep(Number(process.env.TTS_DELAY_MS ?? 21_000)); // free tier: about 3 requests a minute
-    const clip = trimSilence(await speak(beat));
     const path = `${dir}/${String(n).padStart(2, '0')}.wav`;
+    // Resume: a line already voiced with the current locked settings is kept, so a run that
+    // hits the daily quota halfway can finish the rest the next day without redoing lines.
+    if (beat.voiceTag === VOICE_TAG && existsSync(path)) {
+      console.log(`${beat.speaker}: kept from earlier run`);
+      continue;
+    }
+    if (engine === 'gemini' && voiced > 0) await sleep(Number(process.env.TTS_DELAY_MS ?? 21_000)); // free tier: about 3 requests a minute
+    const clip = trimSilence(await speak(beat));
     writeFileSync(path, toWav(clip));
+    voiced += 1;
+    beat.voiceTag = VOICE_TAG;
     beat.audio = path.replace(/^public\//, '');
     beat.audioSeconds = Number((clip.samples.length / clip.sampleRate).toFixed(2));
     console.log(`${beat.speaker}: ${beat.line} (${beat.audioSeconds}s)`);
+    writeFileSync(file, JSON.stringify(episode, null, 2) + '\n');
   }
 }
 writeFileSync(file, JSON.stringify(episode, null, 2) + '\n');

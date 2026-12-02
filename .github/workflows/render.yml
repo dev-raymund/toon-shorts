@@ -33,7 +33,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run voice -- "${{ inputs.episode }}"
       - name: Save voices to the repo
-        if: ${{ inputs.voices }}
+        if: ${{ always() && inputs.voices }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

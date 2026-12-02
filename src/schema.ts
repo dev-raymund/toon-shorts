@@ -16,6 +16,7 @@ export const beatSchema = z.object({
   audio: z.string().optional(),
   /** Seconds the clip lasts; filled in by the voice step. */
   audioSeconds: z.number().positive().optional(),
+  voiceTag: z.string().optional(),
 });
 
 export const sceneSchema = z.object({
