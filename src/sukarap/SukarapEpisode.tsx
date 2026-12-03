@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FONT} from '../font';
 import {FPS} from '../timing';
-import {MudFront, Place} from './Places';
+import {DirtBike, MudFront, Place} from './Places';
 import {Rider, RIDERS} from './Rider';
 import type {Action, Beat, Episode, RiderId, Scene} from './schema';
 
@@ -57,7 +57,7 @@ const Captions: React.FC<{beat: TimedBeat; frame: number}> = ({beat, frame}) => 
   const color = RIDERS[beat.speaker].captionColor;
   const pop = spring({frame, fps, config: {damping: 14, mass: 0.6}});
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top: 1440, textAlign: 'center', transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, fontFamily: FONT}}>
+    <div style={{position: 'absolute', left: 60, right: 60, top: 1490, textAlign: 'center', transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, fontFamily: FONT}}>
       <div style={{fontSize: 40, color, marginBottom: 10, WebkitTextStroke: '10px #111', paintOrder: 'stroke fill'}}>{RIDERS[beat.speaker].name.toUpperCase()}</div>
       <div style={{fontSize: 66, lineHeight: 1.16, letterSpacing: 1}}>
         {words.map((word, i) => {
@@ -122,7 +122,7 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: '#111'}}>
-      <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${1.06 * punch})`, transformOrigin: '50% 60%', opacity: sceneIn}}>
+      <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${1.09 * punch})`, transformOrigin: '50% 60%', opacity: sceneIn}}>
         <Place kind={scene.place} frame={frame - scene.from} />
         {/* listeners first, speaker last so they are drawn in front */}
         {[...scene.cast].sort((a, b) => Number(a === beat.speaker) - Number(b === beat.speaker)).map((id: RiderId) => {
@@ -138,6 +138,13 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
             </div>
           );
         })}
+        {/* each rider stands behind their own bike */}
+        <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position: 'absolute', inset: 0}}>
+          {scene.cast.map((id, i) => {
+            const b = RIDERS[id].bike;
+            return <DirtBike key={id} x={slots[i] + (scene.cast.length === 3 ? 10 : 30)} y={1418} color={b.body} trim={b.trim} trim2={b.trim2} style={b.style} scale={scene.cast.length === 3 ? 1.0 : 1.25} flip={i < scene.cast.length / 2} />;
+          })}
+        </svg>
         {scene.place === 'mudpit' && <MudFront frame={frame} />}
       </AbsoluteFill>
       {frame < endCardFrom && <Captions beat={beat} frame={local} />}

@@ -19,6 +19,11 @@ export type RiderLook = {
   /** Bebe's default face is calm, half-closed eyes. */
   sleepyEyes?: boolean;
   blinkOffset: number;
+  /** Second accent (Jayr's USA-style stripes). */
+  accent2?: string;
+  /** Helmet peak color when it differs from the jersey accent. */
+  helmetAccent?: string;
+  bike: {model: string; body: string; trim: string; trim2?: string; style: 'dirt' | 'underbone'};
 };
 
 /**
@@ -26,13 +31,21 @@ export type RiderLook = {
  * (see the character sheet doc) before anything is posted.
  */
 export const RIDERS: Record<RiderId, RiderLook> = {
-  raymund: {name: 'Raymund', helmet: '#E63946', jersey: '#E63946', accent: '#FFD166', skin: '#B9825A', number: '1', captionColor: '#FF7B86', prop: 'map', blinkOffset: 0},
-  jayr: {name: 'Jayr', helmet: '#FFD166', jersey: '#FFD166', accent: '#1D3557', skin: '#BE875C', number: '22', captionColor: '#FFE08A', prop: 'selfie', blinkOffset: 66},
-  mico: {name: 'Mico', helmet: '#3A86FF', jersey: '#3A86FF', accent: '#FFFFFF', skin: '#C99169', number: '7', captionColor: '#7FB2FF', prop: 'camera', blinkOffset: 31},
-  bebe: {name: 'Bebe', helmet: '#8338EC', jersey: '#2B2D42', accent: '#B38CFF', skin: '#A8714B', number: '99', captionColor: '#C6A4FF', prop: 'none', sleepyEyes: true, blinkOffset: 57},
-  ivan: {name: 'Ivan', helmet: '#FB8500', jersey: '#FB8500', accent: '#023047', skin: '#B47A50', number: '10', captionColor: '#FFB04D', prop: 'wrench', blinkOffset: 13},
-  bheboy: {name: 'Bheboy', helmet: '#06D6A0', jersey: '#06D6A0', accent: '#FFD166', skin: '#C08A60', number: '88', captionColor: '#55F0C4', prop: 'snacks', build: 1.18, blinkOffset: 77},
-  ramil: {name: 'Ramil', helmet: '#F1F1F1', jersey: '#8D99AE', accent: '#E63946', skin: '#9E6B47', number: '54', captionColor: '#E4E9F2', prop: 'none', mustache: true, blinkOffset: 44},
+  // Colors and bikes from Raymund (Dec 3). Each friend can still change their own.
+  raymund: {name: 'Raymund', helmet: '#1C1F2A', jersey: '#1C1F2A', accent: '#FFD100', skin: '#B9825A', number: '1', captionColor: '#FFD84D', prop: 'map', blinkOffset: 0,
+    bike: {model: 'KLX150', body: '#1C1F2A', trim: '#FFD100', style: 'dirt'}},
+  jayr: {name: 'Jayr', helmet: '#F4F4F4', jersey: '#F4F4F4', accent: '#B22234', accent2: '#3C3B6E', skin: '#BE875C', number: '22', captionColor: '#FF8A8A', prop: 'selfie', blinkOffset: 66,
+    bike: {model: 'KLX150', body: '#F4F4F4', trim: '#B22234', trim2: '#3C3B6E', style: 'dirt'}},
+  mico: {name: 'Mico', helmet: '#1B1B1B', jersey: '#D62828', accent: '#1B1B1B', helmetAccent: '#D62828', skin: '#C99169', number: '7', captionColor: '#FF6B6B', prop: 'camera', blinkOffset: 31,
+    bike: {model: 'KLX150', body: '#1B1B1B', trim: '#D62828', style: 'dirt'}},
+  bebe: {name: 'Bebe', helmet: '#6CC24A', jersey: '#2B2D42', accent: '#6CC24A', skin: '#A8714B', number: '99', captionColor: '#9BE37A', prop: 'none', sleepyEyes: true, blinkOffset: 57,
+    bike: {model: 'KLX150', body: '#6CC24A', trim: '#1B1B1B', style: 'dirt'}},
+  ivan: {name: 'Ivan', helmet: '#FB8500', jersey: '#FB8500', accent: '#023047', skin: '#B47A50', number: '10', captionColor: '#FFB04D', prop: 'wrench', blinkOffset: 13,
+    bike: {model: 'XRM125', body: '#C1121F', trim: '#1B1B1B', style: 'underbone'}},
+  bheboy: {name: 'Bheboy', helmet: '#2D6CDF', jersey: '#2D6CDF', accent: '#FFD166', skin: '#C08A60', number: '88', captionColor: '#7FB2FF', prop: 'snacks', build: 1.18, blinkOffset: 77,
+    bike: {model: 'DT125', body: '#2D6CDF', trim: '#F4F4F4', style: 'dirt'}},
+  ramil: {name: 'Ramil', helmet: '#F1F1F1', jersey: '#8D99AE', accent: '#E63946', skin: '#9E6B47', number: '54', captionColor: '#E4E9F2', prop: 'none', mustache: true, blinkOffset: 44,
+    bike: {model: 'Pantra', body: '#D62828', trim: '#F1F1F1', style: 'dirt'}},
 };
 
 const Eye: React.FC<{cx: number; emotion: Emotion; blink: boolean; sleepy?: boolean; skin: string; flip?: boolean}> = ({cx, emotion, blink, sleepy, skin, flip}) => {
@@ -138,6 +151,7 @@ export const Rider: React.FC<{id: RiderId; emotion: Emotion; talking: boolean; f
         <path d="M58 640 L66 470 Q72 404 150 392 L250 392 Q328 404 334 470 L342 640Z" fill={r.jersey} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
         <path d="M150 392 Q200 430 250 392" fill="none" stroke={r.accent} strokeWidth={12} />
         <path d="M72 470 L118 470 M282 470 L328 470" stroke={r.accent} strokeWidth={14} />
+        {r.accent2 && <path d="M70 490 L116 490 M284 490 L330 490" stroke={r.accent2} strokeWidth={10} />}
         <circle cx={200} cy={520} r={52} fill={r.accent} stroke={INK} strokeWidth={5} />
       </g>
       <text x={200} y={540} textAnchor="middle" fontSize={r.number.length > 1 ? 50 : 60} fontFamily="Arial Black, Arial" fill={r.jersey === r.accent ? INK : r.jersey} stroke={INK} strokeWidth={1.5}>
@@ -150,7 +164,9 @@ export const Rider: React.FC<{id: RiderId; emotion: Emotion; talking: boolean; f
       <circle cx={200} cy={255} r={142} fill={r.helmet} stroke={INK} strokeWidth={7} />
       <path d="M78 300 Q86 392 200 400 Q314 392 322 300" fill={r.helmet} stroke={INK} strokeWidth={7} />
       <ellipse cx={200} cy={298} rx={96} ry={98} fill={r.skin} stroke={INK} strokeWidth={6} />
-      <path d="M48 168 Q200 92 352 168 L380 150 Q200 40 30 150Z" fill={r.accent} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M48 168 Q200 92 352 168 L380 150 Q200 40 30 150Z" fill={r.helmetAccent ?? r.accent} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {r.accent2 && <path d="M120 140 Q200 118 280 140" stroke={r.accent2} strokeWidth={18} fill="none" />}
+      {r.helmetAccent && <path d="M70 250 Q60 330 96 380 M330 250 Q340 330 304 380" stroke={r.helmetAccent} strokeWidth={14} fill="none" />}
       <path d="M62 214 Q200 178 338 214" stroke={INK} strokeWidth={14} fill="none" />
       <rect x={118} y={180} width={74} height={44} rx={20} fill="#9FE3FF" stroke={INK} strokeWidth={6} />
       <rect x={208} y={180} width={74} height={44} rx={20} fill="#9FE3FF" stroke={INK} strokeWidth={6} />

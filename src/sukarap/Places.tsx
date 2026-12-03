@@ -3,18 +3,39 @@ import type {Scene} from './schema';
 
 const INK = '#1E1A17';
 
-export const DirtBike: React.FC<{x: number; y: number; color: string; scale?: number; flip?: boolean}> = ({x, y, color, scale = 1, flip}) => (
+export const DirtBike: React.FC<{x: number; y: number; color: string; trim?: string; trim2?: string; style?: 'dirt' | 'underbone'; label?: string; scale?: number; flip?: boolean}> = ({
+  x, y, color, trim = '#1B1B1B', trim2, style = 'dirt', label, scale = 1, flip,
+}) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`}>
     <circle cx={-110} cy={0} r={62} fill="#2A2A2A" stroke={INK} strokeWidth={8} />
     <circle cx={-110} cy={0} r={22} fill="#9AA5B1" />
     <circle cx={120} cy={0} r={62} fill="#2A2A2A" stroke={INK} strokeWidth={8} />
     <circle cx={120} cy={0} r={22} fill="#9AA5B1" />
-    <path d="M-110 0 L-30 -70 L60 -70 L120 0" stroke="#4A4A4A" strokeWidth={14} fill="none" strokeLinejoin="round" />
-    <path d="M-60 -110 L50 -110 Q80 -110 70 -80 L-20 -70 Q-70 -70 -60 -110Z" fill={color} stroke={INK} strokeWidth={7} />
-    <path d="M-140 -95 L-40 -100" stroke={INK} strokeWidth={14} strokeLinecap="round" />
-    <path d="M90 -60 L120 0 M90 -60 L80 -150 M60 -150 L110 -150" stroke="#4A4A4A" strokeWidth={10} strokeLinecap="round" fill="none" />
-    <path d="M100 -95 L160 -80 L150 -60" fill={color} stroke={INK} strokeWidth={6} />
-    <rect x={-40} y={-60} width={70} height={46} rx={8} fill="#6B6B6B" stroke={INK} strokeWidth={6} />
+    {style === 'underbone' ? (
+      <>
+        {/* XRM-style underbone: step-through frame, leg shield, raised trail fenders */}
+        <path d="M-110 0 L-60 -40 L40 -40 L120 0" stroke="#4A4A4A" strokeWidth={12} fill="none" strokeLinejoin="round" />
+        <path d="M-90 -95 L-10 -95 Q10 -95 0 -70 L-80 -60 Q-110 -60 -90 -95Z" fill={trim} stroke={INK} strokeWidth={7} />
+        <path d="M-10 -70 Q20 -30 70 -40 L92 -130 Q60 -140 40 -100 Q30 -70 -10 -70Z" fill={color} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M-150 -60 Q-110 -90 -70 -60" stroke={color} strokeWidth={14} fill="none" strokeLinecap="round" />
+      </>
+    ) : (
+      <>
+        <path d="M-110 0 L-30 -70 L60 -70 L120 0" stroke="#4A4A4A" strokeWidth={14} fill="none" strokeLinejoin="round" />
+        <path d="M-60 -110 L50 -110 Q80 -110 70 -80 L-20 -70 Q-70 -70 -60 -110Z" fill={color} stroke={INK} strokeWidth={7} />
+        <path d="M-40 -100 L40 -100" stroke={trim} strokeWidth={10} strokeLinecap="round" />
+        {trim2 && <path d="M-30 -86 L30 -86" stroke={trim2} strokeWidth={8} strokeLinecap="round" />}
+        <path d="M-140 -95 L-40 -100" stroke={trim} strokeWidth={14} strokeLinecap="round" />
+        <path d="M100 -95 L160 -80 L150 -60" fill={color} stroke={INK} strokeWidth={6} />
+        <rect x={-40} y={-60} width={70} height={46} rx={8} fill="#6B6B6B" stroke={INK} strokeWidth={6} />
+      </>
+    )}
+    <path d="M90 -60 L120 0 M90 -60 L80 -150 M55 -150 L110 -150" stroke="#4A4A4A" strokeWidth={10} strokeLinecap="round" fill="none" />
+    {label && (
+      <text x={0} y={-118} textAnchor="middle" fontSize={30} fontFamily="Arial Black, Arial" fill="#fff" stroke={INK} strokeWidth={2} transform={flip ? 'scale(-1 1)' : undefined}>
+        {label}
+      </text>
+    )}
   </g>
 );
 
@@ -56,8 +77,6 @@ const Trail: React.FC<{frame: number}> = ({frame}) => (
     {/* dirt trail */}
     <path d="M380 1060 Q560 1040 620 1080 Q520 1250 1080 1600 V1920 H0 V1500 Q420 1250 380 1060Z" fill="#B07A4A" />
     <path d="M430 1120 Q520 1300 300 1500" stroke="#8C5E36" strokeWidth={10} fill="none" strokeDasharray="30 26" />
-    <DirtBike x={190} y={1250} color="#3A86FF" scale={0.7} />
-    <DirtBike x={900} y={1270} color="#E63946" scale={0.7} flip />
     {/* "shortcut" sign */}
     <g transform="translate(560 690) rotate(6)">
       <rect x={-6} y={0} width={16} height={130} fill="#7A5230" />
@@ -80,7 +99,6 @@ const MudPit: React.FC<{frame: number}> = ({frame}) => (
       const t = (frame / 30 + i * 0.7) % 3;
       return <circle key={i} cx={80 + i * 115} cy={1150 + (i % 3) * 40} r={6 + t * 8} fill="none" stroke="#8A6440" strokeWidth={5} opacity={1 - t / 3} />;
     })}
-    <DirtBike x={880} y={1100} color="#06D6A0" scale={0.55} flip />
     <g transform="translate(150 1010) rotate(-8)">
       <rect x={-6} y={0} width={14} height={110} fill="#5A3A1E" />
       <rect x={-80} y={-26} width={170} height={52} rx={6} fill="#F4E1B0" stroke={INK} strokeWidth={5} />
@@ -126,7 +144,6 @@ const Carinderia: React.FC<{frame: number}> = () => (
       <text x={5} y={-8} textAnchor="middle" fontSize={22} fontFamily="Arial Black, Arial" fill={INK}>ALMUSAL</text>
       <text x={5} y={20} textAnchor="middle" fontSize={22} fontFamily="Arial Black, Arial" fill="#C0392B">6AM-10AM</text>
     </g>
-    <DirtBike x={170} y={1150} color="#8338EC" scale={0.55} />
   </svg>
 );
 
