@@ -1,0 +1,22 @@
+name: Sukarap voice test
+on:
+  push:
+    paths:
+      - 'scripts/sukarap_voice_test.py'
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts==7.4.2
+      - run: python scripts/sukarap_voice_test.py public/audio/sukarap/voice-test
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/sukarap/voice-test
+          git diff --cached --quiet || (git commit -m "Sukarap voice test samples [skip ci]" && git pull --rebase && git push)
