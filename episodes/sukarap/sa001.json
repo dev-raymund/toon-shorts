@@ -13,21 +13,27 @@
           "camera": "zoomIn",
           "fx": "speedlines",
           "sfx": "engine",
-          "boom": "BRAAAP!"
+          "boom": "BRAAAP!",
+          "audio": "audio/sukarap/sa001/01.mp3",
+          "audioSeconds": 3.94
         },
         {
           "panel": "mon-smug",
           "speaker": "mon",
           "line": "Relax lang, Bebe. Malapit na lang tayo.",
           "en": "Relax, Bebe. We're almost there.",
-          "camera": "panRight"
+          "camera": "panRight",
+          "audio": "audio/sukarap/sa001/02.mp3",
+          "audioSeconds": 3.82
         },
         {
           "panel": "vloggers",
           "speaker": "jayr",
           "line": "Mga ka-Sukarap! Peaceful ride lang tayo today!",
           "en": "Sukarap fam! Just a peaceful ride today!",
-          "camera": "zoomOut"
+          "camera": "zoomOut",
+          "audio": "audio/sukarap/sa001/03.mp3",
+          "audioSeconds": 3.72
         },
         {
           "panel": "dog-angry",
@@ -46,7 +52,9 @@
           "line": "Pre... bakit nakatingin sa'kin 'yung aso?",
           "en": "Bro... why is that dog staring at me?",
           "camera": "zoomIn",
-          "fx": "focus"
+          "fx": "focus",
+          "audio": "audio/sukarap/sa001/05.mp3",
+          "audioSeconds": 2.93
         },
         {
           "panel": "ramil-shout",
@@ -55,7 +63,9 @@
           "en": "Bheboy! Your pandesal! Throw it!",
           "camera": "shake",
           "fx": "impact",
-          "sfx": "whoosh"
+          "sfx": "whoosh",
+          "audio": "audio/sukarap/sa001/06.mp3",
+          "audioSeconds": 5.42
         },
         {
           "panel": "bheboy-shocked",
@@ -63,7 +73,9 @@
           "line": "Hindi! Almusal ko 'to!",
           "en": "No! That's my breakfast!",
           "camera": "punchIn",
-          "fx": "focus"
+          "fx": "focus",
+          "audio": "audio/sukarap/sa001/07.mp3",
+          "audioSeconds": 3.31
         },
         {
           "panel": "chase",
@@ -73,14 +85,18 @@
           "camera": "panLeft",
           "fx": "speedlines",
           "sfx": "engine",
-          "boom": "ARF! ARF!"
+          "boom": "ARF! ARF!",
+          "audio": "audio/sukarap/sa001/08.mp3",
+          "audioSeconds": 4.68
         },
         {
           "panel": "ivan-ziptie",
           "speaker": "ivan",
           "line": "Kalma! Kaya 'yan ng zip tie!",
           "en": "Calm down! Zip ties can handle it!",
-          "camera": "zoomIn"
+          "camera": "zoomIn",
+          "audio": "audio/sukarap/sa001/09.mp3",
+          "audioSeconds": 3.38
         },
         {
           "panel": "mon-smug",
@@ -88,7 +104,9 @@
           "line": "Paano?! Aso 'yan!",
           "en": "How?! It's a dog!",
           "camera": "shake",
-          "fx": "impact"
+          "fx": "impact",
+          "audio": "audio/sukarap/sa001/10.mp3",
+          "audioSeconds": 2.76
         },
         {
           "panel": "bebe-calm",
@@ -97,7 +115,9 @@
           "en": "...Fine, I got this.",
           "camera": "slowZoom",
           "fx": "slowmo",
-          "sfx": "rev"
+          "sfx": "rev",
+          "audio": "audio/sukarap/sa001/11.mp3",
+          "audioSeconds": 2.14
         },
         {
           "panel": "bebe-dog",
@@ -105,21 +125,27 @@
           "line": "Gutom ka lang pala, bantay.",
           "en": "You were just hungry, buddy.",
           "camera": "zoomOut",
-          "sfx": "bark"
+          "sfx": "bark",
+          "audio": "audio/sukarap/sa001/12.mp3",
+          "audioSeconds": 2.64
         },
         {
           "panel": "squad-tired",
           "speaker": "bheboy",
           "line": "Ako 'yung nagutom, ako 'yung nawalan.",
           "en": "I'm the hungry one, and I'm the one who lost.",
-          "camera": "panRight"
+          "camera": "panRight",
+          "audio": "audio/sukarap/sa001/13.mp3",
+          "audioSeconds": 3.02
         },
         {
           "panel": "squad-tired",
           "speaker": "mon",
           "line": "Sabi ko sa inyo, malapit na lang.",
           "en": "Told you, we were almost there.",
-          "camera": "zoomIn"
+          "camera": "zoomIn",
+          "audio": "audio/sukarap/sa001/14.mp3",
+          "audioSeconds": 2.5
         }
       ]
     }
