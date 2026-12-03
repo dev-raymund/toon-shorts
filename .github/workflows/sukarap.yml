@@ -1,0 +1,51 @@
+name: Sukarap Squad episode
+
+# Voices (free edge-tts Filipino voices) + render for a Sukarap Squad episode.
+# Runs on push to Sukarap files, or from the Actions tab.
+on:
+  push:
+    paths:
+      - 'episodes/sukarap/**.json'
+      - 'src/sukarap/**'
+      - 'scripts/sukarap_voice.py'
+      - '.github/workflows/sukarap.yml'
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode file
+        default: episodes/sukarap/sk001.json
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ inputs.episode || 'episodes/sukarap/sk001.json' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install edge-tts==7.4.2
+      - name: Voices
+        run: python scripts/sukarap_voice.py "$EPISODE"
+      - name: Save voices to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/sukarap "$EPISODE"
+          git diff --cached --quiet || (git commit -m "Voice $EPISODE [skip ci]" && git push)
+      - name: Render
+        run: npx tsx scripts/sukarap-render.ts "$EPISODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sukarap-video
+          path: out/*.mp4

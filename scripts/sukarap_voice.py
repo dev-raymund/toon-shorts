@@ -1,0 +1,60 @@
+"""Voice a Sukarap Squad episode with free Filipino (fil-PH) neural voices via edge-tts.
+
+    pip install edge-tts==7.4.2
+    python scripts/sukarap_voice.py episodes/sukarap/sk001.json
+
+Microsoft offers two Filipino voices (Angelo, male; Blessica, female). Each rider gets
+their own pitch and speed so the seven sound different. Writes
+public/audio/sukarap/<id>/<n>.mp3 and fills audio + audioSeconds in the episode file.
+Needs ffprobe (from ffmpeg) to measure clip length.
+"""
+import asyncio
+import json
+import os
+import subprocess
+import sys
+
+import edge_tts
+
+VOICES = {
+    # rider: (voice, pitch, rate)
+    "raymund": ("fil-PH-AngeloNeural", "+0Hz", "+8%"),
+    "jayr": ("fil-PH-AngeloNeural", "+14Hz", "+14%"),
+    "mico": ("fil-PH-AngeloNeural", "+8Hz", "+18%"),
+    "bebe": ("fil-PH-AngeloNeural", "-6Hz", "-8%"),
+    "ivan": ("fil-PH-AngeloNeural", "-10Hz", "+2%"),
+    "bheboy": ("fil-PH-AngeloNeural", "+4Hz", "-4%"),
+    "ramil": ("fil-PH-AngeloNeural", "-18Hz", "-10%"),
+}
+
+
+def seconds(path: str) -> float:
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]
+    )
+    return round(float(out.strip()), 2)
+
+
+async def main(path: str) -> None:
+    with open(path, encoding="utf-8") as f:
+        ep = json.load(f)
+    out_dir = os.path.join("public", "audio", "sukarap", ep["id"])
+    os.makedirs(out_dir, exist_ok=True)
+    n = 0
+    for scene in ep["scenes"]:
+        for beat in scene["beats"]:
+            n += 1
+            voice, pitch, rate = VOICES[beat["speaker"]]
+            rel = f"audio/sukarap/{ep['id']}/{n:02d}.mp3"
+            dest = os.path.join("public", rel)
+            await edge_tts.Communicate(beat["line"], voice, pitch=pitch, rate=rate).save(dest)
+            beat["audio"] = rel
+            beat["audioSeconds"] = seconds(dest)
+            print(f"{n:02d} {beat['speaker']}: {beat['audioSeconds']}s")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(ep, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1]))

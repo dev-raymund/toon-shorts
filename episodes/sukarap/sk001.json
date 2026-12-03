@@ -1,0 +1,150 @@
+{
+  "id": "sk001",
+  "title": "Shortcut Daw",
+  "logline": "Raymund promises a five-minute shortcut. Three hours and one giant mud pit later, the squad ends up right back where they had breakfast.",
+  "scenes": [
+    {
+      "place": "trail",
+      "note": "Morning, trailhead. Raymund points at a tiny path into the bushes. Jayr and Mico start vlogging.",
+      "cast": [
+        "jayr",
+        "raymund",
+        "mico"
+      ],
+      "beats": [
+        {
+          "speaker": "raymund",
+          "line": "Mga pre, may shortcut ako. Limang minuto lang, promise!",
+          "en": "Guys, I know a shortcut. Five minutes, promise!",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "jayr",
+          "line": "Uy, content 'to! Mico, i-record mo!",
+          "en": "Ooh, this is content! Mico, record this!",
+          "emotion": "happy",
+          "action": "jump",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "mico",
+          "line": "Live na tayo! Sukarap Squad, shortcut challenge!",
+          "en": "We're live! Sukarap Squad, shortcut challenge!",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy"
+        }
+      ]
+    },
+    {
+      "place": "mudpit",
+      "note": "A mud pit the size of a basketball court. Everyone is knee deep.",
+      "cast": [
+        "bheboy",
+        "raymund",
+        "ivan"
+      ],
+      "beats": [
+        {
+          "speaker": "bheboy",
+          "line": "Raymund... bakit may putikan na kasing laki ng basketball court?",
+          "en": "Raymund... why is there a mud pit the size of a basketball court?",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "raymund",
+          "line": "Malapit na lang! Mga... sampung putikan na lang.",
+          "en": "Almost there! Just... ten more mud pits.",
+          "emotion": "smug",
+          "action": "none",
+          "listenerEmotion": "angry"
+        },
+        {
+          "speaker": "ivan",
+          "line": "Chill lang. Kahit ano, kaya 'yan ng zip tie.",
+          "en": "Relax. Zip ties can fix anything.",
+          "emotion": "happy",
+          "action": "lean",
+          "listenerEmotion": "shocked"
+        }
+      ]
+    },
+    {
+      "place": "mudpit",
+      "note": "Bebe rides straight through while the vloggers miss it.",
+      "cast": [
+        "jayr",
+        "bebe",
+        "mico"
+      ],
+      "beats": [
+        {
+          "speaker": "jayr",
+          "line": "Naubos battery namin! Bebe, ulitin mo, isang take pa!",
+          "en": "Our batteries died! Bebe, do it again, one more take!",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "bebe",
+          "line": "...Sige, ako na.",
+          "en": "...Fine, I'll handle it.",
+          "emotion": "smug",
+          "action": "jump",
+          "listenerEmotion": "shocked"
+        }
+      ]
+    },
+    {
+      "place": "carinderia",
+      "note": "Sunset. They roll up to a carinderia that looks very familiar.",
+      "cast": [
+        "bheboy",
+        "ramil",
+        "raymund"
+      ],
+      "beats": [
+        {
+          "speaker": "bheboy",
+          "line": "Tatlong oras na tayo. Kain muna tayo, please.",
+          "en": "It's been three hours. Can we please eat.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "ramil",
+          "line": "Noong panahon namin... dito rin tayo nag-almusal kanina.",
+          "en": "Back in my day... wait, this is where we had breakfast.",
+          "emotion": "shocked",
+          "action": "lean",
+          "listenerEmotion": "shocked"
+        },
+        {
+          "speaker": "raymund",
+          "line": "O, 'di ba? Shortcut pabalik!",
+          "en": "See? A shortcut back!",
+          "emotion": "smug",
+          "action": "bounce",
+          "listenerEmotion": "angry"
+        }
+      ]
+    }
+  ],
+  "endCard": "Next: Ivan's bike vs. one zip tie",
+  "description": "Raymund knows a shortcut. It is not a shortcut.\n\nSukarap Squad is an original Tagalog cartoon about seven trail-riding friends who never make it anywhere on time. Helmets always on.",
+  "tags": [
+    "sukarap squad",
+    "trail ride",
+    "tagalog",
+    "pinoy cartoon",
+    "funny",
+    "motor",
+    "shorts"
+  ]
+}

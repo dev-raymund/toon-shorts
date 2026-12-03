@@ -1,0 +1,156 @@
+import React from 'react';
+import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {FONT} from '../font';
+import {FPS} from '../timing';
+import {MudFront, Place} from './Places';
+import {Rider, RIDERS} from './Rider';
+import type {Action, Beat, Episode, RiderId, Scene} from './schema';
+
+export type SukarapProps = {episode: Episode; music?: string};
+
+const END_CARD_SECONDS = 2.8;
+const PAD = 0.45;
+const beatSeconds = (b: Beat) => (b.audioSeconds ? b.audioSeconds + PAD : Math.max(1.4, b.line.split(/\s+/).length / 2.6 + PAD));
+
+type TimedBeat = Beat & {from: number; durationInFrames: number; sceneIndex: number};
+type TimedScene = Scene & {from: number; durationInFrames: number; beats: TimedBeat[]};
+
+export const layoutSukarap = (episode: Episode) => {
+  let cursor = 0;
+  const scenes: TimedScene[] = episode.scenes.map((scene, sceneIndex) => {
+    const start = cursor;
+    const beats = scene.beats.map((b) => {
+      const durationInFrames = Math.round(beatSeconds(b) * FPS);
+      const t = {...b, from: cursor, durationInFrames, sceneIndex};
+      cursor += durationInFrames;
+      return t;
+    });
+    return {...scene, beats, from: start, durationInFrames: cursor - start};
+  });
+  return {scenes, endCardFrom: cursor, totalFrames: cursor + Math.round(END_CARD_SECONDS * FPS)};
+};
+
+const SLOTS: Record<number, number[]> = {1: [540], 2: [300, 780], 3: [190, 540, 890]};
+
+const actionTransform = (action: Action, frame: number, fps: number) => {
+  switch (action) {
+    case 'bounce':
+      return `translateY(${-Math.abs(Math.sin(frame / 5)) * 30}px)`;
+    case 'shake':
+      return `translateX(${Math.sin(frame * 1.9) * 14 * Math.max(0, 1 - frame / (fps * 1.2))}px)`;
+    case 'jump': {
+      const t = Math.min(1, frame / (fps * 0.7));
+      return `translateY(${-Math.sin(t * Math.PI) * 160}px)`;
+    }
+    case 'lean':
+      return 'rotate(-6deg)';
+    default:
+      return 'none';
+  }
+};
+
+const Captions: React.FC<{beat: TimedBeat; frame: number}> = ({beat, frame}) => {
+  const {fps} = useVideoConfig();
+  const words = beat.line.split(/\s+/);
+  const spoken = beat.durationInFrames - Math.round(PAD * fps);
+  const perWord = spoken / words.length;
+  const color = RIDERS[beat.speaker].captionColor;
+  const pop = spring({frame, fps, config: {damping: 14, mass: 0.6}});
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top: 1440, textAlign: 'center', transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, fontFamily: FONT}}>
+      <div style={{fontSize: 40, color, marginBottom: 10, WebkitTextStroke: '10px #111', paintOrder: 'stroke fill'}}>{RIDERS[beat.speaker].name.toUpperCase()}</div>
+      <div style={{fontSize: 66, lineHeight: 1.16, letterSpacing: 1}}>
+        {words.map((word, i) => {
+          const start = i * perWord;
+          const active = frame >= start && frame < start + perWord;
+          return (
+            <span key={i} style={{display: 'inline-block', margin: '0 9px', color: active ? color : '#fff', opacity: frame >= start ? 1 : 0.35, transform: active ? 'scale(1.1)' : 'none', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill'}}>
+              {word}
+            </span>
+          );
+        })}
+      </div>
+      {beat.en && (
+        <div style={{marginTop: 18, fontFamily: 'Arial, sans-serif', fontWeight: 700, fontSize: 36, color: '#fff', background: 'rgba(0,0,0,0.55)', borderRadius: 14, padding: '8px 18px', display: 'inline-block'}}>
+          {beat.en}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Title: React.FC<{title: string; frame: number}> = ({title, frame}) => {
+  const {fps} = useVideoConfig();
+  const p = spring({frame, fps, config: {damping: 12}});
+  const out = interpolate(frame, [fps * 2.2, fps * 2.6], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div style={{position: 'absolute', top: 140, left: 40, right: 40, textAlign: 'center', opacity: out, transform: `translateY(${interpolate(p, [0, 1], [-60, 0])}px)`, fontFamily: FONT}}>
+      <div style={{fontSize: 44, color: '#fff', WebkitTextStroke: '10px #111', paintOrder: 'stroke fill'}}>SUKARAP SQUAD</div>
+      <div style={{fontSize: 84, color: '#FFD166', WebkitTextStroke: '14px #111', paintOrder: 'stroke fill', lineHeight: 1.05}}>{title}</div>
+    </div>
+  );
+};
+
+const EndCard: React.FC<{text: string; frame: number}> = ({text, frame}) => {
+  const {fps} = useVideoConfig();
+  const p = spring({frame, fps, config: {damping: 13}});
+  return (
+    <AbsoluteFill style={{background: 'rgba(25,18,12,0.75)', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{transform: `scale(${p})`, textAlign: 'center', padding: '0 70px', fontFamily: FONT, fontSize: 70, color: '#fff', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', lineHeight: 1.15}}>
+        {text}
+        <div style={{marginTop: 40, fontSize: 60, color: '#FFD166'}}>Sukarap Squad</div>
+        <div style={{marginTop: 16, fontSize: 34, color: '#fff'}}>Helmet lagi. Ingat sa trail!</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const {scenes, endCardFrom} = layoutSukarap(episode);
+  const all = scenes.flatMap((s) => s.beats);
+  const beat = all.find((b) => frame >= b.from && frame < b.from + b.durationInFrames) ?? all[all.length - 1];
+  const scene = scenes[beat.sceneIndex];
+  const local = frame - beat.from;
+  const slots = SLOTS[scene.cast.length];
+  const speakerX = slots[scene.cast.indexOf(beat.speaker)];
+  const camX = interpolate(spring({frame: local, fps, config: {damping: 20}}), [0, 1], [0, (540 - speakerX) * 0.12]);
+  const punch = beat.emotion === 'shocked' ? interpolate(spring({frame: local, fps, config: {damping: 10}}), [0, 1], [1, 1.1]) : 1;
+  const size = scene.cast.length === 3 ? 360 : 460;
+  const sceneIn = interpolate(frame - scene.from, [0, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  return (
+    <AbsoluteFill style={{backgroundColor: '#111'}}>
+      <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${1.06 * punch})`, transformOrigin: '50% 60%', opacity: sceneIn}}>
+        <Place kind={scene.place} frame={frame - scene.from} />
+        {/* listeners first, speaker last so they are drawn in front */}
+        {[...scene.cast].sort((a, b) => Number(a === beat.speaker) - Number(b === beat.speaker)).map((id: RiderId) => {
+          const speaking = id === beat.speaker;
+          const x = slots[scene.cast.indexOf(id)];
+          const breathe = 1 + Math.sin(frame / 11 + x) * 0.012;
+          const focus = spring({frame: local, fps, config: {damping: 18}});
+          const scale = speaking ? interpolate(focus, [0, 1], [1, 1.08]) : 1;
+          const talking = speaking && local < beat.durationInFrames - Math.round(PAD * fps);
+          return (
+            <div key={id} style={{position: 'absolute', left: x - size / 2, top: 1380 - size * 1.6, width: size, height: size * 1.6, transformOrigin: '50% 100%', transform: `${speaking ? actionTransform(beat.action, local, fps) : 'none'} scale(${scale}) scaleY(${breathe})`, filter: speaking ? 'none' : 'saturate(0.85)'}}>
+              <Rider id={id} emotion={speaking ? beat.emotion : beat.listenerEmotion} talking={talking} frame={local} globalFrame={frame} />
+            </div>
+          );
+        })}
+        {scene.place === 'mudpit' && <MudFront frame={frame} />}
+      </AbsoluteFill>
+      {frame < endCardFrom && <Captions beat={beat} frame={local} />}
+      {frame < fps * 3 && <Title title={episode.title} frame={frame} />}
+      {frame >= endCardFrom && <EndCard text={episode.endCard} frame={frame - endCardFrom} />}
+      {all.map((b, i) =>
+        b.audio ? (
+          <Sequence key={i} from={b.from} durationInFrames={b.durationInFrames}>
+            <Audio src={staticFile(b.audio)} />
+          </Sequence>
+        ) : null,
+      )}
+      {music && <Audio src={staticFile(music)} volume={0.1} loop />}
+    </AbsoluteFill>
+  );
+};
