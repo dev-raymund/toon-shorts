@@ -1,0 +1,9 @@
+{
+  "style": "anime screencap, cel shading, dramatic lighting, masterpiece, high score, great score, absurdres",
+  "negative": "lowres, bad anatomy, bad hands, extra digits, missing fingers, text, watermark, logo, signature, blurry, jpeg artifacts, worst quality, low quality, chibi, nsfw",
+  "images": [
+    {"name": "bebe-leading", "seed": 99, "prompt": "1boy, solo, motocross rider riding a lime green dirt bike at high speed on a muddy jungle trail, leading the pack, leaning forward, lime green motocross helmet, goggles, dark navy motocross jersey with green trim, number 99, gloves, boots, mud splashing, dust cloud, dynamic angle, low angle, motion blur, speed lines, coconut trees"},
+    {"name": "mon-shocked", "seed": 1, "prompt": "1boy, solo, close-up, upper body, young filipino man, brown skin, black hair, shocked, wide eyes, sweatdrop, open-face black motocross helmet with yellow stripes, goggles on helmet, black motocross jersey with yellow trim, mud on cheek, jungle trail background"},
+    {"name": "mon-climb", "seed": 7, "prompt": "1boy, solo, motocross rider on a black dirt bike climbing an extremely steep dirt hill, front wheel lifted, black helmet with yellow stripes, black jersey, dirt and rocks flying from rear tire, from below, blue sky, sun flare, intense, speed lines"}
+  ]
+}
