@@ -18,7 +18,9 @@
           "en": "Guys, I know a shortcut. Five minutes, promise!",
           "emotion": "happy",
           "action": "bounce",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "audio": "audio/sukarap/sk001/01.mp3",
+          "audioSeconds": 4.49
         },
         {
           "speaker": "jayr",
@@ -26,7 +28,9 @@
           "en": "Ooh, this is content! Mico, record this!",
           "emotion": "happy",
           "action": "jump",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "audio": "audio/sukarap/sk001/02.mp3",
+          "audioSeconds": 3.7
         },
         {
           "speaker": "mico",
@@ -34,7 +38,9 @@
           "en": "We're live! Sukarap Squad, shortcut challenge!",
           "emotion": "happy",
           "action": "bounce",
-          "listenerEmotion": "happy"
+          "listenerEmotion": "happy",
+          "audio": "audio/sukarap/sk001/03.mp3",
+          "audioSeconds": 3.82
         }
       ]
     },
@@ -53,7 +59,9 @@
           "en": "Raymund... why is there a mud pit the size of a basketball court?",
           "emotion": "shocked",
           "action": "shake",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "audio": "audio/sukarap/sk001/04.mp3",
+          "audioSeconds": 4.1
         },
         {
           "speaker": "raymund",
@@ -61,7 +69,9 @@
           "en": "Almost there! Just... ten more mud pits.",
           "emotion": "smug",
           "action": "none",
-          "listenerEmotion": "angry"
+          "listenerEmotion": "angry",
+          "audio": "audio/sukarap/sk001/05.mp3",
+          "audioSeconds": 3.74
         },
         {
           "speaker": "ivan",
@@ -69,7 +79,9 @@
           "en": "Relax. Zip ties can fix anything.",
           "emotion": "happy",
           "action": "lean",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "audio": "audio/sukarap/sk001/06.mp3",
+          "audioSeconds": 4.15
         }
       ]
     },
@@ -88,7 +100,9 @@
           "en": "Our batteries died! Bebe, do it again, one more take!",
           "emotion": "sad",
           "action": "shake",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "audio": "audio/sukarap/sk001/07.mp3",
+          "audioSeconds": 4.51
         },
         {
           "speaker": "bebe",
@@ -96,7 +110,9 @@
           "en": "...Fine, I'll handle it.",
           "emotion": "smug",
           "action": "jump",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "audio": "audio/sukarap/sk001/08.mp3",
+          "audioSeconds": 2.14
         }
       ]
     },
@@ -115,7 +131,9 @@
           "en": "It's been three hours. Can we please eat.",
           "emotion": "sad",
           "action": "none",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "audio": "audio/sukarap/sk001/09.mp3",
+          "audioSeconds": 4.51
         },
         {
           "speaker": "ramil",
@@ -123,7 +141,9 @@
           "en": "Back in my day... wait, this is where we had breakfast.",
           "emotion": "shocked",
           "action": "lean",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "audio": "audio/sukarap/sk001/10.mp3",
+          "audioSeconds": 4.08
         },
         {
           "speaker": "raymund",
@@ -131,7 +151,9 @@
           "en": "See? A shortcut back!",
           "emotion": "smug",
           "action": "bounce",
-          "listenerEmotion": "angry"
+          "listenerEmotion": "angry",
+          "audio": "audio/sukarap/sk001/11.mp3",
+          "audioSeconds": 3.29
         }
       ]
     }
