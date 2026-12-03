@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 env:
-  ART_FILE: art/sukarap/test-prompts.json
+  ART_FILE: art/sukarap/sa001-panels.json
 
 jobs:
   plan:

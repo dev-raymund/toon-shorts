@@ -1,0 +1,18 @@
+{
+  "out": "public/art/sukarap/sa001",
+  "style": "anime screencap, sharp focus, detailed background, masterpiece, high score, great score, absurdres",
+  "negative": "lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, signature, jpeg artifacts, worst quality, low quality, chibi, atv, car, female, nsfw",
+  "images": [
+    {"name": "bebe-lead", "seed": 99, "prompt": "1boy, solo, male focus, riding, motorcycle, dirt bike, motocross, green motorcycle, green helmet, goggles, motocross uniform, dark blue jersey, gloves, dirt road, jungle, palm tree, mud splatter, from front, dutch angle, determined, speed lines"},
+    {"name": "mon-smug", "seed": 1, "prompt": "1boy, solo, male focus, close-up, portrait, brown skin, short black hair, smug, grin, half-closed eyes, black motorcycle helmet, yellow stripes, goggles on helmet, black motocross jersey, yellow trim, jungle background, sunlight"},
+    {"name": "vloggers", "seed": 22, "prompt": "2boys, male focus, selfie, holding smartphone, selfie stick, grin, waving, brown skin, white motorcycle helmet with red and blue stripes, black motorcycle helmet with red stripes, motocross uniform, dirt bikes in background, jungle trail, upper body"},
+    {"name": "dog-angry", "seed": 404, "prompt": "no humans, dog, brown dog, short fur, angry, growling, teeth, glowing eyes, dirt road, village, nipa hut, from below, dramatic lighting, dust, intense"},
+    {"name": "bheboy-shocked", "seed": 88, "prompt": "1boy, solo, male focus, chubby, brown skin, shocked, wide eyes, sweat, open mouth, blue motorcycle helmet, blue motocross jersey, holding paper bag, bread, upper body, jungle trail background"},
+    {"name": "chase", "seed": 777, "prompt": "multiple boys, riding, motorcycle, dirt bike, motocross, helmets, fleeing, dog chasing, running dog, dirt road, village, dust cloud, from side, wide shot, motion lines, panic, comedy"},
+    {"name": "ivan-ziptie", "seed": 10, "prompt": "1boy, solo, male focus, confident, grin, thumbs up, holding cable ties, wrench, brown skin, orange motorcycle helmet, orange motocross jersey, navy trim, upper body, jungle background, sparkle"},
+    {"name": "ramil-shout", "seed": 54, "prompt": "1boy, solo, male focus, old man, mustache, brown skin, shouting, pointing, open mouth, white motorcycle helmet, grey motocross jersey, red trim, upper body, jungle trail background, dramatic"},
+    {"name": "bebe-calm", "seed": 909, "prompt": "1boy, solo, male focus, close-up, portrait, calm, expressionless, half-closed eyes, brown skin, green motorcycle helmet, goggles on helmet, dark blue motocross jersey, green trim, wind, light particles, cool"},
+    {"name": "bebe-dog", "seed": 321, "prompt": "1boy, male focus, kneeling, feeding dog, holding bread, brown dog, happy dog, wagging tail, smile, green motorcycle helmet, dark blue motocross jersey, dirt road, sunset, warm lighting, wholesome"},
+    {"name": "squad-tired", "seed": 2025, "prompt": "multiple boys, sitting on ground, exhausted, sweat, motocross uniform, colorful motorcycle helmets, dirt bikes, brown dog sitting with them, happy dog, sunset, dirt road, comedy, wide shot"}
+  ]
+}
