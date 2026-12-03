@@ -1,11 +1,10 @@
 {
-  "out": "public/art/sukarap/test2",
-  "style": "anime screencap, anime coloring, sharp lineart, detailed background, dramatic lighting, masterpiece, high score, great score, absurdres",
-  "negative": "lowres, blurry, motion blur, bad anatomy, bad hands, extra digits, text, watermark, logo, signature, jpeg artifacts, worst quality, low quality, chibi, atv, quad bike, car, nsfw",
+  "out": "public/art/sukarap/test3",
+  "style": "anime screencap, sharp focus, detailed background, masterpiece, high score, great score, absurdres",
+  "negative": "lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, signature, jpeg artifacts, worst quality, low quality, chibi, atv, car, nsfw",
   "images": [
-    {"name": "bebe-leading", "seed": 99, "prompt": "1boy, solo, motocross rider riding a lime green motocross dirt bike on a jungle dirt trail, leading the way, leaning forward, lime green motocross helmet, goggles, dark navy motocross jersey with lime green trim, gloves, motocross boots, mud splashes, three-quarter view, low angle, coconut trees, sunlight"},
-    {"name": "mon-shocked", "seed": 1, "prompt": "1boy, solo, close-up, upper body, young filipino man, brown skin, short black hair, shocked, wide eyes, sweatdrop, wearing black motocross helmet with yellow stripes, goggles on helmet, black motocross jersey with yellow trim, mud on cheek, jungle trail background"},
-    {"name": "mon-climb", "seed": 7, "prompt": "1boy, solo, motocross rider on a black motocross dirt bike riding up an extremely steep dirt hill, side view, wheelie, black helmet with yellow stripes, black jersey, dirt flying from rear tire, blue sky, sun flare"},
-    {"name": "squad-ride", "seed": 2024, "prompt": "6+boys, group of motocross riders riding dirt bikes in a line on a jungle trail, leader on lime green dirt bike in front, colorful motocross helmets and jerseys, wide shot, from side, dust, coconut trees, mountains, morning sun"}
+    {"name": "bebe-leading", "seed": 99, "prompt": "1boy, solo, male focus, riding, motorcycle, dirt bike, motocross, green motorcycle, green helmet, goggles, motocross uniform, dark blue jersey, gloves, boots, dirt road, jungle, palm tree, mud splatter, dynamic pose, from front, dutch angle, determined"},
+    {"name": "mon-climb", "seed": 7, "prompt": "1boy, solo, male focus, riding, motorcycle, dirt bike, motocross, black motorcycle, black helmet, yellow stripes, motocross uniform, black jersey, steep hill, dirt, flying debris, wheelie, from side, blue sky, lens flare, screaming"},
+    {"name": "three-riders", "seed": 2024, "prompt": "3boys, riding, motorcycle, dirt bike, motocross, helmet, goggles, motocross uniform, green motorcycle, black motorcycle, white motorcycle, dirt road, jungle, palm tree, from side, wide shot, morning, dust"}
   ]
 }
