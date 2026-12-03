@@ -24,7 +24,6 @@
           "emotion": "neutral",
           "action": "none",
           "listenerEmotion": "smug",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep002/02.wav",
           "audioSeconds": 10.05
         },

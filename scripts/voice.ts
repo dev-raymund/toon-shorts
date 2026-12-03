@@ -16,14 +16,14 @@ import {episodeSchema, type Beat, type CharacterId} from '../src/schema';
 
 type Clip = {samples: Int16Array; sampleRate: number};
 
-// Each character's voice is locked: same preset voice, same style words, same seed, low
-// temperature. Without the seed and temperature, every line is a fresh random "performance"
-// and the voice drifts between lines and episodes. Don't change these once episodes are out.
+// Each character's voice is locked: same preset voice, same style words, same seed. Without
+// the seed, every line is a fresh random "performance" and the voice drifts between episodes.
+// A low temperature was tried too, but the TTS model then mostly returned empty audio.
+// Don't change these once episodes are out.
 const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string; seed: number}> = {
   pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor', seed: 1101},
   gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot', seed: 2202},
 };
-const GEMINI_TEMPERATURE = 0.3;
 const KOKORO_VOICES: Record<CharacterId, {voice: string; speed: number}> = {
   pip: {voice: 'am_puck', speed: 1.1},
   gizmo: {voice: 'bm_george', speed: 0.9},
@@ -35,8 +35,7 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
   const key = process.env.GEMINI_API_KEY!;
   const model = process.env.GEMINI_TTS_MODEL ?? 'gemini-2.5-flash-preview-tts';
   const {voice, style, seed} = GEMINI_VOICES[beat.speaker];
-  let locked = true; // seed + temperature; dropped only if the model rejects them
-  let unlockTemperature = false; // set after repeated empty responses
+  let locked = true; // seed; dropped only if the model rejects it
   const text = `Read this line as ${style}, feeling ${beat.emotion}. Say only the line: ${beat.line}`;
   for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -48,7 +47,6 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
           responseModalities: ['AUDIO'],
           speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}},
           ...(locked ? {seed} : {}),
-          ...(locked && !unlockTemperature ? {temperature: GEMINI_TEMPERATURE} : {}),
         },
       }),
     });
@@ -70,16 +68,20 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
     const data = (await res.json()) as {candidates?: {content?: {parts?: {inlineData?: {data: string; mimeType: string}}[]}}[]};
     const inline = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
     if (!inline) {
-      // Gemini TTS sometimes returns finishReason OTHER with no audio. It is intermittent and
-      // more common at low temperature, so retry, and after the second miss keep only the seed.
-      const reason = (data as {candidates?: {finishReason?: string}[]}).candidates?.[0]?.finishReason;
-      console.warn(`  no audio (finishReason ${reason ?? 'none'}), retrying`);
-      if (attempt >= 2) unlockTemperature = true;
+      // Gemini TTS sometimes returns finishReason OTHER with no audio. It is intermittent, so retry.
       await sleep(10_000);
       continue;
     }
     const rate = Number(/rate=(\d+)/.exec(inline.mimeType)?.[1] ?? 24000);
     const buf = Buffer.from(inline.data, 'base64');
+    // A clip far longer than the line means the model also read the style instructions aloud.
+    const seconds = buf.byteLength / 2 / rate;
+    const maxSeconds = 0.6 * beat.line.split(/\s+/).length + 3;
+    if (seconds > maxSeconds) {
+      console.warn(`  clip is ${seconds.toFixed(1)}s, longer than ${maxSeconds.toFixed(1)}s for this line, retrying`);
+      await sleep(10_000);
+      continue;
+    }
     return {samples: new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength / 2), sampleRate: rate};
   }
   throw new Error('Gemini TTS kept failing (rate limit or empty audio); try again later or use VOICE_ENGINE=kokoro');
