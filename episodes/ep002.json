@@ -13,35 +13,50 @@
           "line": "Behold, Gizmo! I have officially repaired the kitchen oven!",
           "emotion": "happy",
           "action": "jump",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/01.wav",
+          "audioSeconds": 4.18
         },
         {
           "speaker": "gizmo",
           "line": "There are twelve important screws left on the floor.",
           "emotion": "neutral",
           "action": "none",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/02.wav",
+          "audioSeconds": 10.05
         },
         {
           "speaker": "pip",
           "line": "Merely spare hardware! Now, observe the blazing maximum heat!",
           "emotion": "smug",
           "action": "lean",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/03.wav",
+          "audioSeconds": 5.35
         },
         {
           "speaker": "gizmo",
           "line": "Alert! Frost is rapidly coating the kitchen cabinets.",
           "emotion": "shocked",
           "action": "jump",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/04.wav",
+          "audioSeconds": 4.93
         },
         {
           "speaker": "pip",
           "line": "Frost? But I turned the dial all the way up!",
           "emotion": "shocked",
           "action": "bounce",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/05.wav",
+          "audioSeconds": 2.79
         },
         {
           "speaker": "gizmo",
