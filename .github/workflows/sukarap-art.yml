@@ -1,7 +1,8 @@
 name: Sukarap Squad anime art
 
-# Draws anime art for Sukarap Squad with an open-source model on the free CPU runner,
-# then commits the PNGs back to the branch. Runs when a prompts file changes.
+# Draws anime art for Sukarap Squad with an open-source model on free CPU runners,
+# one runner per image in parallel, then commits the PNGs back to the branch.
+# Runs when a prompts file changes; set ART_FILE below to the file to draw.
 on:
   push:
     paths:
@@ -12,10 +13,30 @@ on:
 permissions:
   contents: write
 
+env:
+  ART_FILE: art/sukarap/test-prompts.json
+
 jobs:
-  draw:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      names: ${{ steps.n.outputs.names }}
+      out: ${{ steps.n.outputs.out }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: |
+          echo "names=$(jq -c '[.images[].name]' "$ART_FILE")" >> "$GITHUB_OUTPUT"
+          echo "out=$(jq -r '.out' "$ART_FILE")" >> "$GITHUB_OUTPUT"
+
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.names) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,11 +47,30 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-animagine-xl-4.0-lcm
+          key: hf-animagine-xl-4.0-dmd2
+          restore-keys: hf-animagine-xl-4.0
       - run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install diffusers==0.31.0 transformers==4.46.3 accelerate==1.1.1 peft==0.13.2 safetensors==0.4.5
-      - name: Draw
-        run: python scripts/sukarap_art.py art/sukarap/test-prompts.json public/art/sukarap/test
+      - name: Draw ${{ matrix.name }}
+        env:
+          ART_ONLY: ${{ matrix.name }}
+        run: python scripts/sukarap_art.py "$ART_FILE" art-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-${{ matrix.name }}
+          path: art-out/*.png
+
+  save:
+    needs: [plan, draw]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: art-*
+          merge-multiple: true
+          path: ${{ needs.plan.outputs.out }}
       - name: Save art to the branch
         run: |
           git config user.name "github-actions[bot]"
