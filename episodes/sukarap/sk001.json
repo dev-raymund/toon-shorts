@@ -1,19 +1,19 @@
 {
   "id": "sk001",
   "title": "Shortcut Daw",
-  "logline": "Raymund promises a five-minute shortcut. Three hours and one giant mud pit later, the squad ends up right back where they had breakfast.",
+  "logline": "Mon promises a five-minute shortcut. Three hours and one giant mud pit later, the squad ends up right back where they had breakfast.",
   "scenes": [
     {
       "place": "trail",
-      "note": "Morning, trailhead. Raymund points at a tiny path into the bushes. Jayr and Mico start vlogging.",
+      "note": "Morning, trailhead. Mon points at a tiny path into the bushes. Jayr and Mico start vlogging.",
       "cast": [
         "jayr",
-        "raymund",
+        "mon",
         "mico"
       ],
       "beats": [
         {
-          "speaker": "raymund",
+          "speaker": "mon",
           "line": "Mga pre, may shortcut ako. Limang minuto lang, promise!",
           "en": "Guys, I know a shortcut. Five minutes, promise!",
           "emotion": "happy",
@@ -49,14 +49,14 @@
       "note": "A mud pit the size of a basketball court. Everyone is knee deep.",
       "cast": [
         "bheboy",
-        "raymund",
+        "mon",
         "ivan"
       ],
       "beats": [
         {
           "speaker": "bheboy",
-          "line": "Raymund... bakit may putikan na kasing laki ng basketball court?",
-          "en": "Raymund... why is there a mud pit the size of a basketball court?",
+          "line": "Mon... bakit may putikan na kasing laki ng basketball court?",
+          "en": "Mon... why is there a mud pit the size of a basketball court?",
           "emotion": "shocked",
           "action": "shake",
           "listenerEmotion": "smug",
@@ -64,7 +64,7 @@
           "audioSeconds": 4.1
         },
         {
-          "speaker": "raymund",
+          "speaker": "mon",
           "line": "Malapit na lang! Mga... sampung putikan na lang.",
           "en": "Almost there! Just... ten more mud pits.",
           "emotion": "smug",
@@ -122,7 +122,7 @@
       "cast": [
         "bheboy",
         "ramil",
-        "raymund"
+        "mon"
       ],
       "beats": [
         {
@@ -146,7 +146,7 @@
           "audioSeconds": 4.08
         },
         {
-          "speaker": "raymund",
+          "speaker": "mon",
           "line": "O, 'di ba? Shortcut pabalik!",
           "en": "See? A shortcut back!",
           "emotion": "smug",
@@ -159,7 +159,7 @@
     }
   ],
   "endCard": "Next: Ivan's bike vs. one zip tie",
-  "description": "Raymund knows a shortcut. It is not a shortcut.\n\nSukarap Squad is an original Tagalog cartoon about seven trail-riding friends who never make it anywhere on time. Helmets always on.",
+  "description": "Mon knows a shortcut. It is not a shortcut.\n\nSukarap Squad is an original Tagalog cartoon about seven trail-riding friends who never make it anywhere on time. Helmets always on.",
   "tags": [
     "sukarap squad",
     "trail ride",

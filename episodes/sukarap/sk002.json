@@ -1,0 +1,186 @@
+{
+  "id": "sk002",
+  "title": "Ahon ng Kamatayan",
+  "logline": "Mon leads the squad at full speed to a climb so steep it is basically a wall. He goes for it, live on Jayr and Mico's vlog. It does not go well. Bebe makes it look easy, and at the top there is a paved road.",
+  "scenes": [
+    {
+      "place": "trail",
+      "note": "Full-speed riding, Mon in front.",
+      "cast": [
+        "mon",
+        "jayr",
+        "mico"
+      ],
+      "beats": [
+        {
+          "speaker": "mon",
+          "line": "Sundan n'yo ko! Kabisado ko 'tong trail!",
+          "en": "Follow me! I know this trail by heart!",
+          "emotion": "happy",
+          "action": "none",
+          "listenerEmotion": "happy",
+          "shot": "ride",
+          "sfx": "engine",
+          "boom": "BRAAAP!"
+        },
+        {
+          "speaker": "jayr",
+          "line": "Live na tayo, mga ka-Sukarap! Bilisan mo, Mon!",
+          "en": "We're live, Sukarap fam! Faster, Mon!",
+          "emotion": "happy",
+          "action": "none",
+          "listenerEmotion": "happy",
+          "shot": "ride",
+          "subject": "mon",
+          "sfx": "engine"
+        }
+      ]
+    },
+    {
+      "place": "uphill",
+      "note": "They brake hard at the bottom of a near-vertical climb.",
+      "cast": [
+        "bheboy",
+        "mon",
+        "ramil"
+      ],
+      "beats": [
+        {
+          "speaker": "bheboy",
+          "line": "Pre... pader 'yan, hindi ahon!",
+          "en": "Bro... that's a wall, not a hill!",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "smug",
+          "sfx": "whoosh"
+        },
+        {
+          "speaker": "ramil",
+          "line": "Noong panahon namin, nilalakad 'yan.",
+          "en": "Back in my day, we walked that.",
+          "emotion": "smug",
+          "action": "lean",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "mon",
+          "line": "Malapit na lang sa taas! Full throttle!",
+          "en": "The top is almost there! Full throttle!",
+          "emotion": "angry",
+          "action": "bounce",
+          "listenerEmotion": "shocked",
+          "sfx": "rev",
+          "boom": "VROOOM!"
+        }
+      ]
+    },
+    {
+      "place": "uphill",
+      "note": "The climb. Mon stalls near the top, in slow mo.",
+      "cast": [
+        "mon",
+        "jayr",
+        "mico"
+      ],
+      "beats": [
+        {
+          "speaker": "mico",
+          "line": "Konti na lang! Konti na lang! Konti na lang!",
+          "en": "Almost! Almost! Almost!",
+          "emotion": "shocked",
+          "action": "none",
+          "listenerEmotion": "shocked",
+          "shot": "climb",
+          "subject": "mon",
+          "sfx": "stall",
+          "slowmo": true,
+          "seconds": 4.2
+        },
+        {
+          "speaker": "mon",
+          "line": "AYOKO NAAAA!",
+          "en": "I QUIT!",
+          "emotion": "shocked",
+          "action": "none",
+          "listenerEmotion": "shocked",
+          "shot": "slide",
+          "sfx": "crash",
+          "boom": "BLAG!",
+          "seconds": 3.4
+        }
+      ]
+    },
+    {
+      "place": "uphill",
+      "note": "Bebe, calm as always, rides straight up.",
+      "cast": [
+        "bebe",
+        "mon",
+        "ivan"
+      ],
+      "beats": [
+        {
+          "speaker": "bebe",
+          "line": "...Sige, ako na.",
+          "en": "...Fine, I'll do it.",
+          "emotion": "smug",
+          "action": "none",
+          "listenerEmotion": "shocked",
+          "shot": "summit",
+          "sfx": "engine",
+          "seconds": 3.6
+        }
+      ]
+    },
+    {
+      "place": "hilltop",
+      "note": "At the top. A smooth paved road. Mon arrives pushing his bike, covered in mud.",
+      "cast": [
+        "bebe",
+        "mon",
+        "ivan"
+      ],
+      "beats": [
+        {
+          "speaker": "bebe",
+          "line": "Mon... may sementadong kalsada pala dito.",
+          "en": "Mon... there's a paved road up here.",
+          "emotion": "neutral",
+          "action": "none",
+          "listenerEmotion": "sad"
+        },
+        {
+          "speaker": "mon",
+          "line": "...Sabi ko naman sa inyo, malapit na lang.",
+          "en": "...Told you guys, it was almost there.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "smug"
+        },
+        {
+          "speaker": "ivan",
+          "line": "Chill. Kaya 'yan ng zip tie.",
+          "en": "Relax. Zip ties can fix that.",
+          "emotion": "happy",
+          "action": "lean",
+          "listenerEmotion": "angry"
+        }
+      ],
+      "muddy": [
+        "mon"
+      ]
+    }
+  ],
+  "endCard": "Next: Ivan vs. the river crossing",
+  "description": "Mon said the top was \"malapit na lang.\" The top disagreed.\n\nSukarap Squad is an original Tagalog cartoon about seven trail-riding friends. Helmets always on. Cartoon stunts, don't try them on a real trail.",
+  "tags": [
+    "sukarap squad",
+    "trail ride",
+    "tagalog",
+    "pinoy cartoon",
+    "funny",
+    "motor",
+    "klx150",
+    "shorts"
+  ]
+}

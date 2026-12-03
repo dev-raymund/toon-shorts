@@ -3,14 +3,20 @@ import type {Scene} from './schema';
 
 const INK = '#1E1A17';
 
-export const DirtBike: React.FC<{x: number; y: number; color: string; trim?: string; trim2?: string; style?: 'dirt' | 'underbone'; label?: string; scale?: number; flip?: boolean}> = ({
-  x, y, color, trim = '#1B1B1B', trim2, style = 'dirt', label, scale = 1, flip,
+export const DirtBike: React.FC<{x: number; y: number; color: string; trim?: string; trim2?: string; style?: 'dirt' | 'underbone'; label?: string; scale?: number; flip?: boolean; spin?: number}> = ({
+  x, y, color, trim = '#1B1B1B', trim2, style = 'dirt', label, scale = 1, flip, spin = 0,
 }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`}>
     <circle cx={-110} cy={0} r={62} fill="#2A2A2A" stroke={INK} strokeWidth={8} />
     <circle cx={-110} cy={0} r={22} fill="#9AA5B1" />
     <circle cx={120} cy={0} r={62} fill="#2A2A2A" stroke={INK} strokeWidth={8} />
     <circle cx={120} cy={0} r={22} fill="#9AA5B1" />
+    {[-110, 120].map((cx) => (
+      <g key={cx} transform={`rotate(${spin} ${cx} 0)`}>
+        <path d={`M${cx - 50} 0 H${cx + 50} M${cx} -50 V50`} stroke="#9AA5B1" strokeWidth={5} />
+        <circle cx={cx + 50} cy={0} r={6} fill="#C9D1D9" />
+      </g>
+    ))}
     {style === 'underbone' ? (
       <>
         {/* XRM-style underbone: step-through frame, leg shield, raised trail fenders */}
@@ -147,6 +153,41 @@ const Carinderia: React.FC<{frame: number}> = () => (
   </svg>
 );
 
+const Uphill: React.FC<{frame: number}> = () => (
+  <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <Sky top="#6FB6E8" bottom="#CDEBFF" id="sky-up" />
+    {/* the "wall": a near-vertical climb rising out of frame */}
+    <path d="M140 1100 L420 120 Q470 0 560 0 L1080 0 V1100Z" fill="#9A6A3E" />
+    <path d="M140 1100 L420 120 Q470 0 560 0 L620 0 L330 1100Z" fill="#B88252" />
+    {Array.from({length: 9}, (_, i) => (
+      <ellipse key={i} cx={300 + i * 60 + (i % 2) * 80} cy={1000 - i * 105} rx={28} ry={14} fill="#7A5230" />
+    ))}
+    <path d="M380 1060 L560 160" stroke="#6B4423" strokeWidth={12} strokeDasharray="34 24" />
+    <path d="M0 1100 H1080 V1920 H0Z" fill="#A57A50" />
+    <g transform="translate(860 860) rotate(-4)">
+      <rect x={-6} y={0} width={14} height={140} fill="#5A3A1E" />
+      <rect x={-110} y={-34} width={230} height={68} rx={8} fill="#F4E1B0" stroke={INK} strokeWidth={6} />
+      <text x={5} y={12} textAnchor="middle" fontSize={34} fontFamily="Arial Black, Arial" fill="#C0392B">AHON 70°</text>
+    </g>
+  </svg>
+);
+
+const Hilltop: React.FC<{frame: number}> = () => (
+  <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <Sky top="#5AA9E6" bottom="#E8F6FF" id="sky-top" />
+    <path d="M0 980 Q300 880 540 940 Q800 880 1080 950 V1920 H0Z" fill="#7FB069" />
+    {/* the smooth paved road nobody told them about */}
+    <path d="M620 960 Q700 1000 1080 1000 V1140 Q760 1140 560 1000Z" fill="#555B66" />
+    <path d="M700 1020 h80 M860 1050 h80 M1000 1068 h60" stroke="#F4D35E" strokeWidth={10} />
+    <g transform="translate(860 900)">
+      <rect x={-8} y={0} width={16} height={110} fill="#8A8A8A" />
+      <rect x={-120} y={-56} width={250} height={60} rx={6} fill="#2E8B57" stroke={INK} strokeWidth={5} />
+      <text x={5} y={-16} textAnchor="middle" fontSize={26} fontFamily="Arial Black, Arial" fill="#fff">SEMENTADO →</text>
+    </g>
+    <rect y={1100} width={1080} height={820} fill="#9C7046" />
+  </svg>
+);
+
 export const Place: React.FC<{kind: Scene['place']; frame: number}> = ({kind, frame}) => {
   switch (kind) {
     case 'trail':
@@ -155,5 +196,9 @@ export const Place: React.FC<{kind: Scene['place']; frame: number}> = ({kind, fr
       return <MudPit frame={frame} />;
     case 'carinderia':
       return <Carinderia frame={frame} />;
+    case 'uphill':
+      return <Uphill frame={frame} />;
+    case 'hilltop':
+      return <Hilltop frame={frame} />;
   }
 };

@@ -4,7 +4,7 @@ import sample from '../episodes/ep001.json';
 import {Episode, type EpisodeProps} from './Episode';
 import {episodeSchema} from './schema';
 import {FPS, HEIGHT, layoutEpisode, WIDTH} from './timing';
-import sukarapSample from '../episodes/sukarap/sk001.json';
+import sukarapSample from '../episodes/sukarap/sk002.json';
 import {layoutSukarap, SukarapEpisode, type SukarapProps} from './sukarap/SukarapEpisode';
 import {episodeSchema as sukarapSchema} from './sukarap/schema';
 

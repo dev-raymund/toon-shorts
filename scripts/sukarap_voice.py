@@ -17,7 +17,7 @@ from mutagen.mp3 import MP3
 
 VOICES = {
     # rider: (voice, pitch, rate)
-    "raymund": ("fil-PH-AngeloNeural", "+0Hz", "+8%"),
+    "mon": ("fil-PH-AngeloNeural", "+0Hz", "+8%"),
     "jayr": ("fil-PH-AngeloNeural", "+14Hz", "+14%"),
     "mico": ("fil-PH-AngeloNeural", "+8Hz", "+18%"),
     "bebe": ("fil-PH-AngeloNeural", "-6Hz", "-8%"),
@@ -40,6 +40,10 @@ async def main(path: str) -> None:
     for scene in ep["scenes"]:
         for beat in scene["beats"]:
             n += 1
+            if not beat["line"].strip():
+                beat.pop("audio", None)
+                beat.pop("audioSeconds", None)
+                continue
             voice, pitch, rate = VOICES[beat["speaker"]]
             rel = f"audio/sukarap/{ep['id']}/{n:02d}.mp3"
             dest = os.path.join("public", rel)
@@ -53,4 +57,5 @@ async def main(path: str) -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1]))
+    for p in sys.argv[1:]:
+        asyncio.run(main(p))

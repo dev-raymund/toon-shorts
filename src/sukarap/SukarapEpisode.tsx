@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FONT} from '../font';
 import {FPS} from '../timing';
+import {ClimbShot, RideShot} from './ActionShots';
 import {DirtBike, MudFront, Place} from './Places';
 import {Rider, RIDERS} from './Rider';
 import type {Action, Beat, Episode, RiderId, Scene} from './schema';
@@ -10,7 +11,10 @@ export type SukarapProps = {episode: Episode; music?: string};
 
 const END_CARD_SECONDS = 2.8;
 const PAD = 0.45;
-const beatSeconds = (b: Beat) => (b.audioSeconds ? b.audioSeconds + PAD : Math.max(1.4, b.line.split(/\s+/).length / 2.6 + PAD));
+const beatSeconds = (b: Beat) => {
+  const spoken = b.audioSeconds ? b.audioSeconds + PAD : b.line.trim() ? Math.max(1.4, b.line.split(/\s+/).length / 2.6 + PAD) : 0;
+  return Math.max(spoken, b.seconds ?? 0, b.line.trim() ? 0 : 1.5);
+};
 
 type TimedBeat = Beat & {from: number; durationInFrames: number; sceneIndex: number};
 type TimedScene = Scene & {from: number; durationInFrames: number; beats: TimedBeat[]};
@@ -79,6 +83,36 @@ const Captions: React.FC<{beat: TimedBeat; frame: number}> = ({beat, frame}) => 
   );
 };
 
+const Boom: React.FC<{text: string; frame: number}> = ({text, frame}) => {
+  const {fps} = useVideoConfig();
+  const p = spring({frame, fps, config: {damping: 8, mass: 0.5}});
+  const out = interpolate(frame, [fps * 1.1, fps * 1.4], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const pts = Array.from({length: 24}, (_, i) => {
+    const r = i % 2 ? 150 : 250;
+    const a = (i / 24) * Math.PI * 2;
+    return `${Math.cos(a) * r},${Math.sin(a) * r * 0.7}`;
+  }).join(' ');
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 420, height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${p}) rotate(-8deg)`}}>
+      <svg viewBox="-260 -190 520 380" width={620} height={450} style={{position: 'absolute'}}>
+        <polygon points={pts} fill="#FFD166" stroke="#111" strokeWidth={10} strokeLinejoin="round" />
+      </svg>
+      <div style={{position: 'relative', fontFamily: FONT, fontSize: 110, color: '#E63946', WebkitTextStroke: '14px #111', paintOrder: 'stroke fill'}}>{text}</div>
+    </div>
+  );
+};
+
+const SlowMo: React.FC<{frame: number}> = ({frame}) => {
+  const bar = interpolate(frame, [0, 8], [0, 170], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: bar, background: '#000'}} />
+      <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: bar, background: '#000'}} />
+      <div style={{position: 'absolute', top: 190, left: 50, fontFamily: FONT, fontSize: 46, color: '#fff', WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', opacity: Math.floor(frame / 12) % 2 ? 0.6 : 1}}>● SLOW MO</div>
+    </AbsoluteFill>
+  );
+};
+
 const Title: React.FC<{title: string; frame: number}> = ({title, frame}) => {
   const {fps} = useVideoConfig();
   const p = spring({frame, fps, config: {damping: 12}});
@@ -114,7 +148,10 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
   const scene = scenes[beat.sceneIndex];
   const local = frame - beat.from;
   const slots = SLOTS[scene.cast.length];
-  const speakerX = slots[scene.cast.indexOf(beat.speaker)];
+  const speakerX = slots[Math.max(0, scene.cast.indexOf(beat.speaker))];
+  const talking = !!beat.line.trim() && local < beat.durationInFrames - Math.round(PAD * fps);
+  const hit = beat.shot === 'slide' ? local - Math.round(beat.durationInFrames * 0.45) : beat.sfx === 'crash' ? local : -1;
+  const shake = hit >= 0 && hit < 18 ? Math.sin(hit * 2.3) * 26 * (1 - hit / 18) : beat.shot === 'climb' ? Math.sin(frame * 2.1) * 3 : 0;
   const camX = interpolate(spring({frame: local, fps, config: {damping: 20}}), [0, 1], [0, (540 - speakerX) * 0.12]);
   const punch = beat.emotion === 'shocked' ? interpolate(spring({frame: local, fps, config: {damping: 10}}), [0, 1], [1, 1.1]) : 1;
   const size = scene.cast.length === 3 ? 360 : 460;
@@ -122,6 +159,17 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: '#111'}}>
+      {beat.shot === 'ride' && (
+        <AbsoluteFill style={{transform: `scale(${1.04 * punch}) translateY(${Math.sin(frame * 1.3) * 4}px)`, opacity: sceneIn}}>
+          <RideShot riders={[beat.subject ?? beat.speaker, ...scene.cast.filter((c) => c !== (beat.subject ?? beat.speaker))]} speaker={beat.speaker} emotion={beat.emotion} talking={talking} frame={local} globalFrame={frame} />
+        </AbsoluteFill>
+      )}
+      {(beat.shot === 'climb' || beat.shot === 'slide' || beat.shot === 'summit') && (
+        <AbsoluteFill style={{transform: `scale(${(beat.slowmo ? 1.12 : 1.04) * punch}) translate(${shake}px, ${shake * 0.6}px)`, opacity: sceneIn}}>
+          <ClimbShot id={beat.subject ?? beat.speaker} mode={beat.shot} emotion={beat.subject && beat.subject !== beat.speaker ? 'shocked' : beat.emotion} talking={talking && (beat.subject ?? beat.speaker) === beat.speaker} frame={local} duration={beat.durationInFrames} globalFrame={frame} />
+        </AbsoluteFill>
+      )}
+      {beat.shot === 'talk' && (
       <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${1.09 * punch})`, transformOrigin: '50% 60%', opacity: sceneIn}}>
         <Place kind={scene.place} frame={frame - scene.from} />
         {/* listeners first, speaker last so they are drawn in front */}
@@ -131,10 +179,10 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
           const breathe = 1 + Math.sin(frame / 11 + x) * 0.012;
           const focus = spring({frame: local, fps, config: {damping: 18}});
           const scale = speaking ? interpolate(focus, [0, 1], [1, 1.08]) : 1;
-          const talking = speaking && local < beat.durationInFrames - Math.round(PAD * fps);
+          const riderTalking = speaking && talking;
           return (
             <div key={id} style={{position: 'absolute', left: x - size / 2, top: 1380 - size * 1.6, width: size, height: size * 1.6, transformOrigin: '50% 100%', transform: `${speaking ? actionTransform(beat.action, local, fps) : 'none'} scale(${scale}) scaleY(${breathe})`, filter: speaking ? 'none' : 'saturate(0.85)'}}>
-              <Rider id={id} emotion={speaking ? beat.emotion : beat.listenerEmotion} talking={talking} frame={local} globalFrame={frame} />
+              <Rider id={id} emotion={speaking ? beat.emotion : beat.listenerEmotion} talking={riderTalking} frame={local} globalFrame={frame} muddy={scene.muddy.includes(id)} />
             </div>
           );
         })}
@@ -147,13 +195,24 @@ export const SukarapEpisode: React.FC<SukarapProps> = ({episode, music}) => {
         </svg>
         {scene.place === 'mudpit' && <MudFront frame={frame} />}
       </AbsoluteFill>
-      {frame < endCardFrom && <Captions beat={beat} frame={local} />}
+      )}
+      {beat.slowmo && <SlowMo frame={local} />}
+      {beat.boom && <Boom text={beat.boom} frame={local} />}
+      {frame < endCardFrom && beat.line.trim() && <Captions beat={beat} frame={local} />}
+      {beat.shot === 'slide' && hit >= 0 && hit < 5 && <AbsoluteFill style={{background: '#fff', opacity: 1 - hit / 5}} />}
       {frame < fps * 3 && <Title title={episode.title} frame={frame} />}
       {frame >= endCardFrom && <EndCard text={episode.endCard} frame={frame - endCardFrom} />}
       {all.map((b, i) =>
         b.audio ? (
           <Sequence key={i} from={b.from} durationInFrames={b.durationInFrames}>
             <Audio src={staticFile(b.audio)} />
+          </Sequence>
+        ) : null,
+      )}
+      {all.map((b, i) =>
+        b.sfx ? (
+          <Sequence key={`fx${i}`} from={b.shot === 'slide' && b.sfx === 'crash' ? b.from + Math.round(b.durationInFrames * 0.45) : b.from} durationInFrames={Math.max(b.durationInFrames, 60)}>
+            <Audio src={staticFile(`sfx/sukarap/${b.sfx}.wav`)} volume={b.sfx === 'engine' ? 0.35 : 0.5} />
           </Sequence>
         ) : null,
       )}

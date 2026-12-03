@@ -1,20 +1,32 @@
 import {z} from 'zod';
 
 /** Sukarap Squad: a Tagalog (Taglish) cartoon about seven trail-riding friends. Kept apart from Honest Toaster. */
-export const RIDER_IDS = ['raymund', 'jayr', 'mico', 'bebe', 'ivan', 'bheboy', 'ramil'] as const;
+export const RIDER_IDS = ['mon', 'jayr', 'mico', 'bebe', 'ivan', 'bheboy', 'ramil'] as const;
 export const EMOTIONS = ['neutral', 'happy', 'smug', 'shocked', 'sad', 'angry'] as const;
 export const ACTIONS = ['none', 'bounce', 'shake', 'jump', 'lean'] as const;
-export const PLACES = ['trail', 'mudpit', 'carinderia'] as const;
+export const PLACES = ['trail', 'mudpit', 'carinderia', 'uphill', 'hilltop'] as const;
+/** talk = riders standing by their bikes; ride = riding along the trail; climb/slide/summit = uphill attempt. */
+export const SHOTS = ['talk', 'ride', 'climb', 'slide', 'summit'] as const;
+export const SFX = ['engine', 'rev', 'stall', 'crash', 'whoosh'] as const;
 
 export const beatSchema = z.object({
   speaker: z.enum(RIDER_IDS),
   /** The spoken line, in Tagalog or Taglish. Shown as the main subtitle. */
-  line: z.string().min(1).max(140),
+  line: z.string().max(140),
   /** English translation shown small under the Tagalog subtitle. */
   en: z.string().max(160).optional(),
   emotion: z.enum(EMOTIONS).default('neutral'),
   action: z.enum(ACTIONS).default('none'),
   listenerEmotion: z.enum(EMOTIONS).default('neutral'),
+  shot: z.enum(SHOTS).default('talk'),
+  /** Who rides in a ride/climb shot (defaults to the speaker, who may be cheering off screen). */
+  subject: z.enum(RIDER_IDS).optional(),
+  sfx: z.enum(SFX).optional(),
+  /** Big comic sound word, like BRAAAP! or BLAG! */
+  boom: z.string().max(14).optional(),
+  slowmo: z.boolean().default(false),
+  /** Seconds for a beat with no line. */
+  seconds: z.number().positive().max(6).optional(),
   audio: z.string().optional(),
   audioSeconds: z.number().positive().optional(),
 });
@@ -24,6 +36,8 @@ export const sceneSchema = z.object({
   note: z.string().optional(),
   /** Riders on screen, left to right (1 to 3). Every speaker in the scene must be listed. */
   cast: z.array(z.enum(RIDER_IDS)).min(1).max(3),
+  /** Riders covered in mud in this scene (after a crash). */
+  muddy: z.array(z.enum(RIDER_IDS)).default([]),
   beats: z.array(beatSchema).min(1),
 });
 
@@ -40,7 +54,7 @@ export const episodeSchema = z
   .superRefine((ep, ctx) => {
     ep.scenes.forEach((s, i) =>
       s.beats.forEach((b) => {
-        if (!s.cast.includes(b.speaker)) ctx.addIssue({code: 'custom', message: `Scene ${i + 1}: ${b.speaker} speaks but is not in cast`});
+        if (b.shot === 'talk' && !s.cast.includes(b.speaker)) ctx.addIssue({code: 'custom', message: `Scene ${i + 1}: ${b.speaker} speaks but is not in cast`});
       }),
     );
   });

@@ -31,8 +31,8 @@ export type RiderLook = {
  * (see the character sheet doc) before anything is posted.
  */
 export const RIDERS: Record<RiderId, RiderLook> = {
-  // Colors and bikes from Raymund (Dec 3). Each friend can still change their own.
-  raymund: {name: 'Raymund', helmet: '#1C1F2A', jersey: '#1C1F2A', accent: '#FFD100', skin: '#B9825A', number: '1', captionColor: '#FFD84D', prop: 'map', blinkOffset: 0,
+  // Colors and bikes from Raymund (Dec 3); his rider goes by Mon. Each friend can still change their own.
+  mon: {name: 'Mon', helmet: '#1C1F2A', jersey: '#1C1F2A', accent: '#FFD100', skin: '#B9825A', number: '1', captionColor: '#FFD84D', prop: 'map', blinkOffset: 0,
     bike: {model: 'KLX150', body: '#1C1F2A', trim: '#FFD100', style: 'dirt'}},
   jayr: {name: 'Jayr', helmet: '#F4F4F4', jersey: '#F4F4F4', accent: '#B22234', accent2: '#3C3B6E', skin: '#BE875C', number: '22', captionColor: '#FF8A8A', prop: 'selfie', blinkOffset: 66,
     bike: {model: 'KLX150', body: '#F4F4F4', trim: '#B22234', trim2: '#3C3B6E', style: 'dirt'}},
@@ -139,13 +139,13 @@ const Prop: React.FC<{kind: RiderLook['prop']; accent: string}> = ({kind, accent
   }
 };
 
-export const Rider: React.FC<{id: RiderId; emotion: Emotion; talking: boolean; frame: number; globalFrame: number}> = ({id, emotion, talking, frame, globalFrame}) => {
+export const Rider: React.FC<{id: RiderId; emotion: Emotion; talking: boolean; frame: number; globalFrame: number; box?: {x: number; y: number; w: number; h: number}; muddy?: boolean}> = ({id, emotion, talking, frame, globalFrame, box, muddy}) => {
   const r = RIDERS[id];
   const blink = isBlinking(globalFrame, r.blinkOffset);
   const open = mouthOpen(talking, frame);
   const w = r.build ?? 1;
   return (
-    <svg viewBox="0 0 400 640" width="100%" height="100%" overflow="visible">
+    <svg viewBox="0 0 400 640" x={box?.x} y={box?.y} width={box ? box.w : '100%'} height={box ? box.h : '100%'} overflow="visible">
       {/* body: jersey with chest number and sleeve stripes */}
       <g transform={`translate(200 0) scale(${w} 1) translate(-200 0)`}>
         <path d="M58 640 L66 470 Q72 404 150 392 L250 392 Q328 404 334 470 L342 640Z" fill={r.jersey} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
@@ -189,6 +189,15 @@ export const Rider: React.FC<{id: RiderId; emotion: Emotion; talking: boolean; f
       {/* mud splats for everyone (it's a trail show) */}
       <circle cx={110} cy={600} r={9} fill="#6B4A2B" opacity={0.7} />
       <circle cx={290} cy={570} r={7} fill="#6B4A2B" opacity={0.7} />
+      {muddy && (
+        <g fill="#5A3B1E" opacity={0.85}>
+          <ellipse cx={140} cy={330} rx={30} ry={18} />
+          <ellipse cx={260} cy={230} rx={40} ry={22} />
+          <ellipse cx={200} cy={470} rx={90} ry={40} />
+          <circle cx={300} cy={420} r={22} />
+          <circle cx={95} cy={200} r={18} />
+        </g>
+      )}
       <Prop kind={r.prop} accent={r.accent} />
     </svg>
   );
