@@ -1,0 +1,139 @@
+{
+  "id": "sa001",
+  "title": "Habulan",
+  "logline": "Bebe leads the squad on a morning ride. A barrio dog smells Bheboy's pandesal and the ride becomes a high-speed chase, until Bebe stops and settles it the calm way.",
+  "scenes": [
+    {
+      "beats": [
+        {
+          "panel": "bebe-lead",
+          "speaker": "bebe",
+          "line": "Bilis, mga pre! Bago umulan!",
+          "en": "Faster, guys! Before it rains!",
+          "camera": "zoomIn",
+          "fx": "speedlines",
+          "sfx": "engine",
+          "boom": "BRAAAP!"
+        },
+        {
+          "panel": "mon-smug",
+          "speaker": "mon",
+          "line": "Relax lang, Bebe. Malapit na lang tayo.",
+          "en": "Relax, Bebe. We're almost there.",
+          "camera": "panRight"
+        },
+        {
+          "panel": "vloggers",
+          "speaker": "jayr",
+          "line": "Mga ka-Sukarap! Peaceful ride lang tayo today!",
+          "en": "Sukarap fam! Just a peaceful ride today!",
+          "camera": "zoomOut"
+        },
+        {
+          "panel": "dog-angry",
+          "speaker": "bheboy",
+          "line": "",
+          "en": "",
+          "camera": "punchIn",
+          "fx": "impact",
+          "sfx": "bark",
+          "boom": "GRRR!",
+          "seconds": 1.6
+        },
+        {
+          "panel": "bheboy-shocked",
+          "speaker": "bheboy",
+          "line": "Pre... bakit nakatingin sa'kin 'yung aso?",
+          "en": "Bro... why is that dog staring at me?",
+          "camera": "zoomIn",
+          "fx": "focus"
+        },
+        {
+          "panel": "ramil-shout",
+          "speaker": "ramil",
+          "line": "Bheboy! 'Yung pandesal mo! Itapon mo!",
+          "en": "Bheboy! Your pandesal! Throw it!",
+          "camera": "shake",
+          "fx": "impact",
+          "sfx": "whoosh"
+        },
+        {
+          "panel": "bheboy-shocked",
+          "speaker": "bheboy",
+          "line": "Hindi! Almusal ko 'to!",
+          "en": "No! That's my breakfast!",
+          "camera": "punchIn",
+          "fx": "focus"
+        },
+        {
+          "panel": "chase",
+          "speaker": "mico",
+          "line": "Ang bilis ng aso! Ang bilis! Naka-record ba 'to?!",
+          "en": "That dog is fast! So fast! Are we recording?!",
+          "camera": "panLeft",
+          "fx": "speedlines",
+          "sfx": "engine",
+          "boom": "ARF! ARF!"
+        },
+        {
+          "panel": "ivan-ziptie",
+          "speaker": "ivan",
+          "line": "Kalma! Kaya 'yan ng zip tie!",
+          "en": "Calm down! Zip ties can handle it!",
+          "camera": "zoomIn"
+        },
+        {
+          "panel": "mon-smug",
+          "speaker": "mon",
+          "line": "Paano?! Aso 'yan!",
+          "en": "How?! It's a dog!",
+          "camera": "shake",
+          "fx": "impact"
+        },
+        {
+          "panel": "bebe-calm",
+          "speaker": "bebe",
+          "line": "...Sige, ako na.",
+          "en": "...Fine, I got this.",
+          "camera": "slowZoom",
+          "fx": "slowmo",
+          "sfx": "rev"
+        },
+        {
+          "panel": "bebe-dog",
+          "speaker": "bebe",
+          "line": "Gutom ka lang pala, bantay.",
+          "en": "You were just hungry, buddy.",
+          "camera": "zoomOut",
+          "sfx": "bark"
+        },
+        {
+          "panel": "squad-tired",
+          "speaker": "bheboy",
+          "line": "Ako 'yung nagutom, ako 'yung nawalan.",
+          "en": "I'm the hungry one, and I'm the one who lost.",
+          "camera": "panRight"
+        },
+        {
+          "panel": "squad-tired",
+          "speaker": "mon",
+          "line": "Sabi ko sa inyo, malapit na lang.",
+          "en": "Told you, we were almost there.",
+          "camera": "zoomIn"
+        }
+      ]
+    }
+  ],
+  "endCard": "Bagong miyembro ng Sukarap Squad: si Bantay!",
+  "description": "Bebe leads. A barrio dog wants Bheboy's pandesal. Chaos.\n\nSukarap Squad is an original Tagalog anime-style short about seven trail-riding friends. Helmets always on.",
+  "tags": [
+    "sukarap squad",
+    "trail ride",
+    "tagalog",
+    "pinoy anime",
+    "funny",
+    "motor",
+    "dirt bike",
+    "shorts"
+  ]
+}

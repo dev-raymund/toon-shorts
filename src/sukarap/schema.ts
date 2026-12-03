@@ -7,7 +7,7 @@ export const ACTIONS = ['none', 'bounce', 'shake', 'jump', 'lean'] as const;
 export const PLACES = ['trail', 'mudpit', 'carinderia', 'uphill', 'hilltop'] as const;
 /** talk = riders standing by their bikes; ride = riding along the trail; climb/slide/summit = uphill attempt. */
 export const SHOTS = ['talk', 'ride', 'climb', 'slide', 'summit'] as const;
-export const SFX = ['engine', 'rev', 'stall', 'crash', 'whoosh'] as const;
+export const SFX = ['engine', 'rev', 'stall', 'crash', 'whoosh', 'bark'] as const;
 
 export const beatSchema = z.object({
   speaker: z.enum(RIDER_IDS),

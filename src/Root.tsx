@@ -7,6 +7,9 @@ import {FPS, HEIGHT, layoutEpisode, WIDTH} from './timing';
 import sukarapSample from '../episodes/sukarap/sk002.json';
 import {layoutSukarap, SukarapEpisode, type SukarapProps} from './sukarap/SukarapEpisode';
 import {episodeSchema as sukarapSchema} from './sukarap/schema';
+import animeSample from '../episodes/sukarap/sa001.json';
+import {AnimeEpisode, layoutAnime, type AnimeProps} from './sukarap/AnimeEpisode';
+import {animeEpisodeSchema} from './sukarap/animeSchema';
 
 export const Root: React.FC = () => (
   <>
@@ -35,6 +38,19 @@ export const Root: React.FC = () => (
     calculateMetadata={({props}: {props: SukarapProps}) => {
       const episode = sukarapSchema.parse(props.episode);
       return {durationInFrames: layoutSukarap(episode).totalFrames, props: {...props, episode}};
+    }}
+  />
+  <Composition
+    id="SukarapAnime"
+    component={AnimeEpisode}
+    fps={FPS}
+    width={WIDTH}
+    height={HEIGHT}
+    durationInFrames={300}
+    defaultProps={{episode: animeEpisodeSchema.parse(animeSample)} satisfies AnimeProps}
+    calculateMetadata={({props}: {props: AnimeProps}) => {
+      const episode = animeEpisodeSchema.parse(props.episode);
+      return {durationInFrames: layoutAnime(episode).total, props: {...props, episode}};
     }}
   />
   </>

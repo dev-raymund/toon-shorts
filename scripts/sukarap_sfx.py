@@ -74,4 +74,19 @@ t = secs(0.7)
 n = rng.standard_normal(len(t))
 n = np.convolve(n, np.ones(30) / 30, mode="same")
 save("whoosh", n * np.sin(np.pi * t / 0.7) ** 2)
+# bark: two short "arf"s, a falling tone with a noisy, formant-ish edge
+def arf(start: float, length: float = 0.16) -> np.ndarray:
+    t = secs(length)
+    f = 520 * np.exp(-t * 5) + 260
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    rough = rng.standard_normal(len(t)) * 0.35
+    shape = np.sin(np.pi * t / length) ** 0.6
+    return np.concatenate([np.zeros(int(start * SR)), np.tanh(2 * (tone + rough)) * shape])
+
+
+a, b = arf(0.0), arf(0.28)
+bark = np.zeros(max(len(a), len(b)) + int(0.2 * SR))
+bark[: len(a)] += a
+bark[: len(b)] += b
+save("bark", bark)
 print("wrote", sorted(os.listdir(OUT)))
