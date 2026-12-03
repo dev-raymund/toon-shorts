@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: pip install edge-tts==7.4.2
+      - run: pip install edge-tts==7.4.2 mutagen==1.47.0
       - name: Voices
         run: python scripts/sukarap_voice.py "$EPISODE"
       - name: Save voices to the branch

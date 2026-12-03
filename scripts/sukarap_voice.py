@@ -1,20 +1,19 @@
 """Voice a Sukarap Squad episode with free Filipino (fil-PH) neural voices via edge-tts.
 
-    pip install edge-tts==7.4.2
+    pip install edge-tts==7.4.2 mutagen==1.47.0
     python scripts/sukarap_voice.py episodes/sukarap/sk001.json
 
 Microsoft offers two Filipino voices (Angelo, male; Blessica, female). Each rider gets
 their own pitch and speed so the seven sound different. Writes
 public/audio/sukarap/<id>/<n>.mp3 and fills audio + audioSeconds in the episode file.
-Needs ffprobe (from ffmpeg) to measure clip length.
 """
 import asyncio
 import json
 import os
-import subprocess
 import sys
 
 import edge_tts
+from mutagen.mp3 import MP3
 
 VOICES = {
     # rider: (voice, pitch, rate)
@@ -29,10 +28,7 @@ VOICES = {
 
 
 def seconds(path: str) -> float:
-    out = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]
-    )
-    return round(float(out.strip()), 2)
+    return round(MP3(path).info.length, 2)
 
 
 async def main(path: str) -> None:
