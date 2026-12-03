@@ -21,7 +21,9 @@
           "listenerEmotion": "happy",
           "shot": "ride",
           "sfx": "engine",
-          "boom": "BRAAAP!"
+          "boom": "BRAAAP!",
+          "audio": "audio/sukarap/sk002/01.mp3",
+          "audioSeconds": 3.79
         },
         {
           "speaker": "jayr",
@@ -32,7 +34,9 @@
           "listenerEmotion": "happy",
           "shot": "ride",
           "subject": "mon",
-          "sfx": "engine"
+          "sfx": "engine",
+          "audio": "audio/sukarap/sk002/02.mp3",
+          "audioSeconds": 4.01
         }
       ]
     },
@@ -52,7 +56,9 @@
           "emotion": "shocked",
           "action": "shake",
           "listenerEmotion": "smug",
-          "sfx": "whoosh"
+          "sfx": "whoosh",
+          "audio": "audio/sukarap/sk002/03.mp3",
+          "audioSeconds": 2.52
         },
         {
           "speaker": "ramil",
@@ -60,7 +66,9 @@
           "en": "Back in my day, we walked that.",
           "emotion": "smug",
           "action": "lean",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "audio": "audio/sukarap/sk002/04.mp3",
+          "audioSeconds": 3.22
         },
         {
           "speaker": "mon",
@@ -70,7 +78,9 @@
           "action": "bounce",
           "listenerEmotion": "shocked",
           "sfx": "rev",
-          "boom": "VROOOM!"
+          "boom": "VROOOM!",
+          "audio": "audio/sukarap/sk002/05.mp3",
+          "audioSeconds": 3.58
         }
       ]
     },
@@ -94,7 +104,9 @@
           "subject": "mon",
           "sfx": "stall",
           "slowmo": true,
-          "seconds": 4.2
+          "seconds": 4.2,
+          "audio": "audio/sukarap/sk002/06.mp3",
+          "audioSeconds": 4.22
         },
         {
           "speaker": "mon",
@@ -106,7 +118,9 @@
           "shot": "slide",
           "sfx": "crash",
           "boom": "BLAG!",
-          "seconds": 3.4
+          "seconds": 3.4,
+          "audio": "audio/sukarap/sk002/07.mp3",
+          "audioSeconds": 1.87
         }
       ]
     },
@@ -128,7 +142,9 @@
           "listenerEmotion": "shocked",
           "shot": "summit",
           "sfx": "engine",
-          "seconds": 3.6
+          "seconds": 3.6,
+          "audio": "audio/sukarap/sk002/08.mp3",
+          "audioSeconds": 2.14
         }
       ]
     },
@@ -147,7 +163,9 @@
           "en": "Mon... there's a paved road up here.",
           "emotion": "neutral",
           "action": "none",
-          "listenerEmotion": "sad"
+          "listenerEmotion": "sad",
+          "audio": "audio/sukarap/sk002/09.mp3",
+          "audioSeconds": 3.29
         },
         {
           "speaker": "mon",
@@ -155,7 +173,9 @@
           "en": "...Told you guys, it was almost there.",
           "emotion": "sad",
           "action": "none",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "audio": "audio/sukarap/sk002/10.mp3",
+          "audioSeconds": 2.74
         },
         {
           "speaker": "ivan",
@@ -163,7 +183,9 @@
           "en": "Relax. Zip ties can fix that.",
           "emotion": "happy",
           "action": "lean",
-          "listenerEmotion": "angry"
+          "listenerEmotion": "angry",
+          "audio": "audio/sukarap/sk002/11.mp3",
+          "audioSeconds": 3.43
         }
       ],
       "muddy": [
