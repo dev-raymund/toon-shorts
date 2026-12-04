@@ -14,9 +14,9 @@
           "emotion": "happy",
           "action": "jump",
           "listenerEmotion": "neutral",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep002/01.wav",
-          "audioSeconds": 4.18
+          "audioSeconds": 4.18,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "gizmo",
@@ -25,7 +25,8 @@
           "action": "none",
           "listenerEmotion": "smug",
           "audio": "audio/ep002/02.wav",
-          "audioSeconds": 10.05
+          "audioSeconds": 5.03,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "pip",
@@ -33,9 +34,9 @@
           "emotion": "smug",
           "action": "lean",
           "listenerEmotion": "neutral",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep002/03.wav",
-          "audioSeconds": 5.35
+          "audioSeconds": 5.35,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "gizmo",
@@ -43,9 +44,9 @@
           "emotion": "shocked",
           "action": "jump",
           "listenerEmotion": "shocked",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep002/04.wav",
-          "audioSeconds": 4.93
+          "audioSeconds": 4.93,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "pip",
@@ -53,30 +54,39 @@
           "emotion": "shocked",
           "action": "bounce",
           "listenerEmotion": "neutral",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep002/05.wav",
-          "audioSeconds": 2.79
+          "audioSeconds": 2.79,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "gizmo",
           "line": "You installed the cooling fan backwards and upside down.",
           "emotion": "neutral",
           "action": "none",
-          "listenerEmotion": "sad"
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/06.wav",
+          "audioSeconds": 5.9
         },
         {
           "speaker": "pip",
           "line": "Great. Now we have zero working ovens.",
           "emotion": "sad",
           "action": "none",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/07.wav",
+          "audioSeconds": 2.91
         },
         {
           "speaker": "gizmo",
           "line": "Correct. But our popsicles have never been safer.",
           "emotion": "smug",
           "action": "lean",
-          "listenerEmotion": "angry"
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep002/08.wav",
+          "audioSeconds": 4.66
         }
       ]
     }
