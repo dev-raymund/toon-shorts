@@ -35,11 +35,13 @@ jobs:
         if: ${{ !contains(github.event.head_commit.message, '[download-only]') }}
         run: |
           mkdir -p kbuild
+          # T4 queues can be hours long; a job file may ask for another GPU, e.g. "gpu": "NvidiaTeslaP100".
+          GPU=$(jq -r '.gpu // "NvidiaTeslaT4"' "${{ steps.job.outputs.file }}")
           sed -e "s#__JOB_FILE__#${{ steps.job.outputs.file }}#" -e "s#__BRANCH__#${GITHUB_REF_NAME}#" kaggle/sukarap_gpu.py > kbuild/sukarap_gpu.py
           cat > kbuild/kernel-metadata.json <<JSON
           {"id": "${KAGGLE_USERNAME}/sukarap-gpu", "title": "sukarap-gpu", "code_file": "sukarap_gpu.py",
            "language": "python", "kernel_type": "script", "is_private": true,
-           "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4"}
+           "enable_gpu": true, "enable_internet": true, "machine_shape": "${GPU}"}
           JSON
           kaggle kernels push -p kbuild
       - name: Wait for Kaggle to finish
@@ -48,7 +50,7 @@ jobs:
           for i in $(seq 1 340); do
             s=$(kaggle kernels status "${KAGGLE_USERNAME}/sukarap-gpu" 2>&1 || true)
             echo "$s"
-            case "$s" in *complete*|*COMPLETE*) exit 0;; *error*|*ERROR*|*cancel*|*CANCEL*) exit 1;; esac
+            case "$s" in *QUEUED*) [ "$i" -gt 45 ] && { echo "Still queued after 45 min"; exit 1; };; *complete*|*COMPLETE*) exit 0;; *error*|*ERROR*|*cancel*|*CANCEL*) exit 1;; esac
             sleep 60
           done
           exit 1

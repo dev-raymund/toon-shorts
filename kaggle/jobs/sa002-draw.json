@@ -4,5 +4,6 @@
    "kind": "draw",
    "prompts": "art/sukarap/sa002-panels.json"
   }
- ]
+ ],
+ "gpu": "NvidiaTeslaP100"
 }
