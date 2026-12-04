@@ -1,0 +1,64 @@
+name: Sukarap Kaggle GPU
+
+# Runs a Sukarap job (draw art, animate images into clips) on a free Kaggle GPU,
+# then commits the results to this branch. Needs repo secrets KAGGLE_USERNAME and KAGGLE_KEY.
+on:
+  push:
+    paths:
+      - 'kaggle/jobs/*.json'
+      - 'kaggle/sukarap_gpu.py'
+      - '.github/workflows/sukarap-kaggle.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Pick the job file that changed (default cast.json)
+        id: job
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'kaggle/jobs/*.json' | tail -1)
+          echo "file=${f:-kaggle/jobs/cast.json}" >> "$GITHUB_OUTPUT"
+      - run: pip install kaggle==1.7.4.5
+      - name: Push the notebook to Kaggle
+        run: |
+          mkdir -p kbuild
+          sed -e "s#__JOB_FILE__#${{ steps.job.outputs.file }}#" -e "s#__BRANCH__#${GITHUB_REF_NAME}#" kaggle/sukarap_gpu.py > kbuild/sukarap_gpu.py
+          cat > kbuild/kernel-metadata.json <<JSON
+          {"id": "${KAGGLE_USERNAME}/sukarap-gpu", "title": "sukarap-gpu", "code_file": "sukarap_gpu.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4"}
+          JSON
+          kaggle kernels push -p kbuild
+      - name: Wait for Kaggle to finish
+        run: |
+          for i in $(seq 1 340); do
+            s=$(kaggle kernels status "${KAGGLE_USERNAME}/sukarap-gpu" 2>&1 || true)
+            echo "$s"
+            case "$s" in *complete*|*COMPLETE*) exit 0;; *error*|*ERROR*|*cancel*|*CANCEL*) exit 1;; esac
+            sleep 60
+          done
+          exit 1
+      - name: Download results
+        if: always()
+        run: |
+          mkdir -p kout
+          kaggle kernels output "${KAGGLE_USERNAME}/sukarap-gpu" -p kout || true
+          grep -E "drew|animated|FAILED|done|Error" kout/*.log 2>/dev/null | tail -40 || true
+          for d in public; do [ -d "kout/$d" ] && cp -r "kout/$d/." "$d/"; done; true
+      - name: Save results to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add public/art public/video 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Kaggle GPU results [skip ci]" && git pull --rebase && git push)
