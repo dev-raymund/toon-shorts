@@ -1,0 +1,52 @@
+name: Ask Gizmo
+
+# Finds the best new viewer question in the channel's comments and drafts an episode
+# where Gizmo answers it. The draft is committed for script review, like `npm run write`.
+# Nothing is posted to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      comment_id:
+        description: Answer this specific comment ID (empty = pick the best one)
+        required: false
+      dry_run:
+        description: Only list the ranked questions, don't draft
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pick a question and draft the episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$COMMENT_ID" ]; then args+=(--comment-id "$COMMENT_ID"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          npm run ask-gizmo -- "${args[@]}"
+      - name: Save the draft
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes data/questions.json
+          git diff --cached --quiet || git commit -m "Draft Ask Gizmo episode"
+          git push

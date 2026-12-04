@@ -33,6 +33,15 @@ export const sceneSchema = z.object({
   beats: z.array(beatSchema).min(1),
 });
 
+/** Set on "Ask Gizmo" episodes: the viewer comment the episode answers. */
+export const askSchema = z.object({
+  question: z.string().min(3).max(220),
+  /** Commenter's public display name, shown on the comment bubble. */
+  asker: z.string().min(1).max(60),
+  commentId: z.string(),
+  videoId: z.string().optional(),
+});
+
 export const episodeSchema = z.object({
   id: z.string().regex(/^ep\d{3,}$/),
   title: z.string().min(3).max(90),
@@ -42,8 +51,10 @@ export const episodeSchema = z.object({
   endCard: z.string().max(60).describe('One-line teaser for the next episode'),
   description: z.string().max(4500),
   tags: z.array(z.string()).max(15),
+  ask: askSchema.optional(),
 });
 
+export type Ask = z.infer<typeof askSchema>;
 export type Beat = z.infer<typeof beatSchema>;
 export type Scene = z.infer<typeof sceneSchema>;
 export type Episode = z.infer<typeof episodeSchema>;

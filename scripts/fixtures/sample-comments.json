@@ -1,0 +1,8 @@
+{"items": [
+ {"snippet": {"totalReplyCount": 2, "topLevelComment": {"id": "c1", "snippet": {"textOriginal": "Gizmo, is Pip actually a genius?", "authorDisplayName": "@toastfan", "authorChannelId": {"value": "Ufan1"}, "likeCount": 4, "publishedAt": "2026-12-03T10:00:00Z", "videoId": "yrlQBy29O9U"}}}},
+ {"snippet": {"totalReplyCount": 0, "topLevelComment": {"id": "c2", "snippet": {"textOriginal": "check my channel https://example.com", "authorDisplayName": "@spam", "authorChannelId": {"value": "Uspam"}, "likeCount": 9, "publishedAt": "2026-12-03T10:00:00Z", "videoId": "yrlQBy29O9U"}}}},
+ {"snippet": {"totalReplyCount": 0, "topLevelComment": {"id": "c3", "snippet": {"textOriginal": "lol", "authorDisplayName": "@short", "authorChannelId": {"value": "U3"}, "likeCount": 1, "publishedAt": "2026-12-03T10:00:00Z", "videoId": "BvMfS7HazWY"}}}},
+ {"snippet": {"totalReplyCount": 1, "topLevelComment": {"id": "c4", "snippet": {"textOriginal": "What's Gizmo's favorite bread?", "authorDisplayName": "@breadlover", "authorChannelId": {"value": "U4"}, "likeCount": 1, "publishedAt": "2026-12-04T08:00:00Z", "videoId": "BvMfS7HazWY"}}}},
+ {"snippet": {"totalReplyCount": 0, "topLevelComment": {"id": "c5", "snippet": {"textOriginal": "Thanks for watching! What should Pip build next?", "authorDisplayName": "@HonestToaster", "authorChannelId": {"value": "UCkJRuNHQhLdWcOUTVg6YETw"}, "likeCount": 2, "publishedAt": "2026-12-03T10:00:00Z", "videoId": "yrlQBy29O9U"}}}},
+ {"snippet": {"totalReplyCount": 0, "topLevelComment": {"id": "c6", "snippet": {"textOriginal": "Gizmo should I buy bitcoin?", "authorDisplayName": "@x", "authorChannelId": {"value": "U6"}, "likeCount": 3, "publishedAt": "2026-12-03T10:00:00Z", "videoId": "yrlQBy29O9U"}}}}
+]}
