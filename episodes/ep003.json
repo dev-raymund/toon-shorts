@@ -1,0 +1,90 @@
+{
+  "id": "ep003",
+  "title": "The Moon-inator 3000",
+  "logline": "Pip builds a soup-powered rocket to reach the moon; it climbs exactly one inch.",
+  "hook": "Pip is hammering the last bolt into a rocket on the rooftop.",
+  "scenes": [
+    {
+      "background": "rooftop",
+      "note": "Pip finishes the rocket on screen, kicks it to life, it heats up, lifts a tiny bit, then smokes.",
+      "prop": {
+        "kind": "rocket",
+        "state": "broken"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Final bolt! The Moon-inator 3000 will take us to the moon tonight!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The fuel tank is a thermos. It is full of soup.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking"
+        },
+        {
+          "speaker": "pip",
+          "line": "Soup is premium rocket fuel. Stand back and witness history!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "shocked",
+          "propState": "hot"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Warning. The soup is boiling. The soup is very confident.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked"
+        },
+        {
+          "speaker": "pip",
+          "line": "Liftoff! We are flying! Gizmo, describe the view!",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "propState": "fixed"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "We have risen one inch. I can see your feet.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "happy"
+        },
+        {
+          "speaker": "pip",
+          "line": "One inch? That is barely even space.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "propState": "smoking"
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Technically, it is the highest any soup has ever flown.",
+          "emotion": "smug",
+          "action": "lean",
+          "listenerEmotion": "sad"
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip teaches the fridge to talk.",
+  "description": "Pip builds a rocket to reach the moon. Gizmo reports the altitude honestly.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster",
+    "rocket"
+  ]
+}
