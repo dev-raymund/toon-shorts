@@ -17,7 +17,10 @@
           "line": "Final bolt! The Moon-inator 3000 will take us to the moon tonight!",
           "emotion": "happy",
           "action": "repair",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/01.wav",
+          "audioSeconds": 4.65
         },
         {
           "speaker": "gizmo",
@@ -25,7 +28,10 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "smug",
-          "propState": "sparking"
+          "propState": "sparking",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/02.wav",
+          "audioSeconds": 4.47
         },
         {
           "speaker": "pip",
@@ -33,14 +39,20 @@
           "emotion": "smug",
           "action": "kick",
           "listenerEmotion": "shocked",
-          "propState": "hot"
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/03.wav",
+          "audioSeconds": 4.49
         },
         {
           "speaker": "gizmo",
           "line": "Warning. The soup is boiling. The soup is very confident.",
           "emotion": "shocked",
           "action": "jump",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/04.wav",
+          "audioSeconds": 4.86
         },
         {
           "speaker": "pip",
@@ -48,14 +60,20 @@
           "emotion": "happy",
           "action": "bounce",
           "listenerEmotion": "neutral",
-          "propState": "fixed"
+          "propState": "fixed",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/05.wav",
+          "audioSeconds": 3.99
         },
         {
           "speaker": "gizmo",
           "line": "We have risen one inch. I can see your feet.",
           "emotion": "neutral",
           "action": "inspect",
-          "listenerEmotion": "happy"
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep003/06.wav",
+          "audioSeconds": 4.76
         },
         {
           "speaker": "pip",
