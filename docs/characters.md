@@ -30,4 +30,15 @@ workshop, kitchen, rooftop, park
 
 ## Emotions and actions available to the renderer
 emotions: neutral, happy, smug, shocked, sad, angry
-actions: none, bounce, shake, jump, lean
+actions: none, bounce, shake, jump, lean, repair, kick, inspect
+
+## On-screen action (use it in every episode)
+Viewers should SEE the story happen, not only hear it. Give the main scene a prop
+the characters work on, and change its state as the story turns.
+- scene "prop": {"kind": one of oven, fridge, rocket, cake; "state": starting state}
+- beat "propState": the prop's new state from that beat on. States: normal, open, broken,
+  sparking, smoking, frozen, hot, fixed. Each change shows a pop and a sound word on screen.
+- actions that touch the prop: repair (swings a wrench at it, sparks, CLANK!),
+  kick (bonks it, BONK!), inspect (leans in to look).
+- Good pattern: open + repair on the hook beat, then 2 to 3 state changes that follow the jokes
+  (e.g. broken, sparking, frozen, smoking or fixed). The last state should land the punchline.

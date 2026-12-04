@@ -21,7 +21,8 @@ const nextNumber = existing.length ? Math.max(...existing.map((e) => Number(e.id
 const id = `ep${String(nextNumber).padStart(3, '0')}`;
 
 const bible = readFileSync('docs/characters.md', 'utf8');
-const example = readFileSync('episodes/ep001.json', 'utf8');
+// ep002 shows the on-screen prop and actions, so it is the example the model copies.
+const example = readFileSync('episodes/ep002.json', 'utf8');
 const past = existing.map((e) => `- ${e.id}: ${e.logline}`).join('\n');
 
 const prompt = `You write episodes of an original cartoon for YouTube Shorts.
@@ -38,7 +39,10 @@ Rules:
 - 6 to 10 beats in total, each line under 15 words, spoken aloud naturally.
 - Beat 1 is the hook: something surprising happens immediately.
 - A clear setup, a twist, and a punchline in the last beat. The ending must differ from past episodes.
-- Use only the speakers, backgrounds, emotions and actions listed in the bible.
+- Use only the speakers, backgrounds, emotions, actions, props and prop states listed in the bible.
+- Show the action on screen: give the main scene a prop, use repair, kick or inspect on at least 3 beats,
+  and change the prop's state (propState) at least twice so the story is visible without sound.
+- Leave out audio, audioSeconds and voiceTag.
 - title under 60 characters, no clickbait; endCard teases a different next episode.
 - Return only the JSON.`;
 
