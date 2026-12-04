@@ -1,0 +1,72 @@
+{
+ "out": "public/art/sukarap/cast-v2",
+ "style": "anime screencap, full body, sharp focus, detailed, masterpiece, high score, great score, absurdres",
+ "negative": "old man, elderly, lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, brand name, signature, jpeg artifacts, worst quality, low quality, chibi, female, 2boys, multiple boys, atv, scooter, car, nsfw, lying down, crashed, fallen, sitting on ground, motorcycle missing, no motorcycle, orange motorcycle",
+ "images": [
+  {
+   "name": "mon",
+   "seed": 108,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, short black hair, confident grin, wearing black motocross helmet with yellow stripes, visor up, face visible, black motocross jersey with yellow trim, riding a black motocross dirt bike, black motorcycle, black plastics on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "mon-b",
+   "seed": 114,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, short black hair, confident grin, wearing black motocross helmet with yellow stripes, visor up, face visible, black motocross jersey with yellow trim, riding a black motocross dirt bike, black motorcycle, black plastics on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "mico",
+   "seed": 708,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, excited open mouth, wearing black motocross helmet with red stripes and small action camera on top, visor up, face visible, red and black motocross jersey, riding a black motocross dirt bike with red accents, black motorcycle on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "mico-b",
+   "seed": 714,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, excited open mouth, wearing black motocross helmet with red stripes and small action camera on top, visor up, face visible, red and black motocross jersey, riding a black motocross dirt bike with red accents, black motorcycle on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "bheboy",
+   "seed": 8808,
+   "prompt": "1boy, solo, male focus, chubby young filipino man, brown skin, round face, happy, bread roll in mouth, wearing blue open-face helmet, blue motocross jersey with yellow trim, riding a blue classic enduro motorcycle, round headlight, blue fuel tank on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "bheboy-b",
+   "seed": 8814,
+   "prompt": "1boy, solo, male focus, chubby young filipino man, brown skin, round face, happy, bread roll in mouth, wearing blue open-face helmet, blue motocross jersey with yellow trim, riding a blue classic enduro motorcycle, round headlight, blue fuel tank on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "ivan",
+   "seed": 1008,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, confident smirk, grease on cheek, wrench in back pocket, wearing navy blue helmet, navy blue and white jersey, riding a small red and black underbone motorcycle with trail setup, knobby tires, high front fender, red motorcycle on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "ivan-b",
+   "seed": 1014,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, confident smirk, grease on cheek, wrench in back pocket, wearing navy blue helmet, navy blue and white jersey, riding a small red and black underbone motorcycle with trail setup, knobby tires, high front fender, red motorcycle on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "jayr",
+   "seed": 2201,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, undercut black hair, big smile, holding smartphone on selfie stick, sitting on a white motocross dirt bike with red and blue stripes, white motorcycle, white motocross helmet with red and blue stripes on handlebar, white motocross jersey with red and blue stripes, three-quarter view, jungle dirt trail"
+  },
+  {
+   "name": "bebe",
+   "seed": 9908,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, calm, cool, focused eyes, wearing lime green motocross helmet with goggles on top, dark navy motocross jersey with lime green trim, gloves, boots, riding a lime green motocross dirt bike, green motorcycle, green plastics on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "bebe-b",
+   "seed": 9914,
+   "prompt": "1boy, solo, male focus, young filipino man, brown skin, calm, cool, focused eyes, wearing lime green motocross helmet with goggles on top, dark navy motocross jersey with lime green trim, gloves, boots, riding a lime green motocross dirt bike, green motorcycle, green plastics on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "ramil",
+   "seed": 5408,
+   "prompt": "1boy, solo, male focus, filipino man in his 40s, brown skin, thick mustache, relaxed smile, wearing white open-face helmet, grey motocross jersey with red trim, riding a red trail dirt bike, red motorcycle, red fuel tank on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  },
+  {
+   "name": "ramil-b",
+   "seed": 5414,
+   "prompt": "1boy, solo, male focus, filipino man in his 40s, brown skin, thick mustache, relaxed smile, wearing white open-face helmet, grey motocross jersey with red trim, riding a red trail dirt bike, red motorcycle, red fuel tank on a jungle dirt trail, both hands on handlebars, feet on footpegs, wheels on the ground, full body, whole motorcycle visible"
+  }
+ ]
+}

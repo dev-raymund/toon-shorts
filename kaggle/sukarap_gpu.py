@@ -67,7 +67,10 @@ def animate(task):
         _ltx = LTXImageToVideoPipeline.from_pretrained(task.get("model", "Lightricks/LTX-Video"), torch_dtype=torch.float16)
         _ltx.enable_model_cpu_offload()
         _ltx.vae.enable_tiling()
-    image = load_image(task["image"]).resize((512, 768))
+    path = task["image"]
+    if os.path.exists(os.path.join(OUT, path)):  # drawn earlier in this same job
+        path = os.path.join(OUT, path)
+    image = load_image(path).resize((512, 768))
     frames = _ltx(
         image=image,
         prompt=f"anime style, 2D animation, {task['prompt']}",

@@ -1,0 +1,57 @@
+{
+ "tasks": [
+  {
+   "kind": "draw",
+   "prompts": "art/sukarap/cast-v2.json"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/mon.png",
+   "name": "cast-mon",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he points ahead and shouts, revs the engine and rides forward, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/mico.png",
+   "name": "cast-mico",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he talks excitedly to the camera while riding forward, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/bheboy.png",
+   "name": "cast-bheboy",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he chews his bread while riding forward, bike bouncing on bumps, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/ivan.png",
+   "name": "cast-ivan",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he rides forward over bumps, the small bike bouncing, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/jayr.png",
+   "name": "cast-jayr",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he waves the phone and laughs while riding slowly forward, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/bebe.png",
+   "name": "cast-bebe",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he leans forward and accelerates, dust spraying from the rear wheel, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  },
+  {
+   "kind": "animate",
+   "image": "public/art/sukarap/cast-v2/ramil.png",
+   "name": "cast-ramil",
+   "frames": 73,
+   "prompt": "a young man on a motorcycle on a jungle dirt trail, he nods calmly while cruising forward, the rider stays in the center of the frame, camera tracking smoothly with him, leaves swaying"
+  }
+ ]
+}
