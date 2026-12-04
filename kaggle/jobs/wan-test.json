@@ -11,19 +11,7 @@
    "image": "public/art/sukarap/cast-v2/bebe-b.png",
    "name": "wan-bebe",
    "prompt": "he rides steadily toward the camera, calm and focused, leaning slightly forward, dust behind the rear wheel"
-  },
-  {
-   "kind": "wan",
-   "image": "public/art/sukarap/cast-v2/bheboy.png",
-   "name": "wan-bheboy",
-   "prompt": "he chews the bread in his mouth and smiles while riding slowly forward, cheeks moving"
-  },
-  {
-   "kind": "wan",
-   "image": "public/art/sukarap/cast-v2/ramil.png",
-   "name": "wan-ramil",
-   "prompt": "he nods slowly and smiles under his mustache while riding slowly forward"
   }
  ],
- "retry": 3
+ "retry": 4
 }

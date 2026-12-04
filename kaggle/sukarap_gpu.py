@@ -105,7 +105,7 @@ def animate_wan(task):
         mid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
         vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
         _wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16)
-        _wan.enable_model_cpu_offload()
+        _wan.enable_sequential_cpu_offload()  # 5B weights + attention do not fit a 15 GB T4 together
     path = task["image"]
     if os.path.exists(os.path.join(OUT, path)):
         path = os.path.join(OUT, path)
