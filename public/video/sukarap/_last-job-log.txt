@@ -1,0 +1,5 @@
+kaggle/jobs/wan-test.json
+FAILED wan-mon 276s NameError("name 'ftfy' is not defined")
+FAILED wan-bebe 0s NameError("name 'ftfy' is not defined")
+FAILED wan-bheboy 0s NameError("name 'ftfy' is not defined")
+FAILED wan-ramil 0s NameError("name 'ftfy' is not defined")
