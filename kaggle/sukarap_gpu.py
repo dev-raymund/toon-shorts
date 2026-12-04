@@ -20,7 +20,7 @@ OUT = "/kaggle/working"
 
 subprocess.run(["git", "clone", "--depth", "1", "-b", BRANCH, REPO, "/kaggle/temp/repo"], check=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers==0.35.2", "transformers==4.56.1", "accelerate==1.10.1",
-                "peft==0.17.1", "sentencepiece", "imageio", "imageio-ffmpeg"], check=True)
+                "peft==0.17.1", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg"], check=True)
 
 import torch  # noqa: E402
 
