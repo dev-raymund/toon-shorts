@@ -19,7 +19,7 @@ REPO = "https://github.com/dev-raymund/toon-shorts.git"
 OUT = "/kaggle/working"
 
 subprocess.run(["git", "clone", "--depth", "1", "-b", BRANCH, REPO, "/kaggle/temp/repo"], check=True)
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers==0.35.1", "transformers==4.56.1", "accelerate==1.10.1",
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers==0.35.2", "transformers==4.56.1", "accelerate==1.10.1",
                 "peft==0.17.1", "sentencepiece", "imageio", "imageio-ffmpeg"], check=True)
 
 import torch  # noqa: E402
@@ -87,9 +87,57 @@ def animate(task):
     print("animated", task["name"], flush=True)
 
 
+_wan = None
+
+
+def animate_wan(task):
+    """Wan 2.2 TI2V-5B image-to-video: steadier faces and bodies than LTX, slower."""
+    global _wan, _ltx
+    from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
+    from diffusers.utils import export_to_video, load_image
+
+    if _ltx is not None:
+        _ltx = None
+        torch.cuda.empty_cache()
+    if _wan is None:
+        mid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+        vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
+        _wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16)
+        _wan.enable_model_cpu_offload()
+    path = task["image"]
+    if os.path.exists(os.path.join(OUT, path)):
+        path = os.path.join(OUT, path)
+    w, h = task.get("size", [480, 832])
+    image = load_image(path).resize((w, h))
+    frames = _wan(
+        image=image,
+        prompt=f"2D anime, cel shading, {task['prompt']}",
+        negative_prompt="blurry, morphing, melting, distorted face, extra limbs, low quality, static, still image, 3D render",
+        width=w,
+        height=h,
+        num_frames=task.get("frames", 73),
+        num_inference_steps=task.get("steps", 30),
+        guidance_scale=5.0,
+        generator=torch.Generator().manual_seed(task.get("seed", 0)),
+    ).frames[0]
+    dest = os.path.join(OUT, task.get("out", "public/video/sukarap"), f"{task['name']}.mp4")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    export_to_video(frames, dest, fps=24)
+    print("animated (wan)", task["name"], flush=True)
+
+
+import time  # noqa: E402
+
+log = []
 for t in job["tasks"]:
+    t0 = time.time()
     try:
-        {"draw": draw, "animate": animate}[t["kind"]](t)
+        {"draw": draw, "animate": animate, "wan": animate_wan}[t["kind"]](t)
+        log.append(f"ok {t.get('name', t['kind'])} {time.time() - t0:.0f}s")
     except Exception as e:  # keep going so one bad task doesn't waste the GPU session
         print("FAILED", t, repr(e), flush=True)
+        log.append(f"FAILED {t.get('name', t['kind'])} {time.time() - t0:.0f}s {e!r}"[:2000])
+os.makedirs(os.path.join(OUT, "public/video/sukarap"), exist_ok=True)
+with open(os.path.join(OUT, "public/video/sukarap", "_last-job-log.txt"), "w") as f:
+    f.write(JOB_FILE + "\n" + "\n".join(log) + "\n")
 print("done", flush=True)
