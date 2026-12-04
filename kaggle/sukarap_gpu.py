@@ -10,6 +10,8 @@ A job file (kaggle/jobs/*.json) has a list of tasks:
 """
 import json
 import os
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import subprocess
 import sys
 
@@ -104,10 +106,11 @@ def animate_wan(task):
         vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
         _wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16)
         _wan.enable_model_cpu_offload()
+        _wan.vae.enable_tiling()
     path = task["image"]
     if os.path.exists(os.path.join(OUT, path)):
         path = os.path.join(OUT, path)
-    w, h = task.get("size", [480, 832])
+    w, h = task.get("size", [448, 768])
     image = load_image(path).resize((w, h))
     frames = _wan(
         image=image,
@@ -115,7 +118,7 @@ def animate_wan(task):
         negative_prompt="blurry, morphing, melting, distorted face, extra limbs, low quality, static, still image, 3D render",
         width=w,
         height=h,
-        num_frames=task.get("frames", 73),
+        num_frames=task.get("frames", 49),
         num_inference_steps=task.get("steps", 30),
         guidance_scale=5.0,
         generator=torch.Generator().manual_seed(task.get("seed", 0)),
@@ -136,7 +139,9 @@ for t in job["tasks"]:
         log.append(f"ok {t.get('name', t['kind'])} {time.time() - t0:.0f}s")
     except Exception as e:  # keep going so one bad task doesn't waste the GPU session
         print("FAILED", t, repr(e), flush=True)
-        log.append(f"FAILED {t.get('name', t['kind'])} {time.time() - t0:.0f}s {e!r}"[:2000])
+        import traceback
+        log.append(f"FAILED {t.get('name', t['kind'])} {time.time() - t0:.0f}s {e!r}"[:600] + "\n" + traceback.format_exc()[-1500:])
+        torch.cuda.empty_cache()
 os.makedirs(os.path.join(OUT, "public/video/sukarap"), exist_ok=True)
 with open(os.path.join(OUT, "public/video/sukarap", "_last-job-log.txt"), "w") as f:
     f.write(JOB_FILE + "\n" + "\n".join(log) + "\n")
