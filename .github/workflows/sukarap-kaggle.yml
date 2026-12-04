@@ -1,4 +1,5 @@
 name: Sukarap Kaggle GPU
+# Download-only rerun: put [download-only] in the commit message.
 
 # Runs a Sukarap job (draw art, animate images into clips) on a free Kaggle GPU,
 # then commits the results to this branch. Needs repo secret KAGGLE_API_TOKEN (Kaggle > Settings > API Tokens).
