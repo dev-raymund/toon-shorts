@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {SFX_NAMES} from './sfx';
 
 export const CHARACTER_IDS = ['pip', 'gizmo'] as const;
 export const EMOTIONS = ['neutral', 'happy', 'smug', 'shocked', 'sad', 'angry'] as const;
@@ -16,6 +17,8 @@ export const beatSchema = z.object({
   audio: z.string().optional(),
   /** Seconds the clip lasts; filled in by the voice step. */
   audioSeconds: z.number().positive().optional(),
+  /** Optional: override the automatic sound effects for this beat ([] = none). */
+  sfx: z.array(z.enum(SFX_NAMES)).max(3).optional(),
 });
 
 export const sceneSchema = z.object({

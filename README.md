@@ -47,6 +47,16 @@ Never commit API keys. Put them in a local `.env`-style shell export or a GitHub
 | `src/Episode.tsx` | Turns an episode into a video: staging, camera, title and end card |
 | `scripts/` | write (LLM), voice (Kokoro), render, similarity check |
 
+## Sound
+
+Sound effects and the background music are generated from math by
+`scripts/make-sounds.ts` (no samples, no downloads), so they are 100% original:
+free, with no license terms and nothing for Content ID to match. The renderer adds
+them automatically: a boing on jumps, a rattle on shakes, a sting on shocked faces,
+a toaster ding when Gizmo is happy, a whoosh between scenes, and the theme under
+everything (it dips while characters talk). A beat can override its effects with
+`"sfx": ["ding"]`, or `"sfx": []` for none. Render with `--music none` to drop the music.
+
 ## Rules this pipeline follows
 
 - Every episode is a new premise with a setup, twist and punchline. The writer warns
