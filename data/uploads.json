@@ -5,8 +5,9 @@
     "method": "manual"
   },
   "ep002": {
-    "videoId": "d64EbG_-Yg4",
-    "publishAt": "2026-12-04T10:07:00Z",
-    "method": "manual"
+    "videoId": "BvMfS7HazWY",
+    "publishAt": "2026-12-04T10:24:00Z",
+    "method": "manual",
+    "replaces": "d64EbG_-Yg4 (deleted)"
   }
 }
