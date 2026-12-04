@@ -15,7 +15,7 @@
           "sfx": "engine",
           "boom": "BRAAAP!",
           "audio": "audio/sukarap/sa001/01.mp3",
-          "audioSeconds": 3.94
+          "audioSeconds": 4.22
         },
         {
           "panel": "mon-smug",
@@ -24,7 +24,7 @@
           "en": "Relax, Bebe. We're almost there.",
           "camera": "panRight",
           "audio": "audio/sukarap/sa001/02.mp3",
-          "audioSeconds": 3.82
+          "audioSeconds": 3.89
         },
         {
           "panel": "vloggers",
@@ -33,7 +33,7 @@
           "en": "Sukarap fam! Just a peaceful ride today!",
           "camera": "zoomOut",
           "audio": "audio/sukarap/sa001/03.mp3",
-          "audioSeconds": 3.72
+          "audioSeconds": 4.3
         },
         {
           "panel": "dog-angry",
@@ -54,7 +54,7 @@
           "camera": "zoomIn",
           "fx": "focus",
           "audio": "audio/sukarap/sa001/05.mp3",
-          "audioSeconds": 2.93
+          "audioSeconds": 3.12
         },
         {
           "panel": "ramil-shout",
@@ -65,7 +65,7 @@
           "fx": "impact",
           "sfx": "whoosh",
           "audio": "audio/sukarap/sa001/06.mp3",
-          "audioSeconds": 5.42
+          "audioSeconds": 6.1
         },
         {
           "panel": "bheboy-shocked",
@@ -75,7 +75,7 @@
           "camera": "punchIn",
           "fx": "focus",
           "audio": "audio/sukarap/sa001/07.mp3",
-          "audioSeconds": 3.31
+          "audioSeconds": 3.53
         },
         {
           "panel": "chase",
@@ -87,7 +87,7 @@
           "sfx": "engine",
           "boom": "ARF! ARF!",
           "audio": "audio/sukarap/sa001/08.mp3",
-          "audioSeconds": 4.68
+          "audioSeconds": 4.54
         },
         {
           "panel": "ivan-ziptie",
@@ -96,7 +96,7 @@
           "en": "Calm down! Zip ties can handle it!",
           "camera": "zoomIn",
           "audio": "audio/sukarap/sa001/09.mp3",
-          "audioSeconds": 3.38
+          "audioSeconds": 3.19
         },
         {
           "panel": "mon-smug",
@@ -106,7 +106,7 @@
           "camera": "shake",
           "fx": "impact",
           "audio": "audio/sukarap/sa001/10.mp3",
-          "audioSeconds": 2.76
+          "audioSeconds": 2.81
         },
         {
           "panel": "bebe-calm",
@@ -117,7 +117,7 @@
           "fx": "slowmo",
           "sfx": "rev",
           "audio": "audio/sukarap/sa001/11.mp3",
-          "audioSeconds": 2.14
+          "audioSeconds": 2.28
         },
         {
           "panel": "bebe-dog",
@@ -127,7 +127,7 @@
           "camera": "zoomOut",
           "sfx": "bark",
           "audio": "audio/sukarap/sa001/12.mp3",
-          "audioSeconds": 2.64
+          "audioSeconds": 2.83
         },
         {
           "panel": "squad-tired",
@@ -136,7 +136,7 @@
           "en": "I'm the hungry one, and I'm the one who lost.",
           "camera": "panRight",
           "audio": "audio/sukarap/sa001/13.mp3",
-          "audioSeconds": 3.02
+          "audioSeconds": 3.22
         },
         {
           "panel": "squad-tired",
@@ -145,7 +145,7 @@
           "en": "Told you, we were almost there.",
           "camera": "zoomIn",
           "audio": "audio/sukarap/sa001/14.mp3",
-          "audioSeconds": 2.5
+          "audioSeconds": 2.54
         }
       ]
     }

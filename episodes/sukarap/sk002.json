@@ -23,7 +23,7 @@
           "sfx": "engine",
           "boom": "BRAAAP!",
           "audio": "audio/sukarap/sk002/01.mp3",
-          "audioSeconds": 3.79
+          "audioSeconds": 3.86
         },
         {
           "speaker": "jayr",
@@ -36,7 +36,7 @@
           "subject": "mon",
           "sfx": "engine",
           "audio": "audio/sukarap/sk002/02.mp3",
-          "audioSeconds": 4.01
+          "audioSeconds": 5.23
         }
       ]
     },
@@ -58,7 +58,7 @@
           "listenerEmotion": "smug",
           "sfx": "whoosh",
           "audio": "audio/sukarap/sk002/03.mp3",
-          "audioSeconds": 2.52
+          "audioSeconds": 2.69
         },
         {
           "speaker": "ramil",
@@ -68,7 +68,7 @@
           "action": "lean",
           "listenerEmotion": "smug",
           "audio": "audio/sukarap/sk002/04.mp3",
-          "audioSeconds": 3.22
+          "audioSeconds": 3.62
         },
         {
           "speaker": "mon",
@@ -80,7 +80,7 @@
           "sfx": "rev",
           "boom": "VROOOM!",
           "audio": "audio/sukarap/sk002/05.mp3",
-          "audioSeconds": 3.58
+          "audioSeconds": 3.62
         }
       ]
     },
@@ -106,7 +106,7 @@
           "slowmo": true,
           "seconds": 4.2,
           "audio": "audio/sukarap/sk002/06.mp3",
-          "audioSeconds": 4.22
+          "audioSeconds": 4.1
         },
         {
           "speaker": "mon",
@@ -144,7 +144,7 @@
           "sfx": "engine",
           "seconds": 3.6,
           "audio": "audio/sukarap/sk002/08.mp3",
-          "audioSeconds": 2.14
+          "audioSeconds": 2.28
         }
       ]
     },
@@ -165,7 +165,7 @@
           "action": "none",
           "listenerEmotion": "sad",
           "audio": "audio/sukarap/sk002/09.mp3",
-          "audioSeconds": 3.29
+          "audioSeconds": 3.53
         },
         {
           "speaker": "mon",
@@ -175,7 +175,7 @@
           "action": "none",
           "listenerEmotion": "smug",
           "audio": "audio/sukarap/sk002/10.mp3",
-          "audioSeconds": 2.74
+          "audioSeconds": 2.78
         },
         {
           "speaker": "ivan",
@@ -185,7 +185,7 @@
           "action": "lean",
           "listenerEmotion": "angry",
           "audio": "audio/sukarap/sk002/11.mp3",
-          "audioSeconds": 3.43
+          "audioSeconds": 3.24
         }
       ],
       "muddy": [

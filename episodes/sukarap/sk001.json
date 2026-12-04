@@ -20,7 +20,7 @@
           "action": "bounce",
           "listenerEmotion": "neutral",
           "audio": "audio/sukarap/sk001/01.mp3",
-          "audioSeconds": 4.49
+          "audioSeconds": 4.56
         },
         {
           "speaker": "jayr",
@@ -30,7 +30,7 @@
           "action": "jump",
           "listenerEmotion": "smug",
           "audio": "audio/sukarap/sk001/02.mp3",
-          "audioSeconds": 3.7
+          "audioSeconds": 4.37
         },
         {
           "speaker": "mico",
@@ -40,7 +40,7 @@
           "action": "bounce",
           "listenerEmotion": "happy",
           "audio": "audio/sukarap/sk001/03.mp3",
-          "audioSeconds": 3.82
+          "audioSeconds": 3.7
         }
       ]
     },
@@ -61,7 +61,7 @@
           "action": "shake",
           "listenerEmotion": "smug",
           "audio": "audio/sukarap/sk001/04.mp3",
-          "audioSeconds": 3.94
+          "audioSeconds": 4.2
         },
         {
           "speaker": "mon",
@@ -71,7 +71,7 @@
           "action": "none",
           "listenerEmotion": "angry",
           "audio": "audio/sukarap/sk001/05.mp3",
-          "audioSeconds": 3.74
+          "audioSeconds": 3.82
         },
         {
           "speaker": "ivan",
@@ -81,7 +81,7 @@
           "action": "lean",
           "listenerEmotion": "shocked",
           "audio": "audio/sukarap/sk001/06.mp3",
-          "audioSeconds": 4.15
+          "audioSeconds": 3.91
         }
       ]
     },
@@ -102,7 +102,7 @@
           "action": "shake",
           "listenerEmotion": "neutral",
           "audio": "audio/sukarap/sk001/07.mp3",
-          "audioSeconds": 4.51
+          "audioSeconds": 5.18
         },
         {
           "speaker": "bebe",
@@ -112,7 +112,7 @@
           "action": "jump",
           "listenerEmotion": "shocked",
           "audio": "audio/sukarap/sk001/08.mp3",
-          "audioSeconds": 2.14
+          "audioSeconds": 2.28
         }
       ]
     },
@@ -133,7 +133,7 @@
           "action": "none",
           "listenerEmotion": "neutral",
           "audio": "audio/sukarap/sk001/09.mp3",
-          "audioSeconds": 4.51
+          "audioSeconds": 4.8
         },
         {
           "speaker": "ramil",
@@ -143,7 +143,7 @@
           "action": "lean",
           "listenerEmotion": "shocked",
           "audio": "audio/sukarap/sk001/10.mp3",
-          "audioSeconds": 4.08
+          "audioSeconds": 4.58
         },
         {
           "speaker": "mon",
@@ -153,7 +153,7 @@
           "action": "bounce",
           "listenerEmotion": "angry",
           "audio": "audio/sukarap/sk001/11.mp3",
-          "audioSeconds": 3.29
+          "audioSeconds": 3.36
         }
       ]
     }

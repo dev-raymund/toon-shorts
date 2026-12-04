@@ -12,14 +12,18 @@
           "line": "Mga pre, chill ride lang tayo. Malapit lang 'to!",
           "en": "Guys, just a chill ride. It's close!",
           "camera": "slowZoom",
-          "sfx": "engine"
+          "sfx": "engine",
+          "audio": "audio/sukarap/sa002/01.mp3",
+          "audioSeconds": 4.15
         },
         {
           "panel": "vlog",
           "speaker": "jayr",
           "line": "Guys! Chill ride daw, sabi ni Mon!",
           "en": "Guys! A chill ride, says Mon!",
-          "camera": "slowZoom"
+          "camera": "slowZoom",
+          "audio": "audio/sukarap/sa002/02.mp3",
+          "audioSeconds": 3.89
         },
         {
           "panel": "vlog",
@@ -27,7 +31,9 @@
           "line": "Sure ka diyan, pre?",
           "en": "You sure about that, bro?",
           "camera": "punchIn",
-          "fx": "focus"
+          "fx": "focus",
+          "audio": "audio/sukarap/sa002/03.mp3",
+          "audioSeconds": 1.87
         },
         {
           "panel": "bebe-lead",
@@ -46,21 +52,27 @@
           "line": "Mon! Malayo pa ba?!",
           "en": "Mon! Is it still far?!",
           "camera": "shake",
-          "sfx": "stall"
+          "sfx": "stall",
+          "audio": "audio/sukarap/sa002/05.mp3",
+          "audioSeconds": 2.78
         },
         {
           "panel": "mon-shout",
           "speaker": "mon",
           "line": "Malapit na lang!",
           "en": "Almost there!",
-          "camera": "punchIn"
+          "camera": "punchIn",
+          "audio": "audio/sukarap/sa002/06.mp3",
+          "audioSeconds": 1.87
         },
         {
           "panel": "bheboy-bread",
           "speaker": "bheboy",
           "line": "Ubos na pandesal ko... Tatlong supot 'yon!",
           "en": "My pandesal's gone... That was three bags!",
-          "camera": "slowZoom"
+          "camera": "slowZoom",
+          "audio": "audio/sukarap/sa002/07.mp3",
+          "audioSeconds": 4.51
         },
         {
           "panel": "river",
@@ -68,7 +80,9 @@
           "line": "Malapit na lang daw, o.",
           "en": "\"Almost there,\" he says.",
           "camera": "slowZoom",
-          "sfx": "whoosh"
+          "sfx": "whoosh",
+          "audio": "audio/sukarap/sa002/08.mp3",
+          "audioSeconds": 2.4
         },
         {
           "panel": "sunset-stare",
@@ -84,14 +98,18 @@
           "speaker": "mon",
           "line": "Konti na lang talaga, promise.",
           "en": "Just a little more, I promise.",
-          "camera": "zoomIn"
+          "camera": "zoomIn",
+          "audio": "audio/sukarap/sa002/10.mp3",
+          "audioSeconds": 2.47
         },
         {
           "panel": "bebe-sign",
           "speaker": "bebe",
           "line": "Mon. Basahin mo.",
           "en": "Mon. Read it.",
-          "camera": "slowZoom"
+          "camera": "slowZoom",
+          "audio": "audio/sukarap/sa002/11.mp3",
+          "audioSeconds": 3.5
         },
         {
           "panel": "bebe-sign",
@@ -110,7 +128,9 @@
           "en": "FIFTEEN KILOMETERS?!",
           "camera": "shake",
           "fx": "impact",
-          "sfx": "crash"
+          "sfx": "crash",
+          "audio": "audio/sukarap/sa002/13.mp3",
+          "audioSeconds": 2.42
         },
         {
           "panel": "mon-nervous",
@@ -118,7 +138,9 @@
           "line": "Malapit na lang 'yon...",
           "en": "That's almost there...",
           "camera": "punchIn",
-          "fx": "focus"
+          "fx": "focus",
+          "audio": "audio/sukarap/sa002/14.mp3",
+          "audioSeconds": 1.9
         },
         {
           "panel": "chase",
@@ -127,7 +149,9 @@
           "en": "Like and subscribe... if we survive!",
           "camera": "shake",
           "fx": "speedlines",
-          "sfx": "engine"
+          "sfx": "engine",
+          "audio": "audio/sukarap/sa002/15.mp3",
+          "audioSeconds": 2.88
         }
       ]
     }
