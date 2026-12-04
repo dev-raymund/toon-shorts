@@ -1,7 +1,7 @@
 name: Sukarap Kaggle GPU
 
 # Runs a Sukarap job (draw art, animate images into clips) on a free Kaggle GPU,
-# then commits the results to this branch. Needs repo secrets KAGGLE_USERNAME and KAGGLE_KEY.
+# then commits the results to this branch. Needs repo secret KAGGLE_API_TOKEN (Kaggle > Settings > API Tokens).
 on:
   push:
     paths:
@@ -17,18 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: raymundhermoso
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Pick the job file that changed (default cast.json)
+      - name: Pick the job file that changed (default anim-test.json)
         id: job
         run: |
           f=$(git diff --name-only HEAD~1 HEAD -- 'kaggle/jobs/*.json' | tail -1)
-          echo "file=${f:-kaggle/jobs/cast.json}" >> "$GITHUB_OUTPUT"
-      - run: pip install kaggle==1.7.4.5
+          echo "file=${f:-kaggle/jobs/anim-test.json}" >> "$GITHUB_OUTPUT"
+      - run: pip install 'kaggle>=1.8.0,<2'
       - name: Push the notebook to Kaggle
         run: |
           mkdir -p kbuild

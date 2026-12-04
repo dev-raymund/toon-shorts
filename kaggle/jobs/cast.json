@@ -1,7 +1,0 @@
-{
-  "tasks": [
-    {"kind": "draw", "prompts": "art/sukarap/cast-on-bikes.json"},
-    {"kind": "animate", "image": "public/art/sukarap/test3/bebe-leading.png", "name": "test-bebe-ride", "prompt": "a motocross rider on a green dirt bike rides fast toward the camera on a jungle dirt trail, mud splashing, wheels spinning, camera tracking backward, palm leaves moving in the wind"},
-    {"kind": "animate", "image": "public/art/sukarap/sa001/bheboy-shocked.png", "name": "test-bheboy-shocked", "prompt": "a chubby man in a blue helmet looks around nervously, sweating, clutching a bag of bread tighter, eyes darting, jungle leaves swaying"}
-  ]
-}
