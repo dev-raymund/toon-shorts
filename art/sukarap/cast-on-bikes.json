@@ -1,7 +1,7 @@
 {
   "out": "public/art/sukarap/cast",
   "style": "anime screencap, full body, sharp focus, detailed, clean background, masterpiece, high score, great score, absurdres",
-  "negative": "lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, brand name, signature, jpeg artifacts, worst quality, low quality, chibi, female, 2boys, multiple boys, atv, scooter, car, nsfw",
+  "negative": "old man, elderly, lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, brand name, signature, jpeg artifacts, worst quality, low quality, chibi, female, 2boys, multiple boys, atv, scooter, car, nsfw",
   "images": [
     {"name": "bebe", "seed": 9901, "prompt": "1boy, solo, male focus, young filipino man, brown skin, short black hair, calm, cool, half-closed eyes, sitting on a lime green motocross dirt bike, green motorcycle, holding lime green motocross helmet with goggles, dark navy motocross jersey with lime green trim, motocross pants, boots, gloves, three-quarter view, jungle dirt trail, morning light"},
     {"name": "mon", "seed": 101, "prompt": "1boy, solo, male focus, young filipino man, brown skin, short messy black hair, confident grin, pointing forward, sitting on a black motocross dirt bike, black motorcycle, holding black motocross helmet with yellow stripes, black motocross jersey with yellow trim, motocross pants, boots, three-quarter view, jungle dirt trail, sunlight"},
