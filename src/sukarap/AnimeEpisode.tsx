@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FONT} from '../font';
 import {FPS} from '../timing';
 import {RIDERS} from './Rider';
@@ -89,6 +89,25 @@ const Subtitle: React.FC<{b: Timed; local: number}> = ({b, local}) => {
   );
 };
 
+const CLIP_SECONDS = 49 / 24;
+
+/** One animated clip per panel. A panel can span several beats: the clip plays once across all of them,
+ *  slowed down (to at most half speed) when the beats run longer, then holds on its last frame. */
+const PanelClip: React.FC<{episode: Ep; beats: Timed[]; b: Timed}> = ({episode, beats, b}) => {
+  let first = b.index;
+  while (first > 0 && beats[first - 1].panel === b.panel) first--;
+  let last = b.index;
+  while (last < beats.length - 1 && beats[last + 1].panel === b.panel) last++;
+  const start = beats[first].from;
+  const span = beats[last].from + beats[last].dur - start;
+  const rate = Math.max(0.5, Math.min(1, (CLIP_SECONDS * FPS) / span));
+  return (
+    <Sequence from={start} durationInFrames={span} layout="none">
+      <OffthreadVideo src={staticFile(`video/sukarap/${episode.id}/${b.panel}.mp4`)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    </Sequence>
+  );
+};
+
 export const AnimeEpisode: React.FC<AnimeProps> = ({episode}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -104,7 +123,11 @@ export const AnimeEpisode: React.FC<AnimeProps> = ({episode}) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{transform: cameraTransform(b, local, fps), filter: b.fx === 'slowmo' ? 'saturate(0.7) contrast(1.1)' : 'saturate(1.12) contrast(1.05)'}}>
-        <Img src={src(b.panel)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        {episode.animated ? (
+          <PanelClip episode={episode} beats={beats} b={b} />
+        ) : (
+          <Img src={src(b.panel)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        )}
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
       {!ending && b.fx === 'speedlines' && <FocusLines frame={frame} strength={0.75} />}

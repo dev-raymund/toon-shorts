@@ -1,0 +1,149 @@
+{
+  "id": "sa002",
+  "title": "Malapit Na Lang",
+  "animated": true,
+  "logline": "Mon promises a short chill ride. Every hour he says it's almost there. At sunset Bebe finds the sign.",
+  "scenes": [
+    {
+      "beats": [
+        {
+          "panel": "trailhead",
+          "speaker": "mon",
+          "line": "Mga pre, chill ride lang tayo. Malapit lang 'to!",
+          "en": "Guys, just a chill ride. It's close!",
+          "camera": "slowZoom",
+          "sfx": "engine"
+        },
+        {
+          "panel": "vlog",
+          "speaker": "jayr",
+          "line": "Guys! Chill ride daw, sabi ni Mon!",
+          "en": "Guys! A chill ride, says Mon!",
+          "camera": "slowZoom"
+        },
+        {
+          "panel": "vlog",
+          "speaker": "mico",
+          "line": "Sure ka diyan, pre?",
+          "en": "You sure about that, bro?",
+          "camera": "punchIn",
+          "fx": "focus"
+        },
+        {
+          "panel": "bebe-lead",
+          "speaker": "bebe",
+          "line": "",
+          "en": "",
+          "camera": "slowZoom",
+          "fx": "speedlines",
+          "sfx": "rev",
+          "boom": "BRAAAP!",
+          "seconds": 2
+        },
+        {
+          "panel": "climb",
+          "speaker": "ivan",
+          "line": "Mon! Malayo pa ba?!",
+          "en": "Mon! Is it still far?!",
+          "camera": "shake",
+          "sfx": "stall"
+        },
+        {
+          "panel": "mon-shout",
+          "speaker": "mon",
+          "line": "Malapit na lang!",
+          "en": "Almost there!",
+          "camera": "punchIn"
+        },
+        {
+          "panel": "bheboy-bread",
+          "speaker": "bheboy",
+          "line": "Ubos na pandesal ko... Tatlong supot 'yon!",
+          "en": "My pandesal's gone... That was three bags!",
+          "camera": "slowZoom"
+        },
+        {
+          "panel": "river",
+          "speaker": "ramil",
+          "line": "Malapit na lang daw, o.",
+          "en": "\"Almost there,\" he says.",
+          "camera": "slowZoom",
+          "sfx": "whoosh"
+        },
+        {
+          "panel": "sunset-stare",
+          "speaker": "mico",
+          "line": "",
+          "en": "",
+          "camera": "slowZoom",
+          "seconds": 2.2,
+          "boom": "..."
+        },
+        {
+          "panel": "mon-nervous",
+          "speaker": "mon",
+          "line": "Konti na lang talaga, promise.",
+          "en": "Just a little more, I promise.",
+          "camera": "zoomIn"
+        },
+        {
+          "panel": "bebe-sign",
+          "speaker": "bebe",
+          "line": "Mon. Basahin mo.",
+          "en": "Mon. Read it.",
+          "camera": "slowZoom"
+        },
+        {
+          "panel": "bebe-sign",
+          "speaker": "bebe",
+          "line": "",
+          "en": "",
+          "camera": "punchIn",
+          "fx": "impact",
+          "boom": "15 KM",
+          "seconds": 1.6
+        },
+        {
+          "panel": "shocked",
+          "speaker": "bheboy",
+          "line": "LABINLIMANG KILOMETRO?!",
+          "en": "FIFTEEN KILOMETERS?!",
+          "camera": "shake",
+          "fx": "impact",
+          "sfx": "crash"
+        },
+        {
+          "panel": "mon-nervous",
+          "speaker": "mon",
+          "line": "Malapit na lang 'yon...",
+          "en": "That's almost there...",
+          "camera": "punchIn",
+          "fx": "focus"
+        },
+        {
+          "panel": "chase",
+          "speaker": "jayr",
+          "line": "Like and subscribe... kung buhay pa kami!",
+          "en": "Like and subscribe... if we survive!",
+          "camera": "shake",
+          "fx": "speedlines",
+          "sfx": "engine"
+        }
+      ]
+    }
+  ],
+  "endCard": "Sino sa barkada niyo ang laging \"malapit na lang\"?",
+  "description": "Chill ride lang daw, sabi ni Mon. Malapit lang daw. 😅\n\nSino sa tropa niyo ang laging \"malapit na lang\"? Tag mo na!\n\nSukarap Squad: funny Tagalog cartoon about a barkada of trail riders. Helmet lagi, ingat sa trail.\n\n#SukarapSquad #TrailRide #PinoyRiders #Tagalog #Funny #Animation",
+  "tags": [
+    "Sukarap Squad",
+    "trail ride",
+    "Pinoy riders",
+    "Tagalog cartoon",
+    "funny",
+    "animation",
+    "dirt bike",
+    "motocross",
+    "barkada",
+    "malapit na lang"
+  ]
+}

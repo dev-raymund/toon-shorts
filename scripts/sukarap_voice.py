@@ -16,14 +16,14 @@ import edge_tts
 from mutagen.mp3 import MP3
 
 VOICES = {
-    # rider: (voice, pitch, rate)
-    "mon": ("fil-PH-AngeloNeural", "+0Hz", "+8%"),
-    "jayr": ("fil-PH-AngeloNeural", "+14Hz", "+14%"),
-    "mico": ("fil-PH-AngeloNeural", "+8Hz", "+18%"),
-    "bebe": ("fil-PH-AngeloNeural", "-6Hz", "-8%"),
-    "ivan": ("fil-PH-AngeloNeural", "-10Hz", "+2%"),
-    "bheboy": ("fil-PH-AngeloNeural", "+4Hz", "-4%"),
-    "ramil": ("fil-PH-AngeloNeural", "-18Hz", "-10%"),
+    # rider: (voice, pitch, rate). Spread wide so the seven don't sound alike (Raymund, Dec 4).
+    "mon": ("fil-PH-AngeloNeural", "+0Hz", "+6%"),
+    "jayr": ("en-PH-JamesNeural", "+6Hz", "+12%"),  # the vlogger: Pinoy-English "content creator" voice
+    "mico": ("fil-PH-AngeloNeural", "+30Hz", "+22%"),
+    "bebe": ("fil-PH-AngeloNeural", "-14Hz", "-14%"),
+    "ivan": ("fil-PH-AngeloNeural", "-24Hz", "+8%"),
+    "bheboy": ("fil-PH-AngeloNeural", "+16Hz", "-10%"),
+    "ramil": ("fil-PH-AngeloNeural", "-40Hz", "-20%"),
 }
 
 

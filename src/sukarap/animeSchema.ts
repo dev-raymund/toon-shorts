@@ -23,6 +23,8 @@ export const animeBeatSchema = z.object({
 export const animeEpisodeSchema = z.object({
   id: z.string().regex(/^sa\d{3,}$/),
   title: z.string().min(3).max(60),
+  /** Panels are animated clips at public/video/sukarap/<id>/<panel>.mp4 instead of still PNGs. */
+  animated: z.boolean().optional(),
   logline: z.string(),
   scenes: z.array(z.object({beats: z.array(animeBeatSchema).min(1)})).min(1),
   endCard: z.string().max(70),
