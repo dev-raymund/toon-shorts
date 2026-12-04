@@ -9,7 +9,8 @@
     "typecheck": "tsc",
     "voice": "tsx scripts/voice.ts",
     "upload": "tsx scripts/upload.ts",
-    "youtube-auth": "tsx scripts/youtube-auth.ts"
+    "youtube-auth": "tsx scripts/youtube-auth.ts",
+    "ask-gizmo": "tsx scripts/ask-gizmo.ts"
   },
   "keywords": [],
   "author": "",

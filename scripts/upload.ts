@@ -69,10 +69,14 @@ if (!token.access_token) throw new Error(`Could not get an access token: ${token
 const number = Number(episode.id.slice(2));
 const title = `${episode.title} | Pip & Gizmo Ep ${number}`.slice(0, 100); // "#1" would turn into a hashtag
 const hashtags = '#shorts #cartoon #animation';
+const askLine = episode.ask
+  ? `Question from ${episode.ask.asker}: "${episode.ask.question}"\n\n`
+  : '';
+const cta = 'Ask Gizmo anything in the comments. He cannot lie.';
 const metadata = {
   snippet: {
     title,
-    description: `${episode.description}\n\n${hashtags}`.slice(0, 5000),
+    description: `${askLine}${episode.description}\n\n${cta}\n\n${hashtags}`.slice(0, 5000),
     tags: episode.tags,
     categoryId: '1', // Film & Animation
     defaultLanguage: 'en',

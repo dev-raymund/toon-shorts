@@ -17,6 +17,7 @@ const redirectUri = `http://127.0.0.1:${PORT}`;
 const scopes = [
   'https://www.googleapis.com/auth/youtube.upload',
   'https://www.googleapis.com/auth/youtube.readonly', // for the stats loop later
+  'https://www.googleapis.com/auth/youtube.force-ssl', // read viewer comments for Ask Gizmo
 ];
 const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
 url.search = new URLSearchParams({

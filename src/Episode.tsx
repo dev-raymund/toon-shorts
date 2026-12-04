@@ -135,6 +135,35 @@ const TitleCard: React.FC<{title: string; frame: number}> = ({title, frame}) => 
   );
 };
 
+/** "Ask Gizmo" episodes open on the viewer's comment, styled like a reply-to-comment Short. */
+const AskCard: React.FC<{asker: string; question: string; frame: number}> = ({asker, question, frame}) => {
+  const {fps} = useVideoConfig();
+  const inP = spring({frame, fps, config: {damping: 13}});
+  const out = interpolate(frame, [fps * 3.6, fps * 4], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 140,
+        left: 70,
+        right: 70,
+        opacity: out,
+        transform: `scale(${interpolate(inP, [0, 1], [0.7, 1])})`,
+        transformOrigin: '20% 0%',
+        background: '#fff',
+        borderRadius: 36,
+        border: '8px solid #111',
+        boxShadow: '0 14px 0 #111',
+        padding: '28px 36px',
+        fontFamily: FONT,
+      }}
+    >
+      <div style={{fontSize: 38, color: '#E0533D', marginBottom: 10}}>ASK GIZMO · {asker}</div>
+      <div style={{fontSize: question.length > 90 ? 46 : 56, color: '#111', lineHeight: 1.15}}>{question}</div>
+    </div>
+  );
+};
+
 const EndCard: React.FC<{text: string; frame: number}> = ({text, frame}) => {
   const {fps} = useVideoConfig();
   const p = spring({frame, fps, config: {damping: 13}});
@@ -195,7 +224,9 @@ export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
         {beat.prop && <ActionBursts beat={beat} frame={local} />}
       </AbsoluteFill>
       {frame < endCardFrom && <Captions beat={beat} frame={local} />}
-      {frame < fps * 3 && <TitleCard title={episode.title} frame={frame} />}
+      {episode.ask
+        ? frame < fps * 4 && <AskCard asker={episode.ask.asker} question={episode.ask.question} frame={frame} />
+        : frame < fps * 3 && <TitleCard title={episode.title} frame={frame} />}
       {frame >= endCardFrom && <EndCard text={episode.endCard} frame={frame - endCardFrom} />}
       {allBeats.map((b, i) =>
         b.audio ? (
