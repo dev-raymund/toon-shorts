@@ -106,7 +106,6 @@ def animate_wan(task):
         vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
         _wan = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16)
         _wan.enable_model_cpu_offload()
-        _wan.vae.enable_tiling()
     path = task["image"]
     if os.path.exists(os.path.join(OUT, path)):
         path = os.path.join(OUT, path)
