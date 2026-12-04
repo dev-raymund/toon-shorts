@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toon Shorts Control Room</title>
+  <meta name="description" content="Live view of the agents making Honest Toaster and Sukarap Squad shorts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Control Room</h1>
+      <p class="sub">Honest Toaster and Sukarap Squad, made by agents on GitHub Actions</p>
+    </div>
+    <div class="live" id="live" aria-live="polite">
+      <span class="dot"></span><span id="live-text">Connecting…</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-agents">
+      <h2 id="h-agents">Agents</h2>
+      <div class="agents" id="agents"></div>
+    </section>
+
+    <section class="split">
+      <div aria-labelledby="h-now">
+        <h2 id="h-now">Running and queued</h2>
+        <div id="now" class="panel"></div>
+      </div>
+      <div aria-labelledby="h-quota">
+        <h2 id="h-quota">Free quotas</h2>
+        <div id="quotas" class="panel"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-eps">
+      <h2 id="h-eps">Episodes</h2>
+      <div class="filters" role="tablist" id="chan-tabs">
+        <button role="tab" data-chan="all" aria-selected="true">All</button>
+        <button role="tab" data-chan="toaster" aria-selected="false">Honest Toaster</button>
+        <button role="tab" data-chan="sukarap" aria-selected="false">Sukarap Squad</button>
+      </div>
+      <div id="episodes"></div>
+      <p class="note">Episodes that aren't posted yet show text only. Their drawings and videos stay hidden until they go live.</p>
+    </section>
+
+    <section aria-labelledby="h-feed">
+      <h2 id="h-feed">Activity</h2>
+      <ol id="feed" class="feed panel"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="foot-snap"></span>
+    <a id="foot-actions" href="#">All runs on GitHub</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
