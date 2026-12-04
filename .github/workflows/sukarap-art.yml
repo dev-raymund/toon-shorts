@@ -2,13 +2,9 @@ name: Sukarap Squad anime art
 
 # Draws anime art for Sukarap Squad with an open-source model on free CPU runners,
 # one runner per image in parallel, then commits the PNGs back to the branch.
-# Runs when a prompts file changes; set ART_FILE below to the file to draw.
+# Manual only now: the Kaggle GPU workflow (sukarap-kaggle.yml) draws much faster.
 on:
-  push:
-    paths:
-      - 'art/sukarap/**.json'
-      - 'scripts/sukarap_art.py'
-      - '.github/workflows/sukarap-art.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write

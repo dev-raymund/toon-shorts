@@ -1,0 +1,127 @@
+{
+ "out": "public/art/sukarap/sa002",
+ "style": "flat color, simple shading, bold black outlines, 2d cartoon, comedy cartoon, exaggerated expression, big round eyes, small pupils, clean lineart, bright colors, simple background, masterpiece, high score, great score, absurdres",
+ "negative": "old man, elderly, realistic, photorealistic, 3d, painterly, heavy shading, lowres, blurry, bad anatomy, bad hands, extra digits, text, watermark, logo, signature, jpeg artifacts, worst quality, low quality, female, nsfw",
+ "images": [
+  {
+   "name": "trailhead-a",
+   "seed": 311,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, big confident grin, thumbs up, standing next to black dirt bike, morning, dirt road trailhead, blue sky, palm trees"
+  },
+  {
+   "name": "trailhead-b",
+   "seed": 734,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, big confident grin, thumbs up, standing next to black dirt bike, morning, dirt road trailhead, blue sky, palm trees"
+  },
+  {
+   "name": "vlog-a",
+   "seed": 313,
+   "prompt": "2boys, young filipino man, brown skin, undercut black hair, white motocross jersey with red and blue stripes, holding smartphone on selfie stick, talking excitedly to his phone camera, behind him: young filipino man, brown skin, black helmet with red stripes and action camera on top, red and black motocross jersey, doubtful face, sitting on motorcycles, dirt trail, blue sky"
+  },
+  {
+   "name": "vlog-b",
+   "seed": 736,
+   "prompt": "2boys, young filipino man, brown skin, undercut black hair, white motocross jersey with red and blue stripes, holding smartphone on selfie stick, talking excitedly to his phone camera, behind him: young filipino man, brown skin, black helmet with red stripes and action camera on top, red and black motocross jersey, doubtful face, sitting on motorcycles, dirt trail, blue sky"
+  },
+  {
+   "name": "bebe-lead-a",
+   "seed": 315,
+   "prompt": "1boy, solo, young filipino man, brown skin, calm face, lime green motocross helmet with goggles, dark navy jersey with lime green trim, riding lime green dirt bike fast on a jungle dirt trail, dust behind rear wheel, dynamic angle, focused"
+  },
+  {
+   "name": "bebe-lead-b",
+   "seed": 738,
+   "prompt": "1boy, solo, young filipino man, brown skin, calm face, lime green motocross helmet with goggles, dark navy jersey with lime green trim, riding lime green dirt bike fast on a jungle dirt trail, dust behind rear wheel, dynamic angle, focused"
+  },
+  {
+   "name": "climb-a",
+   "seed": 317,
+   "prompt": "1boy, solo, young filipino man, brown skin, navy blue helmet, white jersey, wrench, sweating, worried, pushing small red underbone motorcycle up a steep muddy hill, mud splashing, wheel spinning"
+  },
+  {
+   "name": "climb-b",
+   "seed": 740,
+   "prompt": "1boy, solo, young filipino man, brown skin, navy blue helmet, white jersey, wrench, sweating, worried, pushing small red underbone motorcycle up a steep muddy hill, mud splashing, wheel spinning"
+  },
+  {
+   "name": "mon-shout-a",
+   "seed": 319,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, shouting with hand cupped at mouth, cheerful, sitting on black dirt bike, muddy hill, sweat"
+  },
+  {
+   "name": "mon-shout-b",
+   "seed": 742,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, shouting with hand cupped at mouth, cheerful, sitting on black dirt bike, muddy hill, sweat"
+  },
+  {
+   "name": "bheboy-bread-a",
+   "seed": 321,
+   "prompt": "1boy, solo, chubby young filipino man, brown skin, round face, blue open-face helmet, blue jersey with yellow trim, crying comically, tears streaming, holding empty paper bag upside down, crumbs falling, sitting on blue enduro motorcycle, jungle trail"
+  },
+  {
+   "name": "bheboy-bread-b",
+   "seed": 744,
+   "prompt": "1boy, solo, chubby young filipino man, brown skin, round face, blue open-face helmet, blue jersey with yellow trim, crying comically, tears streaming, holding empty paper bag upside down, crumbs falling, sitting on blue enduro motorcycle, jungle trail"
+  },
+  {
+   "name": "river-a",
+   "seed": 323,
+   "prompt": "1boy, solo, filipino man in his 40s, brown skin, thick black mustache, white open-face helmet, grey jersey with red trim, deadpan face, half-closed eyes, sitting on red dirt bike that is half underwater in a brown river, water up to the seat"
+  },
+  {
+   "name": "river-b",
+   "seed": 746,
+   "prompt": "1boy, solo, filipino man in his 40s, brown skin, thick black mustache, white open-face helmet, grey jersey with red trim, deadpan face, half-closed eyes, sitting on red dirt bike that is half underwater in a brown river, water up to the seat"
+  },
+  {
+   "name": "sunset-stare-a",
+   "seed": 325,
+   "prompt": "multiple boys, muddy motorcycle riders standing in a row, all with deadpan half-closed eyes, staring at the viewer, dirt all over, sunset, orange sky, silhouette trees"
+  },
+  {
+   "name": "sunset-stare-b",
+   "seed": 748,
+   "prompt": "multiple boys, muddy motorcycle riders standing in a row, all with deadpan half-closed eyes, staring at the viewer, dirt all over, sunset, orange sky, silhouette trees"
+  },
+  {
+   "name": "mon-nervous-a",
+   "seed": 327,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, nervous smile, sweating heavily, sweat drops, scratching back of head, sunset, orange sky"
+  },
+  {
+   "name": "mon-nervous-b",
+   "seed": 750,
+   "prompt": "1boy, solo, young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, nervous smile, sweating heavily, sweat drops, scratching back of head, sunset, orange sky"
+  },
+  {
+   "name": "bebe-sign-a",
+   "seed": 329,
+   "prompt": "1boy, solo, young filipino man, brown skin, calm face, lime green motocross helmet with goggles, dark navy jersey with lime green trim, calm, pointing at a wooden road sign beside the dirt road, sunset, motorcycle beside him"
+  },
+  {
+   "name": "bebe-sign-b",
+   "seed": 752,
+   "prompt": "1boy, solo, young filipino man, brown skin, calm face, lime green motocross helmet with goggles, dark navy jersey with lime green trim, calm, pointing at a wooden road sign beside the dirt road, sunset, motorcycle beside him"
+  },
+  {
+   "name": "shocked-a",
+   "seed": 331,
+   "prompt": "multiple boys, motocross riders, shocked faces, mouths wide open, eyes popping out, comedic shock, sweat drops, sunset, close-up group"
+  },
+  {
+   "name": "shocked-b",
+   "seed": 754,
+   "prompt": "multiple boys, motocross riders, shocked faces, mouths wide open, eyes popping out, comedic shock, sweat drops, sunset, close-up group"
+  },
+  {
+   "name": "chase-a",
+   "seed": 333,
+   "prompt": "young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, riding black dirt bike fast and scared, looking back over shoulder, screaming, angry muddy riders on motorcycles chasing behind, dust cloud, sunset, dirt road"
+  },
+  {
+   "name": "chase-b",
+   "seed": 756,
+   "prompt": "young filipino man, brown skin, short black hair, black motocross jersey with yellow stripes, black helmet with yellow stripes, riding black dirt bike fast and scared, looking back over shoulder, screaming, angry muddy riders on motorcycles chasing behind, dust cloud, sunset, dirt road"
+  }
+ ]
+}
