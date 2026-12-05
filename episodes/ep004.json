@@ -18,14 +18,20 @@
           "emotion": "happy",
           "action": "repair",
           "listenerEmotion": "neutral",
-          "propState": "sparking"
+          "propState": "sparking",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/01.wav",
+          "audioSeconds": 5.31
         },
         {
           "speaker": "gizmo",
           "line": "You have connected it to a karaoke machine.",
           "emotion": "neutral",
           "action": "inspect",
-          "listenerEmotion": "smug"
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/02.wav",
+          "audioSeconds": 4.68
         },
         {
           "speaker": "pip",
@@ -33,14 +39,20 @@
           "emotion": "smug",
           "action": "kick",
           "listenerEmotion": "shocked",
-          "propState": "open"
+          "propState": "open",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/03.wav",
+          "audioSeconds": 3.17
         },
         {
           "speaker": "gizmo",
           "line": "It is singing. It is singing about cheese.",
           "emotion": "shocked",
           "action": "jump",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/04.wav",
+          "audioSeconds": 5.13
         },
         {
           "speaker": "pip",
@@ -48,14 +60,20 @@
           "emotion": "happy",
           "action": "bounce",
           "listenerEmotion": "neutral",
-          "propState": "hot"
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/05.wav",
+          "audioSeconds": 3.17
         },
         {
           "speaker": "gizmo",
           "line": "It also melted all the ice cream to power the speakers.",
           "emotion": "neutral",
           "action": "inspect",
-          "listenerEmotion": "happy"
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/06.wav",
+          "audioSeconds": 5.04
         },
         {
           "speaker": "pip",
@@ -63,14 +81,20 @@
           "emotion": "sad",
           "action": "none",
           "listenerEmotion": "neutral",
-          "propState": "broken"
+          "propState": "broken",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/07.wav",
+          "audioSeconds": 2.87
         },
         {
           "speaker": "gizmo",
           "line": "Technically, it is the most talented fridge on the street.",
           "emotion": "smug",
           "action": "lean",
-          "listenerEmotion": "sad"
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-locked-v1",
+          "audio": "audio/ep004/08.wav",
+          "audioSeconds": 4.49
         }
       ]
     }
