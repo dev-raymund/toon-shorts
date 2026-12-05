@@ -1,16 +1,20 @@
 name: Render episode
 
-# Run from the Actions tab: voices + render an approved episode, then download the MP4.
+# Run from the Actions tab: voices + render an episode, then download the MP4 to review.
+# Voice clips are committed back, so the upload workflow renders exactly what you reviewed.
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: Episode file, for example episodes/ep001.json
+        description: Episode file, for example episodes/ep002.json
         required: true
       voices:
         description: Generate voices first (Gemini if the GEMINI_API_KEY secret is set, else Kokoro)
         type: boolean
         default: true
+
+permissions:
+  contents: write
 
 jobs:
   render:
@@ -28,6 +32,14 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run voice -- "${{ inputs.episode }}"
+      - name: Save voices to the repo
+        if: ${{ always() && inputs.voices }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio "${{ inputs.episode }}"
+          git diff --cached --quiet || git commit -m "Add voices for ${{ inputs.episode }}"
+          git push
       - name: Render
         run: npm run render -- "${{ inputs.episode }}"
       - uses: actions/upload-artifact@v4

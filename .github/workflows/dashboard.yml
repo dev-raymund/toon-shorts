@@ -9,6 +9,7 @@ on:
   workflow_run:
     # Add new workflow names here so the dashboard refreshes when they start and finish.
     workflows:
+      - Daily episode
       - Render episode
       - Upload episode
       - Sukarap Squad episode

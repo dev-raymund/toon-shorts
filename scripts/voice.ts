@@ -11,14 +11,18 @@
  *
  * Writes public/audio/<id>/<n>.wav and fills audio + audioSeconds in the episode file.
  */
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {episodeSchema, type Beat, type CharacterId} from '../src/schema';
 
 type Clip = {samples: Int16Array; sampleRate: number};
 
-const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string}> = {
-  pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor'},
-  gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot'},
+// Each character's voice is locked: same preset voice, same style words, same seed. Without
+// the seed, every line is a fresh random "performance" and the voice drifts between episodes.
+// A low temperature was tried too, but the TTS model then mostly returned empty audio.
+// Don't change these once episodes are out.
+const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string; seed: number}> = {
+  pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor', seed: 1101},
+  gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot', seed: 2202},
 };
 const KOKORO_VOICES: Record<CharacterId, {voice: string; speed: number}> = {
   pip: {voice: 'am_puck', speed: 1.1},
@@ -30,7 +34,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const geminiSpeak = async (beat: Beat): Promise<Clip> => {
   const key = process.env.GEMINI_API_KEY!;
   const model = process.env.GEMINI_TTS_MODEL ?? 'gemini-2.5-flash-preview-tts';
-  const {voice, style} = GEMINI_VOICES[beat.speaker];
+  const {voice, style, seed} = GEMINI_VOICES[beat.speaker];
+  let locked = true; // seed; dropped only if the model rejects it
   const text = `Read this line as ${style}, feeling ${beat.emotion}. Say only the line: ${beat.line}`;
   for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -38,7 +43,11 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
       body: JSON.stringify({
         contents: [{parts: [{text}]}],
-        generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}}},
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}},
+          ...(locked ? {seed} : {}),
+        },
       }),
     });
     if (res.status === 429 || res.status >= 500) {
@@ -46,15 +55,36 @@ const geminiSpeak = async (beat: Beat): Promise<Clip> => {
       await sleep(attempt * 30_000);
       continue;
     }
+    if (res.status === 400 && locked) {
+      const body = await res.text();
+      if (/seed|temperature/i.test(body)) {
+        console.warn(`  model rejected seed/temperature, retrying without them: ${body.slice(0, 200)}`);
+        locked = false;
+        continue;
+      }
+      throw new Error(`Gemini TTS 400: ${body}`);
+    }
     if (!res.ok) throw new Error(`Gemini TTS ${res.status}: ${await res.text()}`);
     const data = (await res.json()) as {candidates?: {content?: {parts?: {inlineData?: {data: string; mimeType: string}}[]}}[]};
     const inline = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-    if (!inline) throw new Error(`No audio in response: ${JSON.stringify(data).slice(0, 300)}`);
+    if (!inline) {
+      // Gemini TTS sometimes returns finishReason OTHER with no audio. It is intermittent, so retry.
+      await sleep(10_000);
+      continue;
+    }
     const rate = Number(/rate=(\d+)/.exec(inline.mimeType)?.[1] ?? 24000);
     const buf = Buffer.from(inline.data, 'base64');
+    // A clip far longer than the line means the model also read the style instructions aloud.
+    const seconds = buf.byteLength / 2 / rate;
+    const maxSeconds = 0.6 * beat.line.split(/\s+/).length + 3;
+    if (seconds > maxSeconds) {
+      console.warn(`  clip is ${seconds.toFixed(1)}s, longer than ${maxSeconds.toFixed(1)}s for this line, retrying`);
+      await sleep(10_000);
+      continue;
+    }
     return {samples: new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength / 2), sampleRate: rate};
   }
-  throw new Error('Gemini TTS kept rate limiting; try again later or use VOICE_ENGINE=kokoro');
+  throw new Error('Gemini TTS kept failing (rate limit or empty audio); try again later or use VOICE_ENGINE=kokoro');
 };
 
 const kokoroSpeaker = async () => {
@@ -110,16 +140,28 @@ console.log(`Voice engine: ${engine}`);
 const dir = `public/audio/${episode.id}`;
 mkdirSync(dir, {recursive: true});
 let n = 0;
+let voiced = 0;
+// Bump when voice settings change, so older clips are re-voiced.
+const VOICE_TAG = `${engine}-locked-v1`;
 for (const scene of episode.scenes) {
   for (const beat of scene.beats) {
     n += 1;
-    if (engine === 'gemini' && n > 1) await sleep(Number(process.env.TTS_DELAY_MS ?? 21_000)); // free tier: about 3 requests a minute
-    const clip = trimSilence(await speak(beat));
     const path = `${dir}/${String(n).padStart(2, '0')}.wav`;
+    // Resume: a line already voiced with the current locked settings is kept, so a run that
+    // hits the daily quota halfway can finish the rest the next day without redoing lines.
+    if ((beat.voiceTag === `${VOICE_TAG}:${beat.line}` || beat.voiceTag === VOICE_TAG) && existsSync(path)) {
+      console.log(`${beat.speaker}: kept from earlier run`);
+      continue;
+    }
+    if (engine === 'gemini' && voiced > 0) await sleep(Number(process.env.TTS_DELAY_MS ?? 21_000)); // free tier: about 3 requests a minute
+    const clip = trimSilence(await speak(beat));
     writeFileSync(path, toWav(clip));
+    voiced += 1;
+    beat.voiceTag = `${VOICE_TAG}:${beat.line}`; // re-voiced if the line text changes
     beat.audio = path.replace(/^public\//, '');
     beat.audioSeconds = Number((clip.samples.length / clip.sampleRate).toFixed(2));
     console.log(`${beat.speaker}: ${beat.line} (${beat.audioSeconds}s)`);
+    writeFileSync(file, JSON.stringify(episode, null, 2) + '\n');
   }
 }
 writeFileSync(file, JSON.stringify(episode, null, 2) + '\n');

@@ -1,0 +1,18 @@
+{
+  "ep001": {
+    "videoId": "yrlQBy29O9U",
+    "publishAt": "2026-12-02T22:00:00Z",
+    "method": "manual"
+  },
+  "ep002": {
+    "videoId": "BvMfS7HazWY",
+    "publishAt": "2026-12-04T10:24:00Z",
+    "method": "manual",
+    "replaces": "d64EbG_-Yg4 (deleted)"
+  },
+  "ep003": {
+    "videoId": "4Di918OEx2U",
+    "publishAt": "2026-12-05T12:15:00Z",
+    "method": "manual"
+  }
+}

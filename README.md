@@ -28,6 +28,9 @@ npm run voice -- episodes/epXXX.json
 npm run render -- episodes/epXXX.json
 
 # 5. REVIEW GATE: watch the MP4 before uploading.
+
+# 6. Upload as private with a scheduled publish time (see docs/youtube-setup.md)
+npm run upload -- episodes/epXXX.json
 ```
 
 No powerful computer? Add your key as a repository secret named `GEMINI_API_KEY`
@@ -55,9 +58,13 @@ Never commit API keys. Put them in a local `.env`-style shell export or a GitHub
 - Audience is general (13+); uploads are marked not made for kids.
 - Original characters only, and only music you have the rights to (YouTube Audio Library is free).
 
+On GitHub: **Render episode** (voices + video to review), then **Upload episode**
+once you're happy with it. One-time channel connection: [docs/youtube-setup.md](docs/youtube-setup.md).
+Every upload is logged in `data/uploads.json`, and an episode is never uploaded twice.
+
 ## Not built yet
 
-Upload and scheduling through the YouTube Data API, a review dashboard, and the stats loop.
+The stats loop.
 
 ## Control room dashboard
 
@@ -68,3 +75,7 @@ A live page shows what every agent (Writer, Voice, Artist, Animator, Editor, Pub
 - One-time setup: **Settings → Pages → Source: GitHub Actions**. After that, it lives at https://dev-raymund.github.io/toon-shorts/
 - Unreleased episodes show text only. Images and videos appear only after an episode is posted.
 - When you add a workflow, add its name to `workflow_run.workflows` in `dashboard.yml`. Give steps clear names (Voices, Render, Draw, Upload and schedule) so they map to the right agent.
+
+## Daily automation
+
+`.github/workflows/daily.yml` runs every day at 08:20 UTC (4:20 PM Manila), right after the free Gemini quota resets. It writes the next episode if the newest one is already posted (continuing the story and checking the script automatically), voices it (resuming the next day if the quota runs out), renders it, and uploads it scheduled for 22:00 UTC (6 AM Manila). Upload needs the one-time YouTube setup in `docs/youtube-setup.md`; without it, the video is kept as a run artifact.

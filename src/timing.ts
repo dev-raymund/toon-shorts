@@ -1,4 +1,4 @@
-import type {Beat, Episode, Scene} from './schema';
+import type {Beat, Episode, PropKind, PropState, Scene} from './schema';
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -15,16 +15,30 @@ export const beatSeconds = (beat: Beat): number => {
   return Math.max(1.4, words / WORDS_PER_SECOND + BEAT_PADDING_SECONDS);
 };
 
-export type TimedBeat = Beat & {from: number; durationInFrames: number; sceneIndex: number};
+export type TimedBeat = Beat & {
+  from: number;
+  durationInFrames: number;
+  sceneIndex: number;
+  /** The prop's state during this beat, and the frame it last changed. */
+  prop?: {kind: PropKind; state: PropState; changedAt: number; changedNow: boolean};
+};
 export type TimedScene = Scene & {from: number; durationInFrames: number; beats: TimedBeat[]};
 
 export const layoutEpisode = (episode: Episode) => {
   let cursor = 0;
   const scenes: TimedScene[] = episode.scenes.map((scene, sceneIndex) => {
     const sceneStart = cursor;
+    let propState = scene.prop?.state ?? 'normal';
+    let changedAt = sceneStart;
     const beats: TimedBeat[] = scene.beats.map((beat) => {
       const durationInFrames = Math.round(beatSeconds(beat) * FPS);
-      const timed = {...beat, from: cursor, durationInFrames, sceneIndex};
+      const changedNow = !!beat.propState && beat.propState !== propState;
+      if (changedNow) {
+        propState = beat.propState!;
+        changedAt = cursor;
+      }
+      const prop = scene.prop ? {kind: scene.prop.kind, state: propState, changedAt, changedNow} : undefined;
+      const timed = {...beat, from: cursor, durationInFrames, sceneIndex, prop};
       cursor += durationInFrames;
       return timed;
     });
