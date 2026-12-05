@@ -1,0 +1,67 @@
+name: Control room dashboard
+
+# Publishes the live dashboard (dashboard/) to GitHub Pages with a fresh status.json.
+# Runs every 10 minutes, whenever another workflow starts or finishes, and on changes to the page.
+# One-time setup: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_run:
+    # Add new workflow names here so the dashboard refreshes when they start and finish.
+    workflows:
+      - Daily episode
+      - Render episode
+      - Upload episode
+      - Sukarap Squad episode
+      - Sukarap Squad anime art
+      - Sukarap Kaggle GPU
+      - Sukarap voice test
+    types: [requested, completed]
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard/**'
+      - 'scripts/collect-status.mjs'
+      - '.github/workflows/dashboard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect status
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+          mkdir -p _site
+          cp -r dashboard/. _site/
+          node scripts/collect-status.mjs _site/status.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4

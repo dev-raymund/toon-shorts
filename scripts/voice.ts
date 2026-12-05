@@ -149,7 +149,7 @@ for (const scene of episode.scenes) {
     const path = `${dir}/${String(n).padStart(2, '0')}.wav`;
     // Resume: a line already voiced with the current locked settings is kept, so a run that
     // hits the daily quota halfway can finish the rest the next day without redoing lines.
-    if (beat.voiceTag === VOICE_TAG && existsSync(path)) {
+    if ((beat.voiceTag === `${VOICE_TAG}:${beat.line}` || beat.voiceTag === VOICE_TAG) && existsSync(path)) {
       console.log(`${beat.speaker}: kept from earlier run`);
       continue;
     }
@@ -157,7 +157,7 @@ for (const scene of episode.scenes) {
     const clip = trimSilence(await speak(beat));
     writeFileSync(path, toWav(clip));
     voiced += 1;
-    beat.voiceTag = VOICE_TAG;
+    beat.voiceTag = `${VOICE_TAG}:${beat.line}`; // re-voiced if the line text changes
     beat.audio = path.replace(/^public\//, '');
     beat.audioSeconds = Number((clip.samples.length / clip.sampleRate).toFixed(2));
     console.log(`${beat.speaker}: ${beat.line} (${beat.audioSeconds}s)`);

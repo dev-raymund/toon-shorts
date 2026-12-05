@@ -24,6 +24,16 @@ const bible = readFileSync('docs/characters.md', 'utf8');
 // ep002 shows the on-screen prop and actions, so it is the example the model copies.
 const example = readFileSync('episodes/ep002.json', 'utf8');
 const past = existing.map((e) => `- ${e.id}: ${e.logline}`).join('\n');
+// Continuity: the newest episode is told in full, and its end-card teaser is a promise this
+// episode must keep, so the series reads as one ongoing story.
+const previous = existing.sort((a, b) => a.id.localeCompare(b.id)).at(-1);
+const previousStory = previous
+  ? [
+      `Previous episode ${previous.id} "${previous.title}":`,
+      ...previous.scenes.flatMap((s) => s.beats.map((b) => `  ${b.speaker}: ${b.line}`)),
+      `Its end card promised: "${previous.endCard}"`,
+    ].join('\n')
+  : '';
 
 const prompt = `You write episodes of an original cartoon for YouTube Shorts.
 
@@ -32,18 +42,24 @@ ${bible}
 Episodes already made (do NOT reuse their premise, twist or punchline):
 ${past || '- none'}
 
+${previousStory}
+
 ${idea ? `Idea to build on: ${idea}\n` : ''}Write episode "${id}" as JSON with exactly the same shape as this example:
 ${example}
 
 Rules:
 - 6 to 10 beats in total, each line under 15 words, spoken aloud naturally.
-- Beat 1 is the hook: something surprising happens immediately.
+- The series is ONE continuing story. This episode must be exactly what the previous end card promised
+  (same invention, same place), and beat 1 must open with a short callback to how the previous episode ended.
+- Beat 1 is also the hook: something surprising happens immediately.
+- The story must make sense: every line follows from the one before, the invention and the joke are easy to
+  understand without sound, and the punchline pays off the setup.
 - A clear setup, a twist, and a punchline in the last beat. The ending must differ from past episodes.
 - Use only the speakers, backgrounds, emotions, actions, props and prop states listed in the bible.
 - Show the action on screen: give the main scene a prop, use repair, kick or inspect on at least 3 beats,
   and change the prop's state (propState) at least twice so the story is visible without sound.
 - Leave out audio, audioSeconds and voiceTag.
-- title under 60 characters, no clickbait; endCard teases a different next episode.
+- title under 60 characters, no clickbait; endCard is "Next time: ..." and names the exact invention and place of the next episode.
 - Return only the JSON.`;
 
 const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -59,10 +75,42 @@ const data = (await res.json()) as {candidates?: {content?: {parts?: {text?: str
 const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
 if (!text) throw new Error(`No text in response: ${JSON.stringify(data).slice(0, 500)}`);
 
-const episode = episodeSchema.parse({...JSON.parse(text), id});
+let episode = episodeSchema.parse({...JSON.parse(text), id});
+
+// Automatic script review (replaces the human review gate): a second pass checks continuity
+// and that the story makes sense, and returns a corrected episode.
+const reviewPrompt = `You are a strict script editor for a cartoon series. Check this episode against the rules and
+the previous episode, then return the corrected episode JSON (same shape). Fix anything that:
+- does not deliver exactly what the previous end card promised, or lacks a callback to it in beat 1,
+- does not make sense, has a line that does not follow from the one before, or a punchline that does not pay off,
+- breaks the character bible or uses speakers, props, states or actions not listed there.
+Keep what already works. Return only the JSON.
+
+${bible}
+
+${previousStory}
+
+Episode to check:
+${JSON.stringify(episode, null, 2)}`;
+const review = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
+  body: JSON.stringify({
+    contents: [{role: 'user', parts: [{text: reviewPrompt}]}],
+    generationConfig: {responseMimeType: 'application/json', temperature: 0.3},
+  }),
+});
+if (review.ok) {
+  const reviewed = ((await review.json()) as typeof data).candidates?.[0]?.content?.parts?.[0]?.text;
+  const parsed = reviewed ? episodeSchema.safeParse({...JSON.parse(reviewed), id}) : undefined;
+  if (parsed?.success) episode = parsed.data;
+  else console.warn('Script review returned nothing usable; keeping the first draft.');
+} else {
+  console.warn(`Script review failed (${review.status}); keeping the first draft.`);
+}
 const similar = mostSimilar(episode, existing);
 if (similar && similar.score > 0.45) {
   console.warn(`Warning: very similar to ${similar.id} (score ${similar.score.toFixed(2)}). Rewrite before approving.`);
 }
 writeFileSync(`episodes/${id}.json`, JSON.stringify(episode, null, 2) + '\n');
-console.log(`Draft saved to episodes/${id}.json. Review and edit it, then run the voice and render steps.`);
+console.log(`Episode saved to episodes/${id}.json.`);

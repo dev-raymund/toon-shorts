@@ -1,0 +1,89 @@
+name: Daily episode
+
+# Fully automatic: once a day, right after the free Gemini quota resets, this
+#   1. writes the next episode (continuing the story) if the newest one is already posted,
+#   2. voices its lines (resumes tomorrow if the free quota runs out),
+#   3. renders it, uploads it and schedules it for the next 22:00 UTC slot (6 AM Manila),
+#   4. commits everything back so the next run picks up where this one stopped.
+on:
+  schedule:
+    - cron: '20 8 * * *' # 08:20 UTC = 4:20 PM Manila, just after the quota resets
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-episode
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pick the episode
+        id: pick
+        run: |
+          latest=$(ls episodes/ep*.json | sort | tail -1)
+          id=$(basename "$latest" .json)
+          if node -e "process.exit(require('./data/uploads.json')['$id'] ? 0 : 1)"; then
+            echo "Newest episode $id is already posted, writing the next one."
+            echo "write=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Continuing $id."
+            echo "file=$latest" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Write the next episode
+        if: ${{ steps.pick.outputs.write == 'true' }}
+        id: write
+        run: |
+          npm run write
+          echo "file=$(ls episodes/ep*.json | sort | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Voices
+        id: voices
+        continue-on-error: true
+        run: npm run voice -- "${{ steps.write.outputs.file || steps.pick.outputs.file }}"
+      - name: Save the script and voices
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes public/audio
+          git diff --cached --quiet || git commit -m "Daily episode: script and voices"
+          git push
+      - name: Render
+        if: ${{ steps.voices.outcome == 'success' }}
+        run: npm run render -- "${{ steps.write.outputs.file || steps.pick.outputs.file }}"
+      - name: Upload
+        if: ${{ steps.voices.outcome == 'success' && env.YT_REFRESH_TOKEN != '' }}
+        run: npm run upload -- "${{ steps.write.outputs.file || steps.pick.outputs.file }}"
+      - name: Record the upload
+        if: ${{ steps.voices.outcome == 'success' && env.YT_REFRESH_TOKEN != '' }}
+        run: |
+          git add data/uploads.json
+          git commit -m "Record daily upload"
+          git push
+      - name: Keep the video when YouTube upload is not set up
+        if: ${{ steps.voices.outcome == 'success' && env.YT_REFRESH_TOKEN == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-video
+          path: out/*.mp4
+      - name: Report
+        if: ${{ always() }}
+        run: |
+          if [ "${{ steps.voices.outcome }}" != "success" ]; then
+            echo "::notice::Free voice quota ran out; the remaining lines are voiced tomorrow."
+          elif [ -z "$YT_REFRESH_TOKEN" ]; then
+            echo "::warning::YouTube upload is not set up (YT_* secrets missing), video kept as an artifact."
+          fi

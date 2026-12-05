@@ -64,4 +64,18 @@ Every upload is logged in `data/uploads.json`, and an episode is never uploaded 
 
 ## Not built yet
 
-A review dashboard and the stats loop.
+The stats loop.
+
+## Control room dashboard
+
+A live page shows what every agent (Writer, Voice, Artist, Animator, Editor, Publisher) is doing, what's queued or failed, each episode's stage, and the free Gemini and Kaggle quotas.
+
+- Page: `dashboard/` · data: `scripts/collect-status.mjs` · publisher: `.github/workflows/dashboard.yml`
+- It refreshes on its own every 10 minutes and whenever another workflow starts or finishes. The open page also checks GitHub Actions live every 30 seconds.
+- One-time setup: **Settings → Pages → Source: GitHub Actions**. After that, it lives at https://dev-raymund.github.io/toon-shorts/
+- Unreleased episodes show text only. Images and videos appear only after an episode is posted.
+- When you add a workflow, add its name to `workflow_run.workflows` in `dashboard.yml`. Give steps clear names (Voices, Render, Draw, Upload and schedule) so they map to the right agent.
+
+## Daily automation
+
+`.github/workflows/daily.yml` runs every day at 08:20 UTC (4:20 PM Manila), right after the free Gemini quota resets. It writes the next episode if the newest one is already posted (continuing the story and checking the script automatically), voices it (resuming the next day if the quota runs out), renders it, and uploads it scheduled for 22:00 UTC (6 AM Manila). Upload needs the one-time YouTube setup in `docs/youtube-setup.md`; without it, the video is kept as a run artifact.
