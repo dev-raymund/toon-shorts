@@ -36,10 +36,9 @@ Repository → **Settings → Secrets and variables → Actions → New reposito
 
 Never paste these into chat or commit them.
 
-## Daily routine after setup
-1. `npm run write` (or ask Claude) drafts the next episode; read and edit the JSON, push it.
-2. **Actions → Render episode** with voices on. Download the MP4 and watch it.
-3. Happy with it? **Actions → Upload episode**. It is scheduled for the next free 22:00 UTC slot
-   (6 AM Manila, 5 PM US Eastern) unless you give a time.
+## After setup
+Nothing. The **Daily episode** workflow runs every day at 4:20 PM Manila: it writes the next
+episode (continuing the story), voices it, renders it, and schedules it for 6 AM Manila.
+Watch progress on the dashboard: https://dev-raymund.github.io/toon-shorts/
 
 Limits: the API allows 100 uploads a day per project; Gemini's free voices allow about one short a day.
