@@ -18,10 +18,10 @@
           "emotion": "happy",
           "action": "repair",
           "listenerEmotion": "neutral",
-          "propState": "sparking",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/01.wav",
-          "audioSeconds": 5.31
+          "audioSeconds": 5.31,
+          "voiceTag": "gemini-locked-v1",
+          "propState": "sparking"
         },
         {
           "speaker": "gizmo",
@@ -29,9 +29,9 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "smug",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/02.wav",
-          "audioSeconds": 4.68
+          "audioSeconds": 4.68,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "pip",
@@ -39,10 +39,10 @@
           "emotion": "smug",
           "action": "kick",
           "listenerEmotion": "shocked",
-          "propState": "open",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/03.wav",
-          "audioSeconds": 3.17
+          "audioSeconds": 3.17,
+          "voiceTag": "gemini-locked-v1",
+          "propState": "open"
         },
         {
           "speaker": "gizmo",
@@ -50,9 +50,9 @@
           "emotion": "shocked",
           "action": "jump",
           "listenerEmotion": "shocked",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/04.wav",
-          "audioSeconds": 5.13
+          "audioSeconds": 5.13,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "pip",
@@ -60,10 +60,10 @@
           "emotion": "happy",
           "action": "bounce",
           "listenerEmotion": "neutral",
-          "propState": "hot",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/05.wav",
-          "audioSeconds": 3.17
+          "audioSeconds": 3.17,
+          "voiceTag": "gemini-locked-v1",
+          "propState": "hot"
         },
         {
           "speaker": "gizmo",
@@ -71,9 +71,9 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "happy",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/06.wav",
-          "audioSeconds": 5.04
+          "audioSeconds": 5.04,
+          "voiceTag": "gemini-locked-v1"
         },
         {
           "speaker": "pip",
@@ -81,10 +81,10 @@
           "emotion": "sad",
           "action": "none",
           "listenerEmotion": "neutral",
-          "propState": "broken",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/07.wav",
-          "audioSeconds": 2.87
+          "audioSeconds": 2.87,
+          "voiceTag": "gemini-locked-v1",
+          "propState": "broken"
         },
         {
           "speaker": "gizmo",
@@ -92,9 +92,9 @@
           "emotion": "smug",
           "action": "lean",
           "listenerEmotion": "sad",
-          "voiceTag": "gemini-locked-v1",
           "audio": "audio/ep004/08.wav",
-          "audioSeconds": 4.49
+          "audioSeconds": 4.49,
+          "voiceTag": "gemini-locked-v1"
         }
       ]
     }
