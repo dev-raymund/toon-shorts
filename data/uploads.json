@@ -14,5 +14,10 @@
     "videoId": "4Di918OEx2U",
     "publishAt": "2026-12-05T12:15:00Z",
     "method": "manual"
+  },
+  "ep004": {
+    "videoId": "jCEP0Zi-ziI",
+    "publishAt": "2026-12-06T22:00:00.000Z",
+    "method": "api"
   }
 }
