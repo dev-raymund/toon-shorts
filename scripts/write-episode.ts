@@ -62,16 +62,37 @@ Rules:
 - title under 60 characters, no clickbait; endCard is "Next time: ..." and names the exact invention and place of the next episode.
 - Return only the JSON.`;
 
-const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-  method: 'POST',
-  headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
-  body: JSON.stringify({
-    contents: [{role: 'user', parts: [{text: prompt}]}],
-    generationConfig: {responseMimeType: 'application/json', temperature: 1.0},
-  }),
-});
-if (!res.ok) throw new Error(`Gemini API ${res.status}: ${await res.text()}`);
-const data = (await res.json()) as {candidates?: {content?: {parts?: {text?: string}[]}}[]};
+type GeminiResponse = {candidates?: {content?: {parts?: {text?: string}[]}}[]};
+
+// Gemini sometimes hangs or returns 5xx; one bad call used to cost a whole day.
+// Each attempt is capped at 2 minutes and retried with backoff.
+async function gemini(text: string, temperature: number): Promise<GeminiResponse> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': key ?? ''},
+        body: JSON.stringify({
+          contents: [{role: 'user', parts: [{text}]}],
+          generationConfig: {responseMimeType: 'application/json', temperature},
+        }),
+        signal: AbortSignal.timeout(120_000),
+      });
+      if (res.ok) return (await res.json()) as GeminiResponse;
+      lastError = new Error(`Gemini API ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      if (res.status < 500 && res.status !== 429) throw lastError;
+    } catch (err) {
+      lastError = err;
+      if (err instanceof Error && err.message.startsWith('Gemini API 4') && !err.message.startsWith('Gemini API 429')) throw err;
+    }
+    console.warn(`Gemini attempt ${attempt} failed: ${String(lastError)}`);
+    if (attempt < 4) await new Promise((r) => setTimeout(r, 15_000 * attempt));
+  }
+  throw lastError;
+}
+
+const data = await gemini(prompt, 1.0);
 const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
 if (!text) throw new Error(`No text in response: ${JSON.stringify(data).slice(0, 500)}`);
 
@@ -92,21 +113,13 @@ ${previousStory}
 
 Episode to check:
 ${JSON.stringify(episode, null, 2)}`;
-const review = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-  method: 'POST',
-  headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
-  body: JSON.stringify({
-    contents: [{role: 'user', parts: [{text: reviewPrompt}]}],
-    generationConfig: {responseMimeType: 'application/json', temperature: 0.3},
-  }),
-});
-if (review.ok) {
-  const reviewed = ((await review.json()) as typeof data).candidates?.[0]?.content?.parts?.[0]?.text;
+try {
+  const reviewed = (await gemini(reviewPrompt, 0.3)).candidates?.[0]?.content?.parts?.[0]?.text;
   const parsed = reviewed ? episodeSchema.safeParse({...JSON.parse(reviewed), id}) : undefined;
   if (parsed?.success) episode = parsed.data;
   else console.warn('Script review returned nothing usable; keeping the first draft.');
-} else {
-  console.warn(`Script review failed (${review.status}); keeping the first draft.`);
+} catch (err) {
+  console.warn(`Script review failed (${String(err)}); keeping the first draft.`);
 }
 const similar = mostSimilar(episode, existing);
 if (similar && similar.score > 0.45) {

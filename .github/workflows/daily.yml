@@ -82,7 +82,10 @@ jobs:
       - name: Report
         if: ${{ always() }}
         run: |
-          if [ "${{ steps.voices.outcome }}" != "success" ]; then
+          if [ "${{ steps.write.outcome }}" = "failure" ]; then
+            echo "::error::Writing the next episode failed (Gemini did not answer). It is retried on the next run."
+            exit 1
+          elif [ "${{ steps.voices.outcome }}" != "success" ]; then
             echo "::notice::Free voice quota ran out; the remaining lines are voiced tomorrow."
           elif [ -z "$YT_REFRESH_TOKEN" ]; then
             echo "::warning::YouTube upload is not set up (YT_* secrets missing), video kept as an artifact."
