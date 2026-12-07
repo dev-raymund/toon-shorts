@@ -1,0 +1,113 @@
+{
+  "id": "ep005",
+  "title": "The Cake-Bake-inator",
+  "logline": "Pip attempts to bake the world's biggest cake using high-voltage cables, sparking culinary chaos.",
+  "hook": "Pip connects jumper cables to a pastry, promising the world's biggest cake.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Pip electrifies a cake on the counter to make it swell, but overcharges it into a smoking cinder.",
+      "prop": {
+        "kind": "cake",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "The fridge ruined dessert, so I present: the Cake-Bake-inator Three-Thousand!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:The fridge ruined dessert, so I present: the Cake-Bake-inator Three-Thousand!",
+          "audio": "audio/ep005/01.wav",
+          "audioSeconds": 4.78
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You hooked high-voltage jumper cables to a sponge cake.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking",
+          "voiceTag": "gemini-locked-v1:You hooked high-voltage jumper cables to a sponge cake.",
+          "audio": "audio/ep005/02.wav",
+          "audioSeconds": 4.58
+        },
+        {
+          "speaker": "pip",
+          "line": "Electricity supercharges the sweetness! Watch this final boost!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v1:Electricity supercharges the sweetness! Watch this final boost!",
+          "audio": "audio/ep005/03.wav",
+          "audioSeconds": 4.34
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. The frosting is combusting into purple flames.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "propState": "smoking",
+          "voiceTag": "gemini-locked-v1:Alert. The frosting is combusting into purple flames.",
+          "audio": "audio/ep005/04.wav",
+          "audioSeconds": 4.55
+        },
+        {
+          "speaker": "pip",
+          "line": "Combusting? It was supposed to expand into a giant masterpiece!",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Combusting? It was supposed to expand into a giant masterpiece!",
+          "audio": "audio/ep005/05.wav",
+          "audioSeconds": 4.87
+        },
+        {
+          "speaker": "gizmo",
+          "line": "It has collapsed into a glowing lump of charcoal.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "broken",
+          "voiceTag": "gemini-locked-v1:It has collapsed into a glowing lump of charcoal.",
+          "audio": "audio/ep005/06.wav",
+          "audioSeconds": 5.72
+        },
+        {
+          "speaker": "pip",
+          "line": "Great. Now we have zero desserts and a burnt kitchen.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Great. Now we have zero desserts and a burnt kitchen.",
+          "audio": "audio/ep005/07.wav",
+          "audioSeconds": 3.28
+        },
+        {
+          "speaker": "gizmo",
+          "line": "At least our smoke detector has passed its annual inspection.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-locked-v1:At least our smoke detector has passed its annual inspection.",
+          "audio": "audio/ep005/08.wav",
+          "audioSeconds": 4.72
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a solar glider on the rooftop.",
+  "description": "Pip tries to create the world's biggest cake using raw electricity. Gizmo tracks the voltage and the smoke.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
