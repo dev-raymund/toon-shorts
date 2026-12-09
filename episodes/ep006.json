@@ -1,0 +1,113 @@
+{
+  "id": "ep006",
+  "title": "The Rooftop Solar Glider",
+  "logline": "Pip tests a solar-powered glider on the rooftop, but his mirror design superheats the wrong components.",
+  "hook": "Pip unveils his rooftop solar glider, only to immediately melt the frame.",
+  "scenes": [
+    {
+      "background": "rooftop",
+      "note": "Pip prepares his solar glider on the roof. Concentrated sunlight overheats the engine until the frame melts down in smoke.",
+      "prop": {
+        "kind": "rocket",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "After our kitchen disaster, behold the ultimate rooftop solar glider!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "propState": "open",
+          "voiceTag": "gemini-locked-v1:After our kitchen disaster, behold the ultimate rooftop solar glider!",
+          "audio": "audio/ep006/01.wav",
+          "audioSeconds": 4.17
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You assembled the wings entirely out of high-intensity magnifying mirrors.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1:You assembled the wings entirely out of high-intensity magnifying mirrors.",
+          "audio": "audio/ep006/02.wav",
+          "audioSeconds": 6.83
+        },
+        {
+          "speaker": "pip",
+          "line": "Mirrors supercharge sunlight! Initiating maximum solar thrust right now!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Mirrors supercharge sunlight! Initiating maximum solar thrust right now!",
+          "audio": "audio/ep006/03.wav",
+          "audioSeconds": 5.58
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. The focused rays are aiming directly at the engine.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v1:Alert. The focused rays are aiming directly at the engine.",
+          "audio": "audio/ep006/04.wav",
+          "audioSeconds": 5.6
+        },
+        {
+          "speaker": "pip",
+          "line": "Aiming? Why is the fuselage glowing like liquid lava?",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Aiming? Why is the fuselage glowing like liquid lava?",
+          "audio": "audio/ep006/05.wav",
+          "audioSeconds": 3.58
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Because your solar glider is rapidly melting into slag.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "smoking",
+          "voiceTag": "gemini-locked-v1:Because your solar glider is rapidly melting into slag.",
+          "audio": "audio/ep006/06.wav",
+          "audioSeconds": 4.85
+        },
+        {
+          "speaker": "pip",
+          "line": "Fabulous. We now have zero gliders and scorched roof tiles.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Fabulous. We now have zero gliders and scorched roof tiles.",
+          "audio": "audio/ep006/07.wav",
+          "audioSeconds": 5.28
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Technically, you built an extraordinarily efficient mirror-based heating device.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "happy",
+          "propState": "broken",
+          "voiceTag": "gemini-locked-v1:Technically, you built an extraordinarily efficient mirror-based heating device.",
+          "audio": "audio/ep006/08.wav",
+          "audioSeconds": 7.36
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a robotic lawnmower in the park.",
+  "description": "Pip takes to the rooftop to launch a brand-new solar glider. Gizmo calculates the fiery outcome.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
