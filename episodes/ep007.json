@@ -1,0 +1,112 @@
+{
+  "id": "ep007",
+  "title": "The Park Mower Mayhem",
+  "logline": "Pip tests a rocket-powered lawnmower in the park, accidentally digging a brand-new duck pond.",
+  "hook": "Pip ignites his rocket lawnmower in the park, instantly shredding the turf.",
+  "scenes": [
+    {
+      "background": "park",
+      "note": "Pip tunes the open rocket-powered mower on the grass. The thrusters backfire, digging up mud instead of mowing grass.",
+      "prop": {
+        "kind": "rocket",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Forget the scorched roof! Behold my ultimate rocket-powered robotic lawnmower!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Forget the scorched roof! Behold my ultimate rocket-powered robotic lawnmower!",
+          "audio": "audio/ep007/01.wav",
+          "audioSeconds": 5.82
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You calibrated the cutting blades to rotate backwards at mach speed.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1:You calibrated the cutting blades to rotate backwards at mach speed.",
+          "audio": "audio/ep007/02.wav",
+          "audioSeconds": 5.63
+        },
+        {
+          "speaker": "pip",
+          "line": "Nonsense, reverse velocity provides optimal grass aerodynamics! Initiating ignition!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "sparking",
+          "voiceTag": "gemini-locked-v1:Nonsense, reverse velocity provides optimal grass aerodynamics! Initiating ignition!",
+          "audio": "audio/ep007/03.wav",
+          "audioSeconds": 6.42
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Warning. It is vacuuming all the park dirt into the air.",
+          "emotion": "neutral",
+          "action": "shake",
+          "listenerEmotion": "shocked",
+          "propState": "smoking",
+          "voiceTag": "gemini-locked-v1:Warning. It is vacuuming all the park dirt into the air.",
+          "audio": "audio/ep007/04.wav",
+          "audioSeconds": 4.64
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait, where did the lawn go? Why is it digging a crater?",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Wait, where did the lawn go? Why is it digging a crater?",
+          "audio": "audio/ep007/05.wav",
+          "audioSeconds": 3.05
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The rocket blades dug an underground tunnel to the duck pond.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-locked-v1:The rocket blades dug an underground tunnel to the duck pond.",
+          "audio": "audio/ep007/06.wav",
+          "audioSeconds": 4.94
+        },
+        {
+          "speaker": "pip",
+          "line": "Disastrous! Now the park has zero grass and one giant mud pit.",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Disastrous! Now the park has zero grass and one giant mud pit.",
+          "audio": "audio/ep007/07.wav",
+          "audioSeconds": 5.26
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Technically, the ducks are thrilled with their new luxury swimming pool.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "happy",
+          "propState": "broken",
+          "voiceTag": "gemini-locked-v1:Technically, the ducks are thrilled with their new luxury swimming pool.",
+          "audio": "audio/ep007/08.wav",
+          "audioSeconds": 5.33
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests an automated tea brewer in the kitchen.",
+  "description": "Pip tries mowing the park with high-thrust rocket power. Gizmo calculates the subterranean consequences.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
