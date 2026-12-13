@@ -1,0 +1,112 @@
+{
+  "id": "ep008",
+  "title": "The Steamy Tea Kettle-Calamity",
+  "logline": "Pip converts the kitchen oven into an automated tea brewer, infusing the entire room with boiling mist.",
+  "hook": "Pip converts the kitchen oven into an automated rapid tea brewer, instantly threatening to superheat the room.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Pip installs a high-pressure tea brewer inside the oven. The oven overheats, vents tea steam into the ceiling, and breaks down.",
+      "prop": {
+        "kind": "oven",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Muddy duck ponds forgotten! Behold, my automated tea brewer inside the kitchen oven!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Muddy duck ponds forgotten! Behold, my automated tea brewer inside the kitchen oven!",
+          "audio": "audio/ep008/01.wav",
+          "audioSeconds": 5.8
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You bypassed the kettle and wired tea bags into the broiler.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-locked-v1:You bypassed the kettle and wired tea bags into the broiler.",
+          "audio": "audio/ep008/02.wav",
+          "audioSeconds": 4.99
+        },
+        {
+          "speaker": "pip",
+          "line": "Direct thermal infusion guarantees instant chamomile! Let the brewing commence!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v1:Direct thermal infusion guarantees instant chamomile! Let the brewing commence!",
+          "audio": "audio/ep008/03.wav",
+          "audioSeconds": 5.52
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Warning. Internal steam pressure is reaching critical volcanic thresholds.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "propState": "smoking",
+          "voiceTag": "gemini-locked-v1:Warning. Internal steam pressure is reaching critical volcanic thresholds.",
+          "audio": "audio/ep008/04.wav",
+          "audioSeconds": 5.41
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait, why is the kitchen ceiling starting to drip brown drops?",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Wait, why is the kitchen ceiling starting to drip brown drops?",
+          "audio": "audio/ep008/05.wav",
+          "audioSeconds": 3.82
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The steam blast vaporized fifty tea bags directly into our drywall.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "broken",
+          "voiceTag": "gemini-locked-v1:The steam blast vaporized fifty tea bags directly into our drywall.",
+          "audio": "audio/ep008/06.wav",
+          "audioSeconds": 6.1
+        },
+        {
+          "speaker": "pip",
+          "line": "Disaster! We have no hot tea and a ruined ceiling!",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Disaster! We have no hot tea and a ruined ceiling!",
+          "audio": "audio/ep008/07.wav",
+          "audioSeconds": 4.02
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Technically, the house has never smelled more tranquil.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v1:Technically, the house has never smelled more tranquil.",
+          "audio": "audio/ep008/08.wav",
+          "audioSeconds": 5.14
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a magnetic soup bowl in the workshop.",
+  "description": "Pip tries to speed up tea time by modifying the kitchen oven. Gizmo calculates the atmospheric fallout.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
