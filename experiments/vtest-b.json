@@ -1,0 +1,112 @@
+{
+  "id": "ep901",
+  "title": "The Magnetic Meal",
+  "logline": "Pip tests a magnetic soup bowl in the workshop, turning the fridge into a chaotic metal attractor.",
+  "hook": "Pip activates his magnetic soup bowl, instantly magnetizing the workshop fridge.",
+  "scenes": [
+    {
+      "background": "workshop",
+      "note": "Pip installs high-powered magnets onto the open workshop fridge to stabilize a soup bowl, but the appliance overloads, attracts tools, and crushes dinner.",
+      "prop": {
+        "kind": "fridge",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Forget the tea-soaked ceiling! Behold my zero-spill magnetic soup bowl!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/01.wav",
+          "audioSeconds": 4.31
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You attached electromagnets directly to our metal fridge.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/02.wav",
+          "audioSeconds": 4.26
+        },
+        {
+          "speaker": "pip",
+          "line": "Precisely! A quick calibration kick locks the soup securely inside!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "hot",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/03.wav",
+          "audioSeconds": 4.32
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. Every screwdriver in the room is flying at us.",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/04.wav",
+          "audioSeconds": 3.52
+        },
+        {
+          "speaker": "pip",
+          "line": "Why is the fridge pulling every metal tool toward it?!",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/05.wav",
+          "audioSeconds": 2.26
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Maximum magnetic pull has crushed the soup bowl completely flat.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/06.wav",
+          "audioSeconds": 3.99
+        },
+        {
+          "speaker": "pip",
+          "line": "Disaster! Now dinner is flattened and stuck forever to the door!",
+          "emotion": "sad",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/07.wav",
+          "audioSeconds": 3.68
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Technically, you successfully prevented any soup from spilling.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-onetake-test",
+          "audio": "audio/ep901/08.wav",
+          "audioSeconds": 3.86
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a supersonic leaf blower in the park.",
+  "description": "Pip invents a magnetic anti-spill soup bowl in the workshop with disastrous magnetic results.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}

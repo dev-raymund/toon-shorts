@@ -27,13 +27,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Voice tools (pitch lock)
-        run: |
-          pip install --quiet praat-parselmouth==0.4.7
-          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: Voices
         if: ${{ inputs.voices }}
         env:
