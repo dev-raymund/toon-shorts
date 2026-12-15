@@ -20,10 +20,9 @@ GEMINI_API_KEY=... npm run write -- "Pip builds a robot dog"
 # 2. REVIEW GATE: read and edit episodes/epXXX.json. Check it in Remotion Studio:
 npm run studio
 
-# 3. Voices: Gemini TTS when GEMINI_API_KEY is set (about 3 lines a minute on the
-#    free tier), otherwise open-source Kokoro (downloads a ~90 MB model on first run).
-#    Every line is pitch-locked to its character (scripts/pitch.ts), which needs ffmpeg
-#    and Praat's Python package: pip install praat-parselmouth
+# 3. Voices: Gemini TTS when GEMINI_API_KEY is set (one free request per episode on the
+#    free tier, the whole episode in one take so voices stay the same), otherwise
+#    open-source Kokoro (downloads a ~90 MB model on first run)
 npm run voice -- episodes/epXXX.json
 
 # 4. Render to out/epXXX.mp4
