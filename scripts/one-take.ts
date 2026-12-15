@@ -109,8 +109,8 @@ const medianPitch = (samples: Int16Array, sampleRate: number): number => {
 /**
  * Cut a take into one clip per line. Every clear pause is a possible cut; we pick the set of
  * cuts whose lines best match their expected lengths (each line's share of the take by length
- * of text) and whose speech sounds like the right character (Pip speaks about twice as high
- * as Gizmo), favouring longer pauses. This handles a pause inside a line ("Alert. Every...").
+ * of text) and whose speech sounds like the right character (Pip speaks well above
+ * Gizmo), favouring longer pauses. This handles a pause inside a line ("Alert. Every...").
  * Returns null when even the best cut looks wrong, so the caller can retry.
  */
 export const splitTake = (take: Clip, beats: Beat[]): Clip[] | null => {
@@ -145,10 +145,23 @@ export const splitTake = (take: Clip, beats: Beat[]): Clip[] | null => {
   const expected = chars.map((c) => (span * c) / totalChars);
   // Who seems to be speaking in each stretch between pauses: +1 high voice (Pip), -1 low (Gizmo).
   const edges = [first, ...pauses.map((p) => p.mid), last + 1];
-  const voiceOf = edges.slice(0, -1).map((e, k) => {
-    const hz = medianPitch(samples.subarray(e * frame, edges[k + 1] * frame), sampleRate);
-    return hz ? (hz > 155 ? 1 : -1) : 0;
-  });
+  // The split point between "high" and "low" comes from this take itself (two-group k-means on
+  // log pitch), since the model's pitch for each voice moves from take to take.
+  const hzOf = edges.slice(0, -1).map((e, k) => medianPitch(samples.subarray(e * frame, edges[k + 1] * frame), sampleRate));
+  const logs = hzOf.filter((hz) => hz > 0).map(Math.log);
+  let lo = Math.min(...logs);
+  let hi = Math.max(...logs);
+  for (let it = 0; it < 20; it++) {
+    const mid = (lo + hi) / 2;
+    const low = logs.filter((v) => v <= mid);
+    const high = logs.filter((v) => v > mid);
+    if (!low.length || !high.length) break;
+    lo = low.reduce((a, b) => a + b, 0) / low.length;
+    hi = high.reduce((a, b) => a + b, 0) / high.length;
+  }
+  // Only trust it when the two groups are clearly apart (more than ~4 semitones).
+  const threshold = hi - lo > Math.log(1.25) ? Math.exp((lo + hi) / 2) : 0;
+  const voiceOf = hzOf.map((hz) => (hz && threshold ? (hz > threshold ? 1 : -1) : 0));
   const expectVoice = (speaker: CharacterId) => (speaker === 'pip' ? 1 : -1);
   // Stretch index of each edge frame, so a line can be scored on the stretches it covers.
   const stretchAt = new Map(edges.map((e, k) => [e, k]));
