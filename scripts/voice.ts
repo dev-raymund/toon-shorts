@@ -13,16 +13,26 @@
  */
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {episodeSchema, type Beat, type CharacterId} from '../src/schema';
+import {lockPitch, toWav, type Clip} from './pitch';
 
-type Clip = {samples: Int16Array; sampleRate: number};
-
-// Each character's voice is locked: same preset voice, same style words, same seed. Without
-// the seed, every line is a fresh random "performance" and the voice drifts between episodes.
+// Each character's voice is locked: same preset voice, same voice profile words, same seed.
+// The seed alone did not keep voices steady (Gemini still acts each line from scratch), so:
+// - the profile is the same on every line and the line's emotion may only change pace and
+//   energy, not the voice itself;
+// - every clip is pitch-locked afterwards to the character's band (scripts/pitch.ts).
 // A low temperature was tried too, but the TTS model then mostly returned empty audio.
 // Don't change these once episodes are out.
-const GEMINI_VOICES: Record<CharacterId, {voice: string; style: string; seed: number}> = {
-  pip: {voice: 'Puck', style: 'an excitable, fast-talking cartoon hamster inventor', seed: 1101},
-  gizmo: {voice: 'Charon', style: 'a flat, deadpan, slightly robotic toaster robot', seed: 2202},
+const GEMINI_VOICES: Record<CharacterId, {voice: string; profile: string; seed: number}> = {
+  pip: {
+    voice: 'Puck',
+    profile: 'Pip, a young, bright, mid-pitched cartoon hamster inventor with an American accent who talks fast and eagerly',
+    seed: 1101,
+  },
+  gizmo: {
+    voice: 'Charon',
+    profile: 'Gizmo, a calm, low, monotone toaster robot with an American accent and flat, precise, deadpan delivery',
+    seed: 2202,
+  },
 };
 const KOKORO_VOICES: Record<CharacterId, {voice: string; speed: number}> = {
   pip: {voice: 'am_puck', speed: 1.1},
@@ -34,9 +44,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const geminiSpeak = async (beat: Beat): Promise<Clip> => {
   const key = process.env.GEMINI_API_KEY!;
   const model = process.env.GEMINI_TTS_MODEL ?? 'gemini-2.5-flash-preview-tts';
-  const {voice, style, seed} = GEMINI_VOICES[beat.speaker];
+  const {voice, profile, seed} = GEMINI_VOICES[beat.speaker];
   let locked = true; // seed; dropped only if the model rejects it
-  const text = `Read this line as ${style}, feeling ${beat.emotion}. Say only the line: ${beat.line}`;
+  const text =
+    `Voice: ${profile}. Use exactly this same voice, pitch and accent on every line. ` +
+    `The mood is ${beat.emotion}: show it only through pace and energy, never by changing the voice. ` +
+    `Say only the line: ${beat.line}`;
   for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
@@ -112,24 +125,6 @@ const trimSilence = ({samples, sampleRate}: Clip): Clip => {
   return {samples: samples.slice(start, end), sampleRate};
 };
 
-const toWav = ({samples, sampleRate}: Clip) => {
-  const header = Buffer.alloc(44);
-  const dataBytes = samples.length * 2;
-  header.write('RIFF', 0);
-  header.writeUInt32LE(36 + dataBytes, 4);
-  header.write('WAVEfmt ', 8);
-  header.writeUInt32LE(16, 16);
-  header.writeUInt16LE(1, 20);
-  header.writeUInt16LE(1, 22);
-  header.writeUInt32LE(sampleRate, 24);
-  header.writeUInt32LE(sampleRate * 2, 28);
-  header.writeUInt16LE(2, 32);
-  header.writeUInt16LE(16, 34);
-  header.write('data', 36);
-  header.writeUInt32LE(dataBytes, 40);
-  return Buffer.concat([header, Buffer.from(samples.buffer, samples.byteOffset, dataBytes)]);
-};
-
 const file = process.argv[2];
 if (!file) throw new Error('Usage: npm run voice -- episodes/ep001.json');
 const episode = episodeSchema.parse(JSON.parse(readFileSync(file, 'utf8')));
@@ -142,7 +137,7 @@ mkdirSync(dir, {recursive: true});
 let n = 0;
 let voiced = 0;
 // Bump when voice settings change, so older clips are re-voiced.
-const VOICE_TAG = `${engine}-locked-v1`;
+const VOICE_TAG = `${engine}-locked-v2`;
 for (const scene of episode.scenes) {
   for (const beat of scene.beats) {
     n += 1;
@@ -154,7 +149,9 @@ for (const scene of episode.scenes) {
       continue;
     }
     if (engine === 'gemini' && voiced > 0) await sleep(Number(process.env.TTS_DELAY_MS ?? 21_000)); // free tier: about 3 requests a minute
-    const clip = trimSilence(await speak(beat));
+    const locked = lockPitch(trimSilence(await speak(beat)), beat.speaker);
+    const clip = locked.clip;
+    console.log(`  pitch ${Math.round(locked.before)} Hz -> ${Math.round(locked.after)} Hz`);
     writeFileSync(path, toWav(clip));
     voiced += 1;
     beat.voiceTag = `${VOICE_TAG}:${beat.line}`; // re-voiced if the line text changes
