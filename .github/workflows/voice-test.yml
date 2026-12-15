@@ -17,12 +17,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run voice -- experiments/ep903.json
+      - run: npm run voice -- experiments/ep904.json
+        env:
+          VOICE_KEEP_TAKES: experiments/takes
       - name: Save results to this branch
         if: ${{ always() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f experiments public/audio/ep903 || true
+          git add -f experiments public/audio/ep904 || true
           git diff --cached --quiet || git commit -m "Voice test results"
           git push
