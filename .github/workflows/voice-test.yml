@@ -21,10 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet praat-parselmouth==0.4.7
-      - name: One take, both voices (1 request)
-        continue-on-error: true
-        run: npx tsx experiments/voice-multi.ts experiments/vtest-a.json
+      - run: |
+          pip install --quiet praat-parselmouth==0.4.7
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: Merged pipeline, line by line (8 requests)
         continue-on-error: true
         run: npm run voice -- experiments/vtest-a.json
