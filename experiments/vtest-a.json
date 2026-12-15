@@ -17,7 +17,10 @@
           "line": "Forget the tea-soaked ceiling! Behold my zero-spill magnetic soup bowl!",
           "emotion": "happy",
           "action": "repair",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v2:Forget the tea-soaked ceiling! Behold my zero-spill magnetic soup bowl!",
+          "audio": "audio/ep900/01.wav",
+          "audioSeconds": 4.28
         },
         {
           "speaker": "gizmo",
@@ -25,7 +28,10 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "smug",
-          "propState": "sparking"
+          "propState": "sparking",
+          "voiceTag": "gemini-locked-v2:You attached electromagnets directly to our metal fridge.",
+          "audio": "audio/ep900/02.wav",
+          "audioSeconds": 4.67
         },
         {
           "speaker": "pip",
@@ -33,21 +39,30 @@
           "emotion": "smug",
           "action": "kick",
           "listenerEmotion": "neutral",
-          "propState": "hot"
+          "propState": "hot",
+          "voiceTag": "gemini-locked-v2:Precisely! A quick calibration kick locks the soup securely inside!",
+          "audio": "audio/ep900/03.wav",
+          "audioSeconds": 4.63
         },
         {
           "speaker": "gizmo",
           "line": "Alert. Every screwdriver in the room is flying at us.",
           "emotion": "shocked",
           "action": "shake",
-          "listenerEmotion": "shocked"
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-locked-v2:Alert. Every screwdriver in the room is flying at us.",
+          "audio": "audio/ep900/04.wav",
+          "audioSeconds": 5.3
         },
         {
           "speaker": "pip",
           "line": "Why is the fridge pulling every metal tool toward it?!",
           "emotion": "shocked",
           "action": "jump",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v2:Why is the fridge pulling every metal tool toward it?!",
+          "audio": "audio/ep900/05.wav",
+          "audioSeconds": 2.85
         },
         {
           "speaker": "gizmo",
@@ -55,21 +70,30 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "sad",
-          "propState": "smoking"
+          "propState": "smoking",
+          "voiceTag": "gemini-locked-v2:Maximum magnetic pull has crushed the soup bowl completely flat.",
+          "audio": "audio/ep900/06.wav",
+          "audioSeconds": 6.52
         },
         {
           "speaker": "pip",
           "line": "Disaster! Now dinner is flattened and stuck forever to the door!",
           "emotion": "sad",
           "action": "bounce",
-          "listenerEmotion": "neutral"
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-locked-v2:Disaster! Now dinner is flattened and stuck forever to the door!",
+          "audio": "audio/ep900/07.wav",
+          "audioSeconds": 4.39
         },
         {
           "speaker": "gizmo",
           "line": "Technically, you successfully prevented any soup from spilling.",
           "emotion": "neutral",
           "action": "lean",
-          "listenerEmotion": "angry"
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-locked-v2:Technically, you successfully prevented any soup from spilling.",
+          "audio": "audio/ep900/08.wav",
+          "audioSeconds": 4.93
         }
       ]
     }
