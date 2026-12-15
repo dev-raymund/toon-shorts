@@ -1,0 +1,38 @@
+name: Voice test (experiment)
+on:
+  push:
+    branches: [claude/voice-test]
+    paths: [experiments/run.txt]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet praat-parselmouth==0.4.7
+      - name: One take, both voices (1 request)
+        continue-on-error: true
+        run: npx tsx experiments/voice-multi.ts experiments/vtest-a.json
+      - name: Merged pipeline, line by line (8 requests)
+        continue-on-error: true
+        run: npm run voice -- experiments/vtest-a.json
+      - name: Save results to this branch
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f experiments public/audio/vtest-a || true
+          git diff --cached --quiet || git commit -m "Voice test results"
+          git push
