@@ -46,7 +46,14 @@ if (engine === 'gemini') {
   let split: Clip[] | null = null;
   for (let attempt = 1; attempt <= 3 && !split; attempt++) {
     console.log(`Voicing all ${beats.length} lines in one take (try ${attempt})`);
-    split = splitTake(await geminiTake(beats), beats);
+    const take = await geminiTake(beats);
+    // VOICE_KEEP_TAKES=<folder> keeps every raw take, to check a bad cut by ear.
+    const keep = process.env.VOICE_KEEP_TAKES;
+    if (keep) {
+      mkdirSync(keep, {recursive: true});
+      writeFileSync(`${keep}/${episode.id}-take${attempt}.wav`, toWav(take));
+    }
+    split = splitTake(take, beats);
   }
   if (!split) throw new Error('Could not cut the take into lines after 3 tries; voicing is retried on the next run');
   clips = split;
