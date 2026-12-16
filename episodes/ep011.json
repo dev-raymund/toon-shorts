@@ -1,0 +1,112 @@
+{
+  "id": "ep011",
+  "title": "The Turbo Waffle Oven",
+  "logline": "Pip modifies an oven to bake waffles at sonic speed, creating an unexpectedly solid breakfast.",
+  "hook": "Pip powers on his modified turbo waffle oven, turning breakfast into an unexpected mineral.",
+  "scenes": [
+    {
+      "background": "workshop",
+      "note": "Pip modifies the open workshop oven to turbo-bake waffles. It overheats, chars the batter, and produces a rock-hard block.",
+      "prop": {
+        "kind": "oven",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Brush off those leaves, Gizmo! Feast your eyes on the turbo waffle oven!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Brush off those leaves, Gizmo! Feast your eyes on the turbo waffle oven!",
+          "audio": "audio/ep011/01.wav",
+          "audioSeconds": 3.82
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You replaced the normal heating coils with arc-welding torches.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-v1:You replaced the normal heating coils with arc-welding torches.",
+          "audio": "audio/ep011/02.wav",
+          "audioSeconds": 3.28
+        },
+        {
+          "speaker": "pip",
+          "line": "Speed requires extreme power! One kick initiates ultra-fast baking!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "hot",
+          "voiceTag": "gemini-onetake-v1:Speed requires extreme power! One kick initiates ultra-fast baking!",
+          "audio": "audio/ep011/03.wav",
+          "audioSeconds": 4.45
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Warning. Internal temperatures exceed twelve hundred degrees.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-v1:Warning. Internal temperatures exceed twelve hundred degrees.",
+          "audio": "audio/ep011/04.wav",
+          "audioSeconds": 3.35
+        },
+        {
+          "speaker": "pip",
+          "line": "Nonsense! That just guarantees an extra crispy golden crust!",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Nonsense! That just guarantees an extra crispy golden crust!",
+          "audio": "audio/ep011/05.wav",
+          "audioSeconds": 3.76
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The batter has undergone rapid thermal fusion into solid carbon.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:The batter has undergone rapid thermal fusion into solid carbon.",
+          "audio": "audio/ep011/06.wav",
+          "audioSeconds": 3.55
+        },
+        {
+          "speaker": "pip",
+          "line": "Disaster! It is completely black and hard as granite!",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Disaster! It is completely black and hard as granite!",
+          "audio": "audio/ep011/07.wav",
+          "audioSeconds": 2.87
+        },
+        {
+          "speaker": "gizmo",
+          "line": "On the bright side, you forged a wonderfully fireproof roof tile.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:On the bright side, you forged a wonderfully fireproof roof tile.",
+          "audio": "audio/ep011/08.wav",
+          "audioSeconds": 3.2
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a magnetic glider on the rooftop.",
+  "description": "Pip turbocharges the workshop oven to bake waffles at lightning speed. Gizmo calculates the fiery results.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
