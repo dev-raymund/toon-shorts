@@ -1,0 +1,112 @@
+{
+  "id": "ep010",
+  "title": "The Supersonic Sweeper",
+  "logline": "Pip tests a rocket-powered leaf blower in the park without checking the directional intake.",
+  "hook": "Pip revs a rocket-powered leaf blower to clear the park, sucking chaos toward Gizmo.",
+  "scenes": [
+    {
+      "background": "park",
+      "note": "Pip tries out a supersonic leaf blower strapped to a rocket engine. It backfires, overheats, and blasts every autumn leaf directly onto Gizmo.",
+      "prop": {
+        "kind": "rocket",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Forget the fridge soup! Behold my supersonic rocket Blower-inator 3000!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Forget the fridge soup! Behold my supersonic rocket Blower-inator 3000!",
+          "audio": "audio/ep010/01.wav",
+          "audioSeconds": 5.52
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You mounted an industrial rocket engine onto a standard yard blower.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-onetake-v1:You mounted an industrial rocket engine onto a standard yard blower.",
+          "audio": "audio/ep010/02.wav",
+          "audioSeconds": 3.98
+        },
+        {
+          "speaker": "pip",
+          "line": "Maximum thrust guarantees swift cleanup! One ignition kick starts the tornado!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "hot",
+          "voiceTag": "gemini-onetake-v1:Maximum thrust guarantees swift cleanup! One ignition kick starts the tornado!",
+          "audio": "audio/ep010/03.wav",
+          "audioSeconds": 5.41
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Warning. The supersonic intake is sucking instead of blowing.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:Warning. The supersonic intake is sucking instead of blowing.",
+          "audio": "audio/ep010/04.wav",
+          "audioSeconds": 3.91
+        },
+        {
+          "speaker": "pip",
+          "line": "Sucking?! But I turned the intake valve to extreme blast!",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Sucking?! But I turned the intake valve to extreme blast!",
+          "audio": "audio/ep010/05.wav",
+          "audioSeconds": 3.66
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You installed the directional turbine backwards without consulting the schematic.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-onetake-v1:You installed the directional turbine backwards without consulting the schematic.",
+          "audio": "audio/ep010/06.wav",
+          "audioSeconds": 4.08
+        },
+        {
+          "speaker": "pip",
+          "line": "Disaster! It sucked up every leaf and turned you into a hedge!",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Disaster! It sucked up every leaf and turned you into a hedge!",
+          "audio": "audio/ep010/07.wav",
+          "audioSeconds": 4.17
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Correction. I am a toaster robot covered in leaves.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "shocked",
+          "propState": "broken",
+          "voiceTag": "gemini-onetake-v1:Correction. I am a toaster robot covered in leaves.",
+          "audio": "audio/ep010/08.wav",
+          "audioSeconds": 3.22
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a turbo waffle oven in the workshop.",
+  "description": "Pip unleashes a supersonic leaf blower in the park without reading the assembly schematics. Gizmo bears the leafy consequences.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
