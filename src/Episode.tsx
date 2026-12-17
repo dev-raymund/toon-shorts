@@ -6,13 +6,14 @@ import {Background} from './components/Background';
 import {Captions} from './components/Captions';
 import {Burst, PROP_BOX, RepairTool, StageProp, STATE_SOUND_WORD} from './components/Props';
 import type {Action, CharacterId, Emotion, Episode as EpisodeData} from './schema';
-import {layoutEpisode, type TimedBeat} from './timing';
+import {layoutEpisode, WIDTH, type TimedBeat} from './timing';
+import {SAFE} from './safe-zone';
 
 export type EpisodeProps = {episode: EpisodeData; music?: string};
 
 const STAGE: Record<CharacterId, {x: number}> = {
-  pip: {x: 285},
-  gizmo: {x: 795},
+  pip: {x: 320},
+  gizmo: {x: 760},
 };
 // With a prop in the middle, the characters step aside and shrink a little.
 const STAGE_WITH_PROP: Record<CharacterId, {x: number}> = {
@@ -20,6 +21,8 @@ const STAGE_WITH_PROP: Record<CharacterId, {x: number}> = {
   gizmo: {x: 890},
 };
 const PROP_SCALE = 0.72;
+/** Whole cast and props, shrunk toward the floor line to stay inside the safe zone. */
+const ACTOR_SCALE = 0.8;
 /** +1 when the prop is to this character's right. */
 const towardProp = (id: CharacterId) => (id === 'pip' ? 1 : -1);
 
@@ -116,9 +119,9 @@ const TitleCard: React.FC<{title: string; frame: number}> = ({title, frame}) => 
     <div
       style={{
         position: 'absolute',
-        top: 150,
-        left: 60,
-        right: 60,
+        top: SAFE.top + 40,
+        left: SAFE.left,
+        right: SAFE.right,
         textAlign: 'center',
         opacity: out,
         transform: `translateY(${interpolate(inP, [0, 1], [-60, 0])}px)`,
@@ -144,7 +147,7 @@ const EndCard: React.FC<{text: string; frame: number}> = ({text, frame}) => {
         style={{
           transform: `scale(${p})`,
           textAlign: 'center',
-          padding: '0 80px',
+          padding: `0 ${SAFE.right}px 0 ${SAFE.left}px`,
           fontFamily: FONT,
           fontSize: 76,
           color: '#fff',
@@ -177,6 +180,9 @@ export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
     <AbsoluteFill style={{backgroundColor: '#111'}}>
       <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${punch * 1.08})`, transformOrigin: '50% 60%'}}>
         <Background kind={scene.background} frame={frame - scene.from} duration={scene.durationInFrames} />
+        {/* Actors are drawn a bit smaller, pinned to the floor, so phones that crop the sides
+            and the Shorts buttons on the right never cut off Pip or Gizmo. */}
+        <AbsoluteFill style={{transform: `scale(${ACTOR_SCALE})`, transformOrigin: `${WIDTH / 2}px ${PROP_BOX.bottom}px`}}>
         {beat.prop && (
           <StageProp
             kind={beat.prop.kind}
@@ -193,6 +199,7 @@ export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
           <RepairTool side={beat.speaker === 'pip' ? 'left' : 'right'} frame={local} />
         )}
         {beat.prop && <ActionBursts beat={beat} frame={local} />}
+        </AbsoluteFill>
       </AbsoluteFill>
       {frame < endCardFrom && <Captions beat={beat} frame={local} />}
       {frame < fps * 3 && <TitleCard title={episode.title} frame={frame} />}
