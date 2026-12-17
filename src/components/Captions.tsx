@@ -2,12 +2,16 @@ import React from 'react';
 import {FONT} from '../font';
 import {interpolate, spring, useVideoConfig} from 'remotion';
 import {CHARACTERS} from '../characters';
+import {SAFE} from '../safe-zone';
 import type {TimedBeat} from '../timing';
 
 /**
  * Word-by-word captions. Without voice timestamps, words are spread evenly over the
  * spoken part of the beat, which is close enough for short lines.
  */
+/** Distance from the frame's bottom edge to the caption block's bottom edge. */
+const CAPTION_BOTTOM = 1040;
+
 export const Captions: React.FC<{beat: TimedBeat; frame: number}> = ({beat, frame}) => {
   const {fps} = useVideoConfig();
   const words = beat.line.split(/\s+/);
@@ -20,13 +24,16 @@ export const Captions: React.FC<{beat: TimedBeat; frame: number}> = ({beat, fram
     <div
       style={{
         position: 'absolute',
-        left: 70,
-        right: 70,
-        top: 1500,
+        left: SAFE.left,
+        right: SAFE.right,
+        // Anchored by its bottom edge just above the characters' heads, so long lines grow
+        // upward into the empty wall and never reach YouTube's title/description overlay.
+        bottom: CAPTION_BOTTOM,
         textAlign: 'center',
+        transformOrigin: '50% 100%',
         transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`,
         fontFamily: FONT,
-                fontSize: 74,
+        fontSize: 70,
         lineHeight: 1.18,
         letterSpacing: 1,
       }}
