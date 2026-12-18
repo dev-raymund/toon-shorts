@@ -1,0 +1,112 @@
+{
+  "id": "ep012",
+  "title": "The Magnetic Glider",
+  "logline": "Pip tests a magnetic glider on the rooftop, only to discover nearby metal vents are overwhelmingly attractive.",
+  "hook": "Pip powers up his magnetic rooftop glider, instantly locking onto a metal vent.",
+  "scenes": [
+    {
+      "background": "rooftop",
+      "note": "Pip tunes the magnetic rocket glider on the roof. As soon as it fires, the magnet grabs the nearest ventilation duct.",
+      "prop": {
+        "kind": "rocket",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Forget that waffle roof tile! Behold the Magnetic Glider-inator 3000!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Forget that waffle roof tile! Behold the Magnetic Glider-inator 3000!",
+          "audio": "audio/ep012/01.wav",
+          "audioSeconds": 4.84
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You wired an industrial electromagnet directly into the rocket's fuel core.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-v1:You wired an industrial electromagnet directly into the rocket's fuel core.",
+          "audio": "audio/ep012/02.wav",
+          "audioSeconds": 4.01
+        },
+        {
+          "speaker": "pip",
+          "line": "Speed meets polarity! One tap aligns us with Earth's magnetic stratosphere!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Speed meets polarity! One tap aligns us with Earth's magnetic stratosphere!",
+          "audio": "audio/ep012/03.wav",
+          "audioSeconds": 5.38
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. The heavy iron water tower is significantly closer than the stratosphere.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "propState": "broken",
+          "voiceTag": "gemini-onetake-v1:Alert. The heavy iron water tower is significantly closer than the stratosphere.",
+          "audio": "audio/ep012/04.wav",
+          "audioSeconds": 4.65
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait, why are we accelerating sideways toward the emergency ladder?!",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:Wait, why are we accelerating sideways toward the emergency ladder?!",
+          "audio": "audio/ep012/05.wav",
+          "audioSeconds": 3.73
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The rocket has violently clamped onto the metal fire escape.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-onetake-v1:The rocket has violently clamped onto the metal fire escape.",
+          "audio": "audio/ep012/06.wav",
+          "audioSeconds": 4.13
+        },
+        {
+          "speaker": "pip",
+          "line": "Tragedy! My glorious maiden flight never even cleared the roof line!",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Tragedy! My glorious maiden flight never even cleared the roof line!",
+          "audio": "audio/ep012/07.wav",
+          "audioSeconds": 3.35
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Flight status: landed. Distance traveled: four feet horizontal.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-onetake-v1:Flight status: landed. Distance traveled: four feet horizontal.",
+          "audio": "audio/ep012/08.wav",
+          "audioSeconds": 4.53
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a supercharged blender in the kitchen.",
+  "description": "Pip launches a magnetic glider on the rooftop with high hopes and poor spatial awareness. Gizmo calculates the exact distance traveled.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
