@@ -1,0 +1,112 @@
+{
+  "id": "ep013",
+  "title": "The Turbo Blender",
+  "logline": "Pip installs an industrial blender turbine into the fridge, creating an airborne dairy catastrophe.",
+  "hook": "Pip powers on his supercharged fridge blender, sending breakfast straight into the kitchen ceiling.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Pip connects a high-powered blender mechanism into the open fridge door, which violently shakes and blasts smoothie mix everywhere.",
+      "prop": {
+        "kind": "fridge",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "After prying our glider off that ladder, I supercharged the kitchen blender!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:After prying our glider off that ladder, I supercharged the kitchen blender!",
+          "audio": "audio/ep013/01.wav",
+          "audioSeconds": 3.77
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You mounted an industrial turbine directly inside the vegetable crisper.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-onetake-v1:You mounted an industrial turbine directly inside the vegetable crisper.",
+          "audio": "audio/ep013/02.wav",
+          "audioSeconds": 3.98
+        },
+        {
+          "speaker": "pip",
+          "line": "Maximum torque purees stubborn fruit at five thousand revolutions per second!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-v1:Maximum torque purees stubborn fruit at five thousand revolutions per second!",
+          "audio": "audio/ep013/03.wav",
+          "audioSeconds": 4.22
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. Centrifugal force is actively spinning the entire refrigerator.",
+          "emotion": "neutral",
+          "action": "shake",
+          "listenerEmotion": "shocked",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:Alert. Centrifugal force is actively spinning the entire refrigerator.",
+          "audio": "audio/ep013/04.wav",
+          "audioSeconds": 4.2
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait! Why is the yogurt erupting onto the ceiling?!",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Wait! Why is the yogurt erupting onto the ceiling?!",
+          "audio": "audio/ep013/05.wav",
+          "audioSeconds": 2.6
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Your vortex exceeded containment limits and launched all dairy upward.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-onetake-v1:Your vortex exceeded containment limits and launched all dairy upward.",
+          "audio": "audio/ep013/06.wav",
+          "audioSeconds": 3.95
+        },
+        {
+          "speaker": "pip",
+          "line": "Tragic! All that supreme power, and still zero drinkable breakfast!",
+          "emotion": "sad",
+          "action": "none",
+          "listenerEmotion": "neutral",
+          "propState": "broken",
+          "voiceTag": "gemini-onetake-v1:Tragic! All that supreme power, and still zero drinkable breakfast!",
+          "audio": "audio/ep013/07.wav",
+          "audioSeconds": 4.01
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Incorrect. The kitchen ceiling has never been more vitamin-enriched.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Incorrect. The kitchen ceiling has never been more vitamin-enriched.",
+          "audio": "audio/ep013/08.wav",
+          "audioSeconds": 2.86
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a robotic vacuum in the workshop.",
+  "description": "Pip modifies the kitchen fridge with a supercharged blender turbine. Gizmo evaluates the ceiling's nutritional value.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
