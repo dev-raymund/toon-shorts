@@ -1,0 +1,112 @@
+{
+  "id": "ep014",
+  "title": "The Rocket Vacuum",
+  "logline": "Pip builds a rocket-powered vacuum to clean ceiling yogurt, inadvertently drilling into the floor.",
+  "hook": "Pip unveils a rocket-boosted vacuum that immediately begins scorching the workshop.",
+  "scenes": [
+    {
+      "background": "workshop",
+      "note": "Pip modifies a rocket into a robotic vacuum cleaner. Sparks fly as he kicks it on, it overheats, drills into the concrete, and ends up smoking.",
+      "prop": {
+        "kind": "rocket",
+        "state": "open"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "To clean that ceiling yogurt, I built the Vacuum-inator 3000!",
+          "emotion": "happy",
+          "action": "repair",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:To clean that ceiling yogurt, I built the Vacuum-inator 3000!",
+          "audio": "audio/ep014/01.wav",
+          "audioSeconds": 4.08
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You strapped rocket boosters to an ordinary dustpan.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "smug",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-v1:You strapped rocket boosters to an ordinary dustpan.",
+          "audio": "audio/ep014/02.wav",
+          "audioSeconds": 2.96
+        },
+        {
+          "speaker": "pip",
+          "line": "Maximum suction requires orbital velocity! Engaging full power!",
+          "emotion": "smug",
+          "action": "kick",
+          "listenerEmotion": "shocked",
+          "propState": "hot",
+          "voiceTag": "gemini-onetake-v1:Maximum suction requires orbital velocity! Engaging full power!",
+          "audio": "audio/ep014/03.wav",
+          "audioSeconds": 2.94
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Alert. It is not vacuuming; it is drilling downward.",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-v1:Alert. It is not vacuuming; it is drilling downward.",
+          "audio": "audio/ep014/04.wav",
+          "audioSeconds": 5.2
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait! Why is the workshop floor disappearing?!",
+          "emotion": "shocked",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Wait! Why is the workshop floor disappearing?!",
+          "audio": "audio/ep014/05.wav",
+          "audioSeconds": 2.8
+        },
+        {
+          "speaker": "gizmo",
+          "line": "The reverse exhaust fused itself into the concrete.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:The reverse exhaust fused itself into the concrete.",
+          "audio": "audio/ep014/06.wav",
+          "audioSeconds": 2.82
+        },
+        {
+          "speaker": "pip",
+          "line": "Unbelievable! We still have yogurt on the ceiling!",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-onetake-v1:Unbelievable! We still have yogurt on the ceiling!",
+          "audio": "audio/ep014/07.wav",
+          "audioSeconds": 3.55
+        },
+        {
+          "speaker": "gizmo",
+          "line": "True. But the floor has never been more ventilated.",
+          "emotion": "smug",
+          "action": "lean",
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-onetake-v1:True. But the floor has never been more ventilated.",
+          "audio": "audio/ep014/08.wav",
+          "audioSeconds": 2.93
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tests a steam-powered rocket in the park.",
+  "description": "Pip builds a rocket-powered robotic vacuum to clean up his last culinary disaster. Gizmo delivers a technically true review of the resulting crater.\n\nPip & Gizmo is an original cartoon about an overconfident inventor hamster and the brutally honest toaster robot who lives in Pip's workshop.",
+  "tags": [
+    "cartoon",
+    "animation",
+    "funny",
+    "shorts",
+    "pip and gizmo",
+    "robot",
+    "hamster"
+  ]
+}
