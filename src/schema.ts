@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {STORY_TYPE_IDS} from './story-types';
 
 export const CHARACTER_IDS = ['pip', 'gizmo'] as const;
 export const EMOTIONS = ['neutral', 'happy', 'smug', 'shocked', 'sad', 'angry'] as const;
@@ -35,6 +36,8 @@ export const sceneSchema = z.object({
 
 export const episodeSchema = z.object({
   id: z.string().regex(/^ep\d{3,}$/),
+  /** Which kind of story this is; missing on episodes made before story types existed. */
+  storyType: z.enum(STORY_TYPE_IDS).optional(),
   title: z.string().min(3).max(90),
   logline: z.string().min(10),
   hook: z.string().describe('What happens in the first 2 seconds'),
