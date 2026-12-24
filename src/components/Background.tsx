@@ -76,12 +76,13 @@ const BACKGROUNDS: Record<Scene['background'], React.FC> = {
 };
 
 /** Background with a slow push-in so still art never feels frozen. */
-export const Background: React.FC<{kind: Scene['background']; frame: number; duration: number}> = ({kind, frame, duration}) => {
+export const Background: React.FC<{kind: Scene['background']; night?: boolean; frame: number; duration: number}> = ({kind, night, frame, duration}) => {
   const Bg = BACKGROUNDS[kind];
   const scale = interpolate(frame, [0, duration], [1.0, 1.06], {extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{transform: `scale(${scale})`}}>
       <Bg />
+      {night && kind !== 'rooftop' && <AbsoluteFill style={{backgroundColor: '#2A2F6E', mixBlendMode: 'multiply', opacity: 0.88}} />}
     </AbsoluteFill>
   );
 };

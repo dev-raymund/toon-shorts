@@ -15,7 +15,7 @@ import {MAX_BEATS, MAX_WORDS, MIN_BEATS, storyProblems} from './story-check';
 const key = process.env.GEMINI_API_KEY;
 if (!key) throw new Error('Set GEMINI_API_KEY (free key from https://aistudio.google.com/apikey).');
 // When the first model is overloaded, the next ones usually still answer.
-const MODELS = [process.env.GEMINI_MODEL ?? 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.1-flash-lite'];
+const MODELS = [process.env.GEMINI_MODEL ?? 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
 const idea = process.argv.slice(2).join(' ').trim();
 
 const existing: Episode[] = readdirSync('episodes')
@@ -47,6 +47,7 @@ const shape = `{
   "title": "...", "logline": "one sentence", "hook": "what the viewer sees in the first 2 seconds",
   "scenes": [{
     "background": "${BACKGROUNDS.join(' | ')}",
+    "time": "day | night",
     "note": "short stage direction",
     "prop": {"kind": "${PROP_KINDS.join(' | ')}", "state": "${PROP_STATES.join(' | ')}"},   // optional
     "beats": [{

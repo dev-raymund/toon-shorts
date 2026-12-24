@@ -27,6 +27,8 @@ export const beatSchema = z.object({
 
 export const sceneSchema = z.object({
   background: z.enum(BACKGROUNDS),
+  /** Night darkens the place behind the characters. The rooftop is always at night. */
+  time: z.enum(['day', 'night']).default('day'),
   /** Short stage direction shown nowhere; helps the writer and reviewer. */
   note: z.string().optional(),
   /** An object on stage the characters act on, e.g. the oven Pip repairs. */

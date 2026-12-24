@@ -33,7 +33,8 @@ for shock value, no real brands, no real people, no other shows' characters.
 - Piles of technical words ("reverse velocity provides optimal aerodynamics"). Talk like friends.
 
 ## Places
-workshop, kitchen, rooftop, park
+workshop, kitchen, rooftop (always night), park. Set the scene's "time" to night when the story happens
+after dark, so the picture matches.
 
 ## Emotions and actions available to the renderer
 emotions: neutral, happy, smug, shocked, sad, angry
