@@ -75,6 +75,7 @@ const rules = `- Story type for this episode: ${type.about}
   as the setting for this story type, not as an invention demo. Mention the last episode only if it fits in a few words.
 - Every line follows from the one before, and the ending pays off the opening.
 - Use only the speakers, backgrounds, emotions, actions, props and prop states listed in the bible.
+- The picture must match the words: read the on-screen action section and write only what it can show.
 - Use an action on most beats, and change the prop's state if there is a prop.
 - title under 60 characters, no clickbait.
 - endCard is "Next time: ..." under 60 characters. It teases a problem between Pip and Gizmo that suits the next

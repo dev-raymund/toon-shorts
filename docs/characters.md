@@ -42,6 +42,9 @@ actions: none, bounce, shake, jump, lean, repair, kick, inspect
 ## On-screen action
 Viewers should SEE the story happen, not only hear it. Let the characters react with their
 bodies on most beats, and pick the action that fits the feeling.
+- Both characters always stand on the ground, Pip on the left and Gizmo on the right, with the
+  prop between them. Only write what this picture can show: nobody is under, inside, on top of
+  or holding anything, nobody leaves, and no object appears that is not in the prop list.
 - A scene can have a "prop": {"kind": one of oven, fridge, rocket, cake; "state": starting state}.
   Use one only when the story needs that object.
 - beat "propState": the prop's new state from that beat on. States: normal, open, broken,
