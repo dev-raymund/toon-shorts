@@ -176,7 +176,7 @@ export const Episode: React.FC<EpisodeProps> = ({episode, music}) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#111'}}>
       <AbsoluteFill style={{transform: `translateX(${camX}px) scale(${punch * 1.08})`, transformOrigin: '50% 60%'}}>
-        <Background kind={scene.background} night={scene.time === 'night'} frame={frame - scene.from} duration={scene.durationInFrames} />
+        <Background kind={scene.background} frame={frame - scene.from} duration={scene.durationInFrames} />
         {beat.prop && (
           <StageProp
             kind={beat.prop.kind}

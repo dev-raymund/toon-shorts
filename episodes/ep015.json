@@ -6,8 +6,7 @@
   "hook": "Pip kicks a sputtering rocket in the shadowy park as Gizmo inspects the steam.",
   "scenes": [
     {
-      "background": "park",
-      "time": "night",
+      "background": "park-night",
       "note": "Night falls in the park as the steam rocket cools down between them.",
       "prop": {
         "kind": "rocket",

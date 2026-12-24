@@ -7,7 +7,7 @@ export const ACTIONS = ['none', 'bounce', 'shake', 'jump', 'lean', 'repair', 'ki
 /** Objects that can stand on stage between the characters. */
 export const PROP_KINDS = ['oven', 'fridge', 'rocket', 'cake'] as const;
 export const PROP_STATES = ['normal', 'open', 'broken', 'sparking', 'smoking', 'frozen', 'hot', 'fixed'] as const;
-export const BACKGROUNDS = ['workshop', 'kitchen', 'rooftop', 'park'] as const;
+export const BACKGROUNDS = ['workshop', 'kitchen', 'rooftop', 'park', 'workshop-night', 'kitchen-night', 'park-night'] as const;
 
 export const beatSchema = z.object({
   speaker: z.enum(CHARACTER_IDS),
@@ -27,8 +27,6 @@ export const beatSchema = z.object({
 
 export const sceneSchema = z.object({
   background: z.enum(BACKGROUNDS),
-  /** Night darkens the place behind the characters. The rooftop is always at night. */
-  time: z.enum(['day', 'night']).default('day'),
   /** Short stage direction shown nowhere; helps the writer and reviewer. */
   note: z.string().optional(),
   /** An object on stage the characters act on, e.g. the oven Pip repairs. */

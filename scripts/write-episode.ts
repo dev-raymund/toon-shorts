@@ -47,7 +47,6 @@ const shape = `{
   "title": "...", "logline": "one sentence", "hook": "what the viewer sees in the first 2 seconds",
   "scenes": [{
     "background": "${BACKGROUNDS.join(' | ')}",
-    "time": "day | night",
     "note": "short stage direction",
     "prop": {"kind": "${PROP_KINDS.join(' | ')}", "state": "${PROP_STATES.join(' | ')}"},   // optional
     "beats": [{
