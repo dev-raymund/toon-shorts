@@ -36,7 +36,8 @@ npm run upload -- episodes/epXXX.json
 
 No powerful computer? Add your key as a repository secret named `GEMINI_API_KEY`
 (Settings → Secrets and variables → Actions), push the episode file and run
-**Actions → Render episode**; the MP4 is attached to the run as a download.
+**Actions → Render episode**; the MP4 is attached to the run as a download. Leave the episode
+field empty on a branch to have a new one written first, as a sample the daily job won't post.
 
 Never commit API keys. Put them in a local `.env`-style shell export or a GitHub secret.
 
@@ -45,16 +46,18 @@ Never commit API keys. Put them in a local `.env`-style shell export or a GitHub
 | Path | What it is |
 | --- | --- |
 | `docs/characters.md` | Character bible, sent to the script writer |
+| `src/story-types.ts` | The 8 kinds of story; the writer takes the one used longest ago |
 | `episodes/` | One JSON file per episode |
 | `src/characters/` | Pip and Gizmo as SVG puppets (emotions, talking, blinking) |
 | `src/components/` | Backgrounds and captions |
 | `src/Episode.tsx` | Turns an episode into a video: staging, camera, title and end card |
-| `scripts/` | write (LLM), voice (Kokoro), render, similarity check |
+| `scripts/` | write (LLM), voice (Gemini or Kokoro), render, repeat checks |
 
 ## Rules this pipeline follows
 
-- Every episode is a new premise with a setup, twist and punchline. The writer warns
-  when a draft is too close to an earlier one (YouTube does not monetize repetitive content).
+- Two episodes in a row never tell the same kind of story. `scripts/story-check.ts` sends a draft
+  back to the writer when it repeats the action order of a recent episode, runs long, or reuses a
+  worn-out joke (YouTube does not monetize repetitive content).
 - A person approves the script and the final video before anything is uploaded.
 - Audience is general (13+); uploads are marked not made for kids.
 - Original characters only, and only music you have the rights to (YouTube Audio Library is free).

@@ -1,13 +1,14 @@
 name: Render episode
 
 # Run from the Actions tab: voices + render an episode, then download the MP4 to review.
+# Leave the episode empty to write a new one first (run it on a branch, so the daily job doesn't post it).
 # Voice clips are committed back, so the upload workflow renders exactly what you reviewed.
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: Episode file, for example episodes/ep002.json
-        required: true
+        description: Episode file, for example episodes/ep002.json. Empty writes the next episode first.
+        required: false
       voices:
         description: Generate voices first (Gemini if the GEMINI_API_KEY secret is set, else Kokoro)
         type: boolean
@@ -27,21 +28,30 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Write the next episode
+        if: ${{ !inputs.episode }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run write
+      - name: Pick the episode
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: echo "EPISODE=${EPISODE:-$(ls episodes/ep*.json | sort | tail -1)}" >> "$GITHUB_ENV"
       - name: Voices
         if: ${{ inputs.voices }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: npm run voice -- "${{ inputs.episode }}"
-      - name: Save voices to the repo
-        if: ${{ always() && inputs.voices }}
+        run: npm run voice -- "$EPISODE"
+      - name: Save the script and voices to the repo
+        if: ${{ always() && env.EPISODE }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/audio "${{ inputs.episode }}"
-          git diff --cached --quiet || git commit -m "Add voices for ${{ inputs.episode }}"
+          git add public/audio "$EPISODE"
+          git diff --cached --quiet || git commit -m "Script and voices for $EPISODE"
           git push
       - name: Render
-        run: npm run render -- "${{ inputs.episode }}"
+        run: npm run render -- "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:
           name: episode-video

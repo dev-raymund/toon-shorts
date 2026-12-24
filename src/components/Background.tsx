@@ -73,6 +73,10 @@ const BACKGROUNDS: Record<Scene['background'], React.FC> = {
   kitchen: Kitchen,
   rooftop: Rooftop,
   park: Park,
+  // Same places after dark: the component below lays a night tint over them.
+  'workshop-night': Workshop,
+  'kitchen-night': Kitchen,
+  'park-night': Park,
 };
 
 /** Background with a slow push-in so still art never feels frozen. */
@@ -82,6 +86,7 @@ export const Background: React.FC<{kind: Scene['background']; frame: number; dur
   return (
     <AbsoluteFill style={{transform: `scale(${scale})`}}>
       <Bg />
+      {kind.endsWith('-night') && <AbsoluteFill style={{backgroundColor: '#2A2F6E', mixBlendMode: 'multiply', opacity: 0.88}} />}
     </AbsoluteFill>
   );
 };
