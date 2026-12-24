@@ -19,7 +19,6 @@
           "emotion": "neutral",
           "action": "inspect",
           "listenerEmotion": "shocked",
-          "voiceTag": "gemini-onetake-v1:The park is dark, and the rocket died.",
           "audio": "audio/ep015/01.wav",
           "audioSeconds": 2.95
         },
@@ -30,7 +29,6 @@
           "action": "kick",
           "listenerEmotion": "neutral",
           "propState": "broken",
-          "voiceTag": "gemini-onetake-v1:Promise you will not laugh at me.",
           "audio": "audio/ep015/02.wav",
           "audioSeconds": 1.89
         },
@@ -40,7 +38,6 @@
           "emotion": "neutral",
           "action": "shake",
           "listenerEmotion": "sad",
-          "voiceTag": "gemini-onetake-v1:My software does not support laughter.",
           "audio": "audio/ep015/03.wav",
           "audioSeconds": 2.49
         },
@@ -50,7 +47,6 @@
           "emotion": "sad",
           "action": "shake",
           "listenerEmotion": "shocked",
-          "voiceTag": "gemini-onetake-v1:I am actually terrified of the dark.",
           "audio": "audio/ep015/04.wav",
           "audioSeconds": 2.38
         },
@@ -60,7 +56,6 @@
           "emotion": "happy",
           "action": "bounce",
           "listenerEmotion": "happy",
-          "voiceTag": "gemini-onetake-v1:My toast coils can glow all night.",
           "audio": "audio/ep015/05.wav",
           "audioSeconds": 2.35
         },
@@ -70,7 +65,6 @@
           "emotion": "happy",
           "action": "bounce",
           "listenerEmotion": "happy",
-          "voiceTag": "gemini-onetake-v1:Then let us stay right here.",
           "audio": "audio/ep015/06.wav",
           "audioSeconds": 1.67
         }
