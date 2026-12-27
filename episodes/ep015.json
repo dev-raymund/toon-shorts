@@ -1,0 +1,90 @@
+{
+  "id": "ep015",
+  "storyType": "small-disaster",
+  "title": "Stranded After Sunset",
+  "logline": "When Pip's steam rocket leaves them stranded in the dark park, an honest confession turns fear into comfort.",
+  "hook": "Pip kicks a sputtering rocket in the shadowy park as Gizmo inspects the steam.",
+  "scenes": [
+    {
+      "background": "park-night",
+      "note": "Night falls in the park as the steam rocket cools down between them.",
+      "prop": {
+        "kind": "rocket",
+        "state": "smoking"
+      },
+      "beats": [
+        {
+          "speaker": "gizmo",
+          "line": "The park is dark, and the rocket died.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "shocked",
+          "audio": "audio/ep015/01.wav",
+          "audioSeconds": 3.14,
+          "voiceTag": "gemini-onetake-v1:The park is dark, and the rocket died."
+        },
+        {
+          "speaker": "pip",
+          "line": "Promise you will not laugh at me.",
+          "emotion": "sad",
+          "action": "kick",
+          "listenerEmotion": "neutral",
+          "audio": "audio/ep015/02.wav",
+          "audioSeconds": 1.61,
+          "propState": "broken",
+          "voiceTag": "gemini-onetake-v1:Promise you will not laugh at me."
+        },
+        {
+          "speaker": "gizmo",
+          "line": "My software does not support laughter.",
+          "emotion": "neutral",
+          "action": "shake",
+          "listenerEmotion": "sad",
+          "audio": "audio/ep015/03.wav",
+          "audioSeconds": 2.76,
+          "voiceTag": "gemini-onetake-v1:My software does not support laughter."
+        },
+        {
+          "speaker": "pip",
+          "line": "I am actually terrified of the dark.",
+          "emotion": "sad",
+          "action": "shake",
+          "listenerEmotion": "shocked",
+          "audio": "audio/ep015/04.wav",
+          "audioSeconds": 2.01,
+          "voiceTag": "gemini-onetake-v1:I am actually terrified of the dark."
+        },
+        {
+          "speaker": "gizmo",
+          "line": "My toast coils can glow all night.",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy",
+          "audio": "audio/ep015/05.wav",
+          "audioSeconds": 2.56,
+          "voiceTag": "gemini-onetake-v1:My toast coils can glow all night."
+        },
+        {
+          "speaker": "pip",
+          "line": "Then let us stay right here.",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy",
+          "audio": "audio/ep015/06.wav",
+          "audioSeconds": 1.62,
+          "voiceTag": "gemini-onetake-v1:Then let us stay right here."
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip begs Gizmo to keep a terrible secret.",
+  "description": "Pip and Gizmo find themselves stuck after sunset when an engine gives out. An honest confession helps them make the best of a chilly night.",
+  "tags": [
+    "animation",
+    "cartoon",
+    "pip and gizmo",
+    "friendship",
+    "shorts",
+    "humor"
+  ]
+}

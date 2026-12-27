@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {STORY_TYPE_IDS} from './story-types';
 
 export const CHARACTER_IDS = ['pip', 'gizmo'] as const;
 export const EMOTIONS = ['neutral', 'happy', 'smug', 'shocked', 'sad', 'angry'] as const;
@@ -6,7 +7,7 @@ export const ACTIONS = ['none', 'bounce', 'shake', 'jump', 'lean', 'repair', 'ki
 /** Objects that can stand on stage between the characters. */
 export const PROP_KINDS = ['oven', 'fridge', 'rocket', 'cake'] as const;
 export const PROP_STATES = ['normal', 'open', 'broken', 'sparking', 'smoking', 'frozen', 'hot', 'fixed'] as const;
-export const BACKGROUNDS = ['workshop', 'kitchen', 'rooftop', 'park'] as const;
+export const BACKGROUNDS = ['workshop', 'kitchen', 'rooftop', 'park', 'workshop-night', 'kitchen-night', 'park-night'] as const;
 
 export const beatSchema = z.object({
   speaker: z.enum(CHARACTER_IDS),
@@ -35,6 +36,8 @@ export const sceneSchema = z.object({
 
 export const episodeSchema = z.object({
   id: z.string().regex(/^ep\d{3,}$/),
+  /** Which kind of story this is; missing on episodes made before story types existed. */
+  storyType: z.enum(STORY_TYPE_IDS).optional(),
   title: z.string().min(3).max(90),
   logline: z.string().min(10),
   hook: z.string().describe('What happens in the first 2 seconds'),
