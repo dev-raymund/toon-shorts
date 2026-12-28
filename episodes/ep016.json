@@ -1,0 +1,92 @@
+{
+  "id": "ep016",
+  "storyType": "secret",
+  "title": "The Secret Frosting",
+  "logline": "Pip begs Gizmo to keep a food secret, but Gizmo cannot lie about the evidence.",
+  "hook": "Pip begging Gizmo in the dark park not to reveal who ate the cake.",
+  "scenes": [
+    {
+      "background": "park-night",
+      "note": "Pip tries to hide a secret in the dark park.",
+      "prop": {
+        "kind": "cake",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Promise you will never tell who ate your cake.",
+          "emotion": "shocked",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Promise you will never tell who ate your cake.",
+          "audio": "audio/ep016/01.wav",
+          "audioSeconds": 3.1
+        },
+        {
+          "speaker": "gizmo",
+          "line": "I cannot lie about the frosting on your goggles.",
+          "emotion": "neutral",
+          "action": "lean",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-v1:I cannot lie about the frosting on your goggles.",
+          "audio": "audio/ep016/02.wav",
+          "audioSeconds": 2.95
+        },
+        {
+          "speaker": "pip",
+          "line": "Can you just say a raccoon did it?",
+          "emotion": "sad",
+          "action": "jump",
+          "listenerEmotion": "neutral",
+          "propState": "broken",
+          "voiceTag": "gemini-onetake-v1:Can you just say a raccoon did it?",
+          "audio": "audio/ep016/03.wav",
+          "audioSeconds": 2.39
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Raccoons do not wear blue goggles.",
+          "emotion": "neutral",
+          "action": "bounce",
+          "listenerEmotion": "angry",
+          "voiceTag": "gemini-onetake-v1:Raccoons do not wear blue goggles.",
+          "audio": "audio/ep016/04.wav",
+          "audioSeconds": 2.15
+        },
+        {
+          "speaker": "pip",
+          "line": "Fine, I was hungry!",
+          "emotion": "angry",
+          "action": "shake",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:Fine, I was hungry!",
+          "audio": "audio/ep016/05.wav",
+          "audioSeconds": 2.03
+        },
+        {
+          "speaker": "gizmo",
+          "line": "I baked it for you anyway.",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:I baked it for you anyway.",
+          "audio": "audio/ep016/06.wav",
+          "audioSeconds": 1.68
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip and Gizmo bet on who can stay quiet longer.",
+  "description": "Pip tries to hide eating Gizmo's cake, but Gizmo's honesty brings a warm surprise.",
+  "tags": [
+    "PipAndGizmo",
+    "animation",
+    "friends",
+    "shorts",
+    "cartoon",
+    "funny",
+    "secret",
+    "heartwarming"
+  ]
+}
