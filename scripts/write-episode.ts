@@ -149,7 +149,11 @@ async function gemini(text: string, temperature: number): Promise<string> {
   throw lastError;
 }
 
-const parse = (text: string): Episode => episodeSchema.parse({...JSON.parse(text), id, storyType: type.id});
+// The smaller fallback model tends to leave out "hook", which nothing on screen uses.
+const parse = (text: string): Episode => {
+  const raw = JSON.parse(text);
+  return episodeSchema.parse({...raw, hook: raw.hook ?? raw.logline, id, storyType: type.id});
+};
 
 const allProblems = (episode: Episode): string[] => {
   const problems = storyProblems(episode, existing);
