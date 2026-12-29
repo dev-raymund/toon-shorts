@@ -1,0 +1,91 @@
+{
+  "id": "ep017",
+  "storyType": "bet",
+  "title": "The Quiet Game",
+  "logline": "Pip challenges Gizmo to a silence contest over the last cake slice, but cannot keep his own mouth shut.",
+  "hook": "Pip slams his hand down next to a slice of cake, challenging Gizmo to a quiet contest.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Pip and Gizmo stand beside a slice of cake on the counter.",
+      "prop": {
+        "kind": "cake",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Whoever talks first loses the slice.",
+          "emotion": "smug",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Whoever talks first loses the slice.",
+          "audio": "audio/ep017/01.wav",
+          "audioSeconds": 2.25
+        },
+        {
+          "speaker": "gizmo",
+          "line": "I am built for quiet.",
+          "emotion": "neutral",
+          "action": "none",
+          "listenerEmotion": "smug",
+          "voiceTag": "gemini-onetake-v1:I am built for quiet.",
+          "audio": "audio/ep017/02.wav",
+          "audioSeconds": 1.66
+        },
+        {
+          "speaker": "pip",
+          "line": "I am completely silent right now.",
+          "emotion": "happy",
+          "action": "lean",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-v1:I am completely silent right now.",
+          "audio": "audio/ep017/03.wav",
+          "audioSeconds": 2.14
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You just talked twice.",
+          "emotion": "smug",
+          "action": "inspect",
+          "listenerEmotion": "shocked",
+          "voiceTag": "gemini-onetake-v1:You just talked twice.",
+          "audio": "audio/ep017/04.wav",
+          "audioSeconds": 1.66
+        },
+        {
+          "speaker": "pip",
+          "line": "I was only explaining my strategy!",
+          "emotion": "angry",
+          "action": "shake",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:I was only explaining my strategy!",
+          "audio": "audio/ep017/05.wav",
+          "audioSeconds": 2.17
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You can eat the cake anyway.",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:You can eat the cake anyway.",
+          "audio": "audio/ep017/06.wav",
+          "audioSeconds": 2.22
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip tells Gizmo to break a leg.",
+  "description": "Pip challenges Gizmo to a silence contest for the last piece of cake. His endless bragging ruins his chance before the game even starts.",
+  "tags": [
+    "pipandgizmo",
+    "animation",
+    "2d cartoon",
+    "shorts",
+    "humor",
+    "friendship",
+    "robot",
+    "hamster"
+  ]
+}
