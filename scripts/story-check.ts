@@ -46,6 +46,20 @@ export const storyProblems = (episode: Episode, others: Episode[]): string[] => 
   const twin = recent.find((o) => actionOverlap(beats, beatsOf(o)) > 0.5);
   if (twin) problems.push(`Its order of actions is nearly the same as ${twin.id}. Change who does what, and when.`);
 
+  // Endings: ep016 and ep017 both closed on Gizmo bouncing and giving away cake "anyway".
+  const lastWord = (e: Episode) => beatsOf(e).at(-1)?.line.toLowerCase().match(/[a-z']+/g)?.at(-1);
+  const echo = recent.find((o) => lastWord(o) === lastWord(episode));
+  if (echo) problems.push(`Its last line ends on the same word as ${echo.id} ("${lastWord(episode)}"). Find a different ending.`);
+  const previous = recent.at(-1);
+  if (previous) {
+    const [end, before] = [beats.at(-1), beatsOf(previous).at(-1)];
+    if (end?.speaker === before?.speaker && end?.action === before?.action)
+      problems.push(`It ends like ${previous.id}, with ${end?.speaker} doing "${end?.action}". Give the last line to the other one, or change the action.`);
+    const props = (e: Episode) => e.scenes.flatMap((s) => (s.prop ? [s.prop.kind] : []));
+    const again = props(episode).find((k) => props(previous).includes(k));
+    if (again) problems.push(`It uses the ${again} again, like ${previous.id}. Use another prop or none.`);
+  }
+
   for (const b of beats) {
     const opener = b.line.toLowerCase().match(/[a-z]+/)?.[0] ?? '';
     if (STOCK_OPENERS.includes(opener)) problems.push(`"${b.line}" starts with the worn-out opener "${opener}". Say it another way.`);
