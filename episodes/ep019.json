@@ -1,0 +1,102 @@
+{
+  "id": "ep019",
+  "storyType": "role-swap",
+  "title": "Role Reversal",
+  "logline": "Gizmo takes over inventing without the manual, forcing Pip into the stressful role of the sensible friend.",
+  "hook": "Gizmo aggressively swings a wrench at an oven while Pip panics.",
+  "scenes": [
+    {
+      "background": "workshop",
+      "note": "Gizmo stands confidently by the oven with a wrench while Pip watches in alarm.",
+      "prop": {
+        "kind": "oven",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "gizmo",
+          "line": "I am fixing this without instructions today.",
+          "emotion": "smug",
+          "action": "repair",
+          "listenerEmotion": "shocked",
+          "propState": "sparking",
+          "voiceTag": "gemini-onetake-v1:I am fixing this without instructions today.",
+          "audio": "audio/ep019/01.wav",
+          "audioSeconds": 4.59
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait, skipping instructions is dangerous!",
+          "emotion": "shocked",
+          "action": "jump",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Wait, skipping instructions is dangerous!",
+          "audio": "audio/ep019/02.wav",
+          "audioSeconds": 2.37
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You do it every single day.",
+          "emotion": "neutral",
+          "action": "kick",
+          "listenerEmotion": "sad",
+          "propState": "smoking",
+          "voiceTag": "gemini-onetake-v1:You do it every single day.",
+          "audio": "audio/ep019/03.wav",
+          "audioSeconds": 2.61
+        },
+        {
+          "speaker": "pip",
+          "line": "It is terrifying being responsible!",
+          "emotion": "angry",
+          "action": "shake",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-onetake-v1:It is terrifying being responsible!",
+          "audio": "audio/ep019/04.wav",
+          "audioSeconds": 2.32
+        },
+        {
+          "speaker": "gizmo",
+          "line": "Now you understand my daily struggle.",
+          "emotion": "sad",
+          "action": "lean",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Now you understand my daily struggle.",
+          "audio": "audio/ep019/05.wav",
+          "audioSeconds": 3.2
+        },
+        {
+          "speaker": "pip",
+          "line": "Wait, do you always protect me?",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:Wait, do you always protect me?",
+          "audio": "audio/ep019/06.wav",
+          "audioSeconds": 3.21
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You are worth the burnt wiring.",
+          "emotion": "happy",
+          "action": "bounce",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:You are worth the burnt wiring.",
+          "audio": "audio/ep019/07.wav",
+          "audioSeconds": 1.43
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Pip is too embarrassed to ask for help.",
+  "description": "Gizmo decides to fix the oven without reading instructions. Pip discovers just how stressful it is to be the voice of reason.",
+  "tags": [
+    "PipAndGizmo",
+    "RoleReversal",
+    "Animation",
+    "Cartoons",
+    "Shorts",
+    "Comedy",
+    "Friendship"
+  ]
+}
