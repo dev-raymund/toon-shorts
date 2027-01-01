@@ -1,0 +1,92 @@
+{
+  "id": "ep020",
+  "storyType": "favor",
+  "title": "Top Shelf Genius",
+  "logline": "Pip needs help reaching the fridge but refuses to admit his height is a problem.",
+  "hook": "Pip orders Gizmo to stare at the ceiling so Gizmo will not watch him struggle.",
+  "scenes": [
+    {
+      "background": "kitchen",
+      "note": "Pip tries to hide his reach problem in front of the fridge.",
+      "prop": {
+        "kind": "fridge",
+        "state": "normal"
+      },
+      "beats": [
+        {
+          "speaker": "pip",
+          "line": "Gizmo, please look at the ceiling forever.",
+          "emotion": "neutral",
+          "action": "jump",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Gizmo, please look at the ceiling forever.",
+          "audio": "audio/ep020/01.wav",
+          "audioSeconds": 2.23
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You need help reaching the fridge again.",
+          "emotion": "neutral",
+          "action": "inspect",
+          "listenerEmotion": "sad",
+          "voiceTag": "gemini-onetake-v1:You need help reaching the fridge again.",
+          "audio": "audio/ep020/02.wav",
+          "audioSeconds": 2.19
+        },
+        {
+          "speaker": "pip",
+          "line": "A genius never admits defeat to shelves!",
+          "emotion": "angry",
+          "action": "shake",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:A genius never admits defeat to shelves!",
+          "audio": "audio/ep020/03.wav",
+          "audioSeconds": 2.6
+        },
+        {
+          "speaker": "gizmo",
+          "line": "You are the tallest genius I know.",
+          "emotion": "happy",
+          "action": "lean",
+          "listenerEmotion": "happy",
+          "voiceTag": "gemini-onetake-v1:You are the tallest genius I know.",
+          "audio": "audio/ep020/04.wav",
+          "audioSeconds": 2.28
+        },
+        {
+          "speaker": "pip",
+          "line": "Really? Then lift me to the handle!",
+          "emotion": "smug",
+          "action": "bounce",
+          "listenerEmotion": "neutral",
+          "voiceTag": "gemini-onetake-v1:Really? Then lift me to the handle!",
+          "audio": "audio/ep020/05.wav",
+          "audioSeconds": 1.92
+        },
+        {
+          "speaker": "gizmo",
+          "line": "I kicked the bottom hinge instead.",
+          "emotion": "neutral",
+          "action": "kick",
+          "listenerEmotion": "happy",
+          "propState": "open",
+          "voiceTag": "gemini-onetake-v1:I kicked the bottom hinge instead.",
+          "audio": "audio/ep020/06.wav",
+          "audioSeconds": 2.25
+        }
+      ]
+    }
+  ],
+  "endCard": "Next time: Gizmo must tell a painful truth kindly.",
+  "description": "Pip is too embarrassed to admit he cannot reach the fridge, but Gizmo finds an unexpected way to help.",
+  "tags": [
+    "animation",
+    "hamster",
+    "robot",
+    "friendship",
+    "humor",
+    "short",
+    "kitchen",
+    "kindness"
+  ]
+}
